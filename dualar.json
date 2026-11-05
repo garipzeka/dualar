@@ -1,5 +1,5 @@
 {
-  "version": 19,
+  "version": 21,
   "items": [
     {
       "id": "d00001",
@@ -70,7 +70,7 @@
       "text": "Sübhânallâh",
       "arabic": "سُبْحَانَ اللَّهِ",
       "meaning": "Allah her türlü noksanlıktan ve kusurdan münezzehtir.",
-      "source": "Buhârî, Müslim (dinimizislam.com Aid=1962)",
+      "source": "Buhârî, Müslim",
       "goal": 33,
       "names": {
         "en": "Subhanallah (Tasbih)",
@@ -118,7 +118,7 @@
         "es": "Todas las alabanzas pertenecen a Alá.",
         "id": "Segala puji bagi Allah."
       },
-      "source": "Buhârî, Müslim (dinimizislam.com Aid=1962)"
+      "source": "Buhârî, Müslim"
     },
     {
       "id": "d00005",
@@ -147,7 +147,7 @@
         "es": "Alá es el Más Grande.",
         "id": "Allah Maha Besar."
       },
-      "source": "Buhârî, Müslim (dinimizislam.com Aid=1962)"
+      "source": "Buhârî, Müslim"
     },
     {
       "id": "d00006",
@@ -269,7 +269,7 @@
         "es": "Oh Dios, sálvame del fuego del infierno y ponnos en el paraíso.",
         "id": "Ya Allah, selamatkanlah aku dari api neraka dan masukkanlah kami ke dalam surga."
       },
-      "source": "Ebu Davud, Taberânî (dinimizislam.com Aid=1969)"
+      "source": "Ebu Davud, Taberânî"
     },
     {
       "id": "d00010",
@@ -298,7 +298,7 @@
         "es": "Alá es suficiente para mí, no hay más dios que Él. Puse mi confianza solo en Él. Él es el Señor del Poderoso Trono.",
         "id": "Cukuplah Allah bagiku, tidak ada Tuhan selain Dia. Aku menaruh kepercayaanku hanya kepada - Nya. Dia adalah Tuhan dari Takhta yang Perkasa."
       },
-      "source": "Ebu Davud, İbni Sünnî (dinimizislam.com Aid=1969)"
+      "source": "Ebu Davud, İbni Sünnî"
     },
     {
       "id": "d00011",
@@ -327,7 +327,7 @@
         "es": "No hay más dios que Alá, el Único, el Irresistible. Suya es la soberanía y Suya es la alabanza. Él da la vida y causa la muerte, y Él tiene poder sobre todas las cosas.",
         "id": "Tidak ada Tuhan selain Allah, Yang Maha Esa, Yang Maha Kuasa. Kepunyaan - Nya kedaulatan dan milik - Nya pujian. Dia menghidupkan dan mematikan, dan Dia Maha Kuasa atas segala sesuatu."
       },
-      "source": "Nesâî, Tirmizî (dinimizislam.com Aid=1941, 1969)"
+      "source": "Nesâî, Tirmizî"
     },
     {
       "id": "d00012",
@@ -446,7 +446,7 @@
         "es": "Pido el perdón de Dios.",
         "id": "Aku memohon ampunan Tuhan."
       },
-      "source": "Müslim (dinimizislam.com Aid=1941, 1991)"
+      "source": "Müslim"
     },
     {
       "id": "d00016",
@@ -475,7 +475,7 @@
         "es": "Glorifico a Dios y lo alabo. Gloria a Dios Todopoderoso.",
         "id": "Aku memuliakan Allah dan memuji - Nya. Maha Suci Allah Yang Mahakuasa."
       },
-      "source": "Buhârî, Müslim (dinimizislam.com Aid=1941, 1969)"
+      "source": "Buhârî, Müslim"
     },
     {
       "id": "d00017",
@@ -504,7 +504,7 @@
         "es": "Dios mío, cada bendición que me has dado a mí y a cualquiera de tus criaturas hasta la mañana es de ti. Eres el único, no tienes pareja. La alabanza es para ti, gracias a Dios es para ti.",
         "id": "Ya Tuhan, setiap berkat yang Engkau berikan kepadaku dan setiap makhluk - Mu sampai pagi adalah dari - Mu. Kamu satu - satunya, kamu tidak punya pasangan. Pujian untukmu, syukurlah itu untukmu."
       },
-      "source": "Ebu Davud, Mektubat-ı Rabbani 3/17 (dinimizislam.com Aid=1941, 1969)"
+      "source": "Ebu Davud, Mektubat-ı Rabbani 3/17"
     },
     {
       "id": "d00018",
@@ -533,7 +533,7 @@
         "es": "En el nombre de Alá, en cuyo nombre nada puede dañar en la tierra o en el cielo. Y Él es el Oyente, el Omnisciente.",
         "id": "Dengan nama Allah, atas nama - Nya tidak ada yang dapat membahayakan di bumi atau di langit. Dan Dialah Yang Maha Mendengar lagi Maha Mengetahui."
       },
-      "source": "İbni Mâce, Tirmizî (dinimizislam.com Aid=1941, 1969)"
+      "source": "İbni Mâce, Tirmizî"
     },
     {
       "id": "d00019",
@@ -562,7 +562,7 @@
         "es": "¡Dios mío! Me refugio en ti para no asociarte algo a sabiendas. Te pido perdón por lo que no sé. Sin lugar a dudas, eres el mejor conocedor de lo invisible.",
         "id": "Ya Tuhan! Aku berlindung padamu dari sengaja mengaitkan sesuatu denganmu. Saya meminta maaf atas apa yang tidak saya ketahui. Tidak diragukan lagi, engkau adalah yang paling tahu tentang yang gaib."
       },
-      "source": "İmam Ahmed (dinimizislam.com Aid=1941, 1969)"
+      "source": "İmam Ahmed"
     },
     {
       "id": "d00020",
@@ -591,7 +591,7 @@
         "es": "Oh Dios, haz que la muerte y el más allá sean benditos para mí.",
         "id": "Ya Allah, jadikanlah kematian dan kehidupan setelah kematian sebagai berkah bagiku."
       },
-      "source": "Redd-ül Muhtâr (dinimizislam.com Aid=1969)"
+      "source": "Redd-ül Muhtâr"
     },
     {
       "id": "d00021",
@@ -620,7 +620,7 @@
         "es": "Oh Dios, perdóname a mí, a mis padres, a mis maestros, a los hombres creyentes y a las mujeres creyentes, a los hombres musulmanes y a las mujeres musulmanas, a los que están vivos y a los que están muertos. ¡Trata con misericordia, oh el más misericordioso de los misericordiosos!",
         "id": "Ya Allah, ampunilah aku, orang tuaku, guruku, pria dan wanita beriman, pria dan wanita Muslim, mereka yang masih hidup dan mereka yang sudah mati. Perlakukan dengan belas kasihan, wahai Yang Maha Pengasih dari Yang Maha Penyayang!"
       },
-      "source": "İslam Ahlâkı (dinimizislam.com Aid=1969)"
+      "source": "İslam Ahlâkı"
     },
     {
       "id": "d00022",
@@ -649,7 +649,7 @@
         "es": "Oh Alá, bendice y da paz a nuestro maestro Muhammad y a su familia.",
         "id": "Ya Allah, limpahkanlah shalawat dan salam kepada junjungan kami Nabi Muhammad dan kepada keluarganya."
       },
-      "source": "Taberânî (dinimizislam.com Aid=1969)"
+      "source": "Taberânî"
     },
     {
       "id": "d00023",
@@ -678,7 +678,7 @@
         "es": "No hay poder ni fuerza sino en Alá, el Altísimo, el Grandioso.",
         "id": "Tiada daya dan kekuatan kecuali dengan pertolongan Allah Yang Maha Tinggi lagi Maha Agung."
       },
-      "source": "Ebu Nuaym, Şir'a (dinimizislam.com Aid=1941, 1969)"
+      "source": "Ebu Nuaym, Şir'a"
     },
     {
       "id": "d00024",
@@ -707,7 +707,7 @@
         "es": "Oh Dios, ten piedad de nuestro Profeta Muhammad y de la gente de nuestro Profeta Muhammad.",
         "id": "Ya Allah, rahmatilah Nabi kami Muhammad dan umat Nabi kami Muhammad."
       },
-      "source": "Taberânî (dinimizislam.com Aid=1969)"
+      "source": "Taberânî"
     },
     {
       "id": "d00025",
@@ -736,7 +736,7 @@
         "es": "Le pido perdón a Dios por todo (todos los pecados) que a Dios no le gusta o aprueba.",
         "id": "Aku memohon ampun kepada Allah atas segala sesuatu (segala dosa) yang tidak disukai atau diridhai Allah."
       },
-      "source": "Mektubat-ı Masumiyye (dinimizislam.com Aid=1991)"
+      "source": "Mektubat-ı Masumiyye"
     },
     {
       "id": "d00026",
@@ -765,7 +765,7 @@
         "es": "Oh Alá, Tú eres mi Señor, no hay más dios que Tú. Me creaste y soy Tu siervo, y permanezco fiel a Tu pacto y promesa tanto como puedo. Me refugio en Ti del mal de lo que he hecho. Reconozco Tu gracia sobre mí y reconozco mi pecado, perdóname pues nadie perdona los pecados excepto Tú.",
         "id": "Ya Allah, Engkau adalah Tuhanku, tidak ada Tuhan yang berhak disembah selain Engkau. Engkau telah menciptakanku dan aku adalah hamba-Mu, dan aku berada dalam ikrar dan janji-Mu semampuku. Aku berlindung kepada-Mu dari keburukan apa yang kuperbuat. Aku mengakui nikmat-Mu kepadaku dan aku mengakui dosaku, maka ampunilah aku, karena sesungguhnya tidak ada yang mengampuni dosa selain Engkau."
       },
-      "source": "Buhârî (dinimizislam.com Aid=1941, 1969)"
+      "source": "Buhârî"
     },
     {
       "id": "d00027",
@@ -794,7 +794,7 @@
         "es": "No hay más dios que Alá, y Muhammad es el Mensajero de Alá.",
         "id": "Tiada Tuhan yang berhak disembah selain Allah, dan Muhammad adalah utusan Allah."
       },
-      "source": "Buhârî, Tirmizî (dinimizislam.com Aid=1969)"
+      "source": "Buhârî, Tirmizî"
     },
     {
       "id": "d00028",
@@ -823,7 +823,7 @@
         "es": "Pido perdón al Todopoderoso Alá, no hay más dios que Él, y me arrepiento ante Él. Señor, perdóname.",
         "id": "Aku memohon ampun kepada Allah Yang Maha Kuasa, tidak ada Tuhan selain Dia, dan aku bertobat kepada - Nya. Tuhan, maafkan aku."
       },
-      "source": "Meâric-ül Hidâye, Tergîb-üs Salât (dinimizislam.com Aid=1969, 1991)"
+      "source": "Meâric-ül Hidâye, Tergîb-üs Salât"
     },
     {
       "id": "d00029",
@@ -852,7 +852,7 @@
         "es": "Pido perdón al Todopoderoso Alá, no hay más dios que Él, y me arrepiento ante Él.",
         "id": "Aku memohon ampun kepada Allah Yang Maha Kuasa, tidak ada Tuhan selain Dia, dan aku bertobat kepada - Nya."
       },
-      "source": "Tirmizî, İbni Mâce (dinimizislam.com Aid=1969, 1991)"
+      "source": "Tirmizî, İbni Mâce"
     },
     {
       "id": "d00030",
@@ -881,7 +881,7 @@
         "es": "Me refugio en las palabras perfectas de Dios de todo tipo de demonios y criaturas venenosas, de todo tipo de mal de ojo.",
         "id": "Aku berlindung pada firman Allah yang sempurna dari segala jenis setan dan makhluk beracun, dari segala jenis mata jahat."
       },
-      "source": "Buhârî (dinimizislam.com Aid=1941)"
+      "source": "Buhârî"
     },
     {
       "id": "d00031",
@@ -910,7 +910,7 @@
         "es": "Oh Dios, el que hace volver los corazones, haz que mi corazón se mantenga firme en tu religión.",
         "id": "Ya Allah, orang yang membolak - balikkan hati, jadikanlah hatiku mantap pada agamamu."
       },
-      "source": "Tirmizî (dinimizislam.com Aid=1941, 1969)"
+      "source": "Tirmizî"
     },
     {
       "id": "d00032",
@@ -997,7 +997,7 @@
         "es": "Yarattığı şeylerin şerrinden Allah'ın noksansız kelimelerine sığınırım.",
         "id": "Yarattığı şeylerin şerrinden Allah'ın noksansız kelimelerine sığınırım."
       },
-      "source": "Müslim (dinimizislam.com Aid=1941, 1969)"
+      "source": "Müslim"
     },
     {
       "id": "d00035",
@@ -1026,7 +1026,7 @@
         "es": "Allah'ı tenzih ederim, hamd Allah'a mahsustur. Allah'tan başka ilah yoktur ve Allah en büyüktür.",
         "id": "Allah'ı tenzih ederim, hamd Allah'a mahsustur. Allah'tan başka ilah yoktur ve Allah en büyüktür."
       },
-      "source": "Müslim, Tirmizî (dinimizislam.com Aid=1941, 1969)"
+      "source": "Müslim, Tirmizî"
     },
     {
       "id": "d00036",
@@ -1055,7 +1055,7 @@
         "es": "¡No hay más dios que Tú! ¡Glorificado seas! En verdad he sido de los injustos. (Al-Anbiya: 87)",
         "id": "Tidak ada Tuhan selain Engkau, Mahasuci Engkau. Sungguh, aku termasuk orang-orang yang zalim. (Al-Anbiya: 87)"
       },
-      "source": "Tirmizî, Kur'an-ı Kerim, Enbiyâ Suresi 87. Ayet (dinimizislam.com Aid=1991)"
+      "source": "Tirmizî, Kur'an-ı Kerim, Enbiyâ Suresi 87. Ayet"
     },
     {
       "id": "d00037",
@@ -1171,7 +1171,7 @@
         "es": "Allah'ım! Günahımı bağışla, kalbimin öfkesini gider ve beni şeytandan koru.",
         "id": "Allah'ım! Günahımı bağışla, kalbimin öfkesini gider ve beni şeytandan koru."
       },
-      "source": "İbni Sünnî (dinimizislam.com Aid=1277)"
+      "source": "İbni Sünnî"
     },
     {
       "id": "d00041",
@@ -1181,7 +1181,7 @@
       "text": "1- Ebubekr-i Sıddık hazretleri\n\n2- Selman-ı Farisi hazretleri\n\n3- Kasım bin Muhammed hazretleri\n\n4- Cafer-i Sadık hazretleri\n\n5- Bayezid-i Bistami hazretleri\n\n6- Ebul Hasan Harkani hazretleri\n\n7- Ebu Ali Farmedi hazretleri\n\n8- Yusuf-i Hemedani hazretleri\n\n9- Abdülhalık-i Goncdüvani hazretleri\n\n10- Arif-i Rivegeri hazretleri\n\n11- Mahmud-i Encirfagnevi hazretleri\n\n12- Ali Ramiteni hazretleri\n\n13- Muhammed Bâbâ Semmasi hazretleri\n\n14- Seyyid Emir Gilâl hazretleri\n\n15- Seyyid Muhammed Behaeddin Buhari hazretleri\n\n16- Alâüddin-i Attâr hazretleri\n\n17- Yakub-i Çerhi hazretleri\n\n18- Ubeydullah-i Ahrâr hazretleri\n\n19- Kâdi Muhammed Zâhid hazretleri\n\n20- Derviş Muhammed hazretleri\n\n21- Hâcegi Muhammed Emkenegi hazretleri\n\n22- Muhammed Bakibillah hazretleri\n\n23- İmam-ı Ahmed Rabbani hazretleri\n\n24- Muhammed Masum Faruki hazretleri\n\n25- Seyfeddin Faruki hazretleri\n\n26- Seyyid Nur Muhammed hazretleri\n\n27- Seyyid Mazhar-ı Can-ı Canan hazretleri\n\n28- Seyyid Abdullah Dehlevi hazretleri\n\n29- Mevlana Halid-i Bağdâdi hazretleri\n\n30- Seyyid Abdullah Şemdini hazretleri\n\n31- Seyyid Tâhâ-yı Hakkâri hazretleri\n\n32- Seyyid Muhammed Sâlih hazretleri\n\n33- Seyyid Sıbgatullah-i Hizâni hazretleri\n\n34- Seyyid Fehim-i Arvâsi hazretleri\n\n35- Seyyid Abdülhakim-i Arvâsi hazretleri\n\n36- Hüseyin Hilmi Işık Efendi hazretleri",
       "arabic": "Silsile-i Aliyye Büyükleri",
       "meaning": "Silsile-i Aliyye: Peygamber Efendimizden günümüze kadar gelen Ehl-i sünnet tasavvuf büyüklerinin manevi silsilesidir. Dualarda vesile kılınarak feyiz ve bereket umulur.",
-      "source": "dinimizislam.com (Aid=1992, Aid=4787)",
+      "source": "İslam Büyükleri",
       "goal": 1,
       "names": {
         "en": "silsiliyeyi Ali'ye",
@@ -1288,7 +1288,7 @@
         "es": "Allah’ım! Bana ve yaratıklarından herhangi birine akşam vaktine kadar verdiğin her nimet sendendir. Sen teksin, ortağın yoktur. Hamd sana mahsustur, şükür sana mahsustur.",
         "id": "Allah’ım! Bana ve yaratıklarından herhangi birine akşam vaktine kadar verdiğin her nimet sendendir. Sen teksin, ortağın yoktur. Hamd sana mahsustur, şükür sana mahsustur."
       },
-      "source": "Ebu Davud, Mektubat-ı Rabbani (dinimizislam.com Aid=1941, 1969)"
+      "source": "Ebu Davud, Mektubat-ı Rabbani"
     },
     {
       "id": "d00045",
@@ -1298,7 +1298,7 @@
       "text": "Bismillâhirrahmânirrahîm",
       "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
       "meaning": "Rahmân ve Rahîm olan Allah’ın adıyla.",
-      "source": "Kur'an-ı Kerim, Fatiha Suresi 1. Ayet (dinimizislam.com)",
+      "source": "Kur'an-ı Kerim, Fatiha Suresi 1. Ayet",
       "goal": 1,
       "names": {
         "en": "Basmala",
