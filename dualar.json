@@ -1,5 +1,5 @@
 {
-  "version": 29,
+  "version": 31,
   "items": [
     {
       "id": "d00001",
@@ -310,13 +310,13 @@
       "tur": "genel",
       "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
       "names": {
-        "en": " \"La ilahe illallahü vahdehüla-sharikeleh",
-        "de": " \"La ilahe illallahü vahdehüla-sharikeleh",
-        "fr": " \"La ilahe illallahü vahdehüla-sharikeleh",
-        "ar": " \"لا إله إلا الله vahdehü la - sharkeleh",
-        "ru": " \"La ilahe illallahü vahdehüla-sharikeleh",
-        "es": " \"La ilahe illallahü vahdehüla-sharikeleh",
-        "id": " \"La ilahe illallahü vahdehü la -sharikeleh"
+        "en": "La ilaha illallahu wahdahu la sharika lah",
+        "de": "La ilaha illallahu wahdahu la scharika lah",
+        "fr": "La ilaha illallahu wahdahu la charika lah",
+        "ar": "لا إله إلا الله وحده لا شريك له",
+        "ru": "Ля иляха илляллаху вахдаху ля шарика лях",
+        "es": "La ilaha illallahu wahdahu la sharika lah",
+        "id": "La ilaha illallahu wahdahu la syarika lah"
       },
       "meanings": {
         "en": "There is no god but Allah, the One, the Irresistible. His is the sovereignty and His is the praise. He gives life and causes death, and He has power over all things.",
@@ -719,13 +719,13 @@
       "tur": "genel",
       "arabic": "أَسْتَغْفِرُ اللَّهَ مِنْ كُلِّ مَا كَرِهَ اللَّهُ",
       "names": {
-        "en": "istivar",
-        "de": "istivar",
-        "fr": "istivar",
-        "ar": "إستيفار",
-        "ru": "istivar",
-        "es": "istivar",
-        "id": "istivar"
+        "en": "Istighfar (Seeking Forgiveness)",
+        "de": "Istighfar (Bitte um Vergebung)",
+        "fr": "Istighfar (Demande de pardon)",
+        "ar": "الاستغفار من كل ما كره الله",
+        "ru": "Истигфар (Просьба о прощении)",
+        "es": "Istighfar (Petición de perdón)",
+        "id": "Istighfar (Memohon Ampunan)"
       },
       "meanings": {
         "en": "I ask Allah's forgiveness for everything (all sins) that Allah does not like or approve of.",
@@ -893,13 +893,13 @@
       "tur": "genel",
       "arabic": "اللَّهُمَّ يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
       "names": {
-        "en": "Allahumma",
-        "de": "Allahumma",
-        "fr": "Allahumma",
-        "ar": "اللهمة",
-        "ru": "Аллахумма",
-        "es": "Allahumma",
-        "id": "Allahumma"
+        "en": "Prayer for Steadfastness in Faith",
+        "de": "Bittgebet um Standhaftigkeit im Glauben",
+        "fr": "Invocation pour la fermeté dans la foi",
+        "ar": "دعاء الثبات على الدين (يا مقلب القلوب)",
+        "ru": "Мольба о стойкости в вере",
+        "es": "Súplica por la firmeza en la fe",
+        "id": "Doa Keteguhan Hati dalam Agama"
       },
       "meanings": {
         "en": "O Allah, the one who turns hearts, make my heart steady on your religion.",
@@ -960,13 +960,13 @@
         "id": "Es Elullahel"
       },
       "meanings": {
-        "en": "Büyük Arş'ın Rabbi Yüce Allah'tan sana şifa vermesini dilerim.",
-        "de": "Büyük Arş'ın Rabbi Yüce Allah'tan sana şifa vermesini dilerim.",
-        "fr": "Büyük Arş'ın Rabbi Yüce Allah'tan sana şifa vermesini dilerim.",
-        "ar": "Büyük Arş'ın Rabbi Yüce Allah'tan sana şifa vermesini dilerim.",
-        "ru": "Büyük Arş'ın Rabbi Yüce Allah'tan sana şifa vermesini dilerim.",
-        "es": "Büyük Arş'ın Rabbi Yüce Allah'tan sana şifa vermesini dilerim.",
-        "id": "Büyük Arş'ın Rabbi Yüce Allah'tan sana şifa vermesini dilerim."
+        "en": "I ask Allah the Almighty, Lord of the Magnificent Throne, to heal you.",
+        "de": "Ich bitte Allah, den Allmächtigen, Herrn des gewaltigen Thrones, dich zu heilen.",
+        "fr": "Je demande à Allah le Tout-Puissant, Seigneur du Trône immense, de te guérir.",
+        "ar": "أسأل الله العظيم رب العرش العظيم أن يشفيك شفاءً عاجلاً.",
+        "ru": "Я прошу Аллаха Великого, Господа великого Трона, исцелить тебя.",
+        "es": "Pido a Allah el Todopoderoso, Señor del Trono grandioso, que te cure.",
+        "id": "Aku memohon kepada Allah Yang Maha Agung, Tuhan Pemilik Arsy yang agung, agar menyembuhkanmu."
       },
       "source": "Ebu Davud, Tirmizî"
     },
@@ -989,13 +989,13 @@
         "id": "Euzü bikelimâti"
       },
       "meanings": {
-        "en": "Yarattığı şeylerin şerrinden Allah'ın noksansız kelimelerine sığınırım.",
-        "de": "Yarattığı şeylerin şerrinden Allah'ın noksansız kelimelerine sığınırım.",
-        "fr": "Yarattığı şeylerin şerrinden Allah'ın noksansız kelimelerine sığınırım.",
-        "ar": "Yarattığı şeylerin şerrinden Allah'ın noksansız kelimelerine sığınırım.",
-        "ru": "Yarattığı şeylerin şerrinden Allah'ın noksansız kelimelerine sığınırım.",
-        "es": "Yarattığı şeylerin şerrinden Allah'ın noksansız kelimelerine sığınırım.",
-        "id": "Yarattığı şeylerin şerrinden Allah'ın noksansız kelimelerine sığınırım."
+        "en": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
+        "de": "Ich suche Zuflucht bei den vollkommenen Worten Allahs vor dem Übel dessen, was Er erschaffen hat.",
+        "fr": "Je cherche refuge auprès des paroles parfaites d'Allah contre le mal de ce qu'Il a créé.",
+        "ar": "أعوذ بكلمات الله التامات من شر ما خلق.",
+        "ru": "Прибегаю к совершенным словам Аллаха от зла того, что Он сотворил.",
+        "es": "Me refugio en las palabras perfectas de Allah del mal de lo que Él ha creado.",
+        "id": "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan apa yang Dia ciptakan."
       },
       "source": "Müslim"
     },
@@ -1018,13 +1018,13 @@
         "id": "Sübhânallahi vel"
       },
       "meanings": {
-        "en": "Allah'ı tenzih ederim, hamd Allah'a mahsustur. Allah'tan başka ilah yoktur ve Allah en büyüktür.",
-        "de": "Allah'ı tenzih ederim, hamd Allah'a mahsustur. Allah'tan başka ilah yoktur ve Allah en büyüktür.",
-        "fr": "Allah'ı tenzih ederim, hamd Allah'a mahsustur. Allah'tan başka ilah yoktur ve Allah en büyüktür.",
-        "ar": "Allah'ı tenzih ederim, hamd Allah'a mahsustur. Allah'tan başka ilah yoktur ve Allah en büyüktür.",
-        "ru": "Allah'ı tenzih ederim, hamd Allah'a mahsustur. Allah'tan başka ilah yoktur ve Allah en büyüktür.",
-        "es": "Allah'ı tenzih ederim, hamd Allah'a mahsustur. Allah'tan başka ilah yoktur ve Allah en büyüktür.",
-        "id": "Allah'ı tenzih ederim, hamd Allah'a mahsustur. Allah'tan başka ilah yoktur ve Allah en büyüktür."
+        "en": "Glory be to Allah, praise be to Allah, there is no deity except Allah, and Allah is the Greatest.",
+        "de": "Gepriesen sei Allah, alles Lob gebührt Allah, es gibt keinen Gott außer Allah, und Allah ist der Größte.",
+        "fr": "Gloire à Allah, louange à Allah, il n'y a de divinité qu'Allah, et Allah est le Plus Grand.",
+        "ar": "سبحان الله والحمد لله ولا إله إلا الله والله أكبر.",
+        "ru": "Слава Аллаху, хвала Аллаху, нет бога, кроме Аллаха, и Аллах Велик.",
+        "es": "Gloria a Allah, alabado sea Allah, no hay más dios que Allah y Allah es el Más Grande.",
+        "id": "Maha Suci Allah, segala puji bagi Allah, tidak ada Tuhan selain Allah, dan Allah Maha Besar."
       },
       "source": "Müslim, Tirmizî"
     },
@@ -1096,13 +1096,13 @@
       "tur": "genel",
       "arabic": "رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا",
       "names": {
-        "en": "sıkıntı",
-        "de": "sıkıntı",
-        "fr": "sıkıntı",
-        "ar": "رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ",
-        "ru": "sıkıntı",
-        "es": "sıkıntı",
-        "id": "sıkıntı"
+        "en": "Prayer for Relief from Hardship (Al-Kahf 10)",
+        "de": "Bittgebet um Erleichterung in Not (Al-Kahf 10)",
+        "fr": "Invocation pour la délivrance de l'épreuve (Al-Kahf 10)",
+        "ar": "دعاء طلب الرحمة والرشاد (الكهف ١٠)",
+        "ru": "Мольба об избавлении от трудностей (Аль-Кахф 10)",
+        "es": "Súplica para aliviar la angustia (Al-Kahf 10)",
+        "id": "Doa Keluar dari Kesulitan (Al-Kahf 10)"
       },
       "meanings": {
         "en": "Our Lord, grant us mercy from Yourself and guide us to the right course in our affair.",
@@ -1125,13 +1125,13 @@
       "tur": "genel",
       "arabic": "وَقُلْ رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ. وَأَعُوذُ بِكَ رَبِّ أَنْ يَحْضُرُونِ",
       "names": {
-        "en": "şeytan",
-        "de": "şeytan",
-        "fr": "şeytan",
-        "ar": "وَقُلْ رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ",
-        "ru": "şeytan",
-        "es": "şeytan",
-        "id": "şeytan"
+        "en": "Seeking Refuge from Shaytan (Al-Mu'minun 97-98)",
+        "de": "Zuflucht vor dem Teufel (Al-Mu'minun 97-98)",
+        "fr": "Refuge contre Satan (Al-Mu'minun 97-98)",
+        "ar": "الاستعاذة من همزات الشياطين (المؤمنون ٩٧-٩٨)",
+        "ru": "Прибегание к защите от шайтана (Аль-Муминун 97-98)",
+        "es": "Refugio contra Satanás (Al-Mu'minun 97-98)",
+        "id": "Doa Perlindungan dari Setan (Al-Mu'minun 97-98)"
       },
       "meanings": {
         "en": "And say: My Lord, I seek refuge in You from the incitements of the devils, and I seek refuge in You, my Lord, lest they be present with me.",
@@ -1163,13 +1163,13 @@
         "id": "Gadap"
       },
       "meanings": {
-        "en": "Allah'ım! Günahımı bağışla, kalbimin öfkesini gider ve beni şeytandan koru.",
-        "de": "Allah'ım! Günahımı bağışla, kalbimin öfkesini gider ve beni şeytandan koru.",
-        "fr": "Allah'ım! Günahımı bağışla, kalbimin öfkesini gider ve beni şeytandan koru.",
-        "ar": "Allah'ım! Günahımı bağışla, kalbimin öfkesini gider ve beni şeytandan koru.",
-        "ru": "Allah'ım! Günahımı bağışla, kalbimin öfkesini gider ve beni şeytandan koru.",
-        "es": "Allah'ım! Günahımı bağışla, kalbimin öfkesini gider ve beni şeytandan koru.",
-        "id": "Allah'ım! Günahımı bağışla, kalbimin öfkesini gider ve beni şeytandan koru."
+        "en": "O Allah, forgive my sin, remove the anger of my heart, and protect me from Satan.",
+        "de": "O Allah, vergib mir meine Sünde, nimm den Zorn aus meinem Herzen und beschütze mich vor dem Teufel.",
+        "fr": "Ô Allah, pardonne mon péché, dissipe la colère de mon cœur et protège-moi de Satan.",
+        "ar": "اللهم اغفر لي ذنبي وأذهب غيظ قلبي وأجرني من الشيطان.",
+        "ru": "О Аллах, прости мне грех мой, удали гнев из сердца моего и защити меня от шайтана.",
+        "es": "¡Oh Allah! Perdona mi pecado, aparta la ira de mi corazón y protégeme de Satanás.",
+        "id": "Ya Allah, ampunilah dosaku, hilangkanlah kemarahan hatiku, dan lindungilah aku dari godaan setan."
       },
       "source": "İbni Sünnî"
     },
@@ -1184,21 +1184,22 @@
       "source": "İslam Büyükleri",
       "goal": 1,
       "names": {
-        "en": "silsiliyeyi Ali'ye",
-        "de": "silsiliyeyi Ali'ye",
-        "fr": "silsiliyeyi Ali'ye",
-        "ru": "silsiliyeyi Ali'ye",
-        "es": "silsiliyeyi Ali'ye",
-        "id": "silsiliyeyi Ali'ye"
+        "en": "Masters of the Golden Chain (Silsila-i Aliyya)",
+        "de": "Meister der Goldenen Kette (Silsila-i Aliyya)",
+        "fr": "Maîtres de la Chaîne d'Or (Silsila-i Aliyya)",
+        "ru": "Наставники Золотой Цепи (Сильсиля-и Алийя)",
+        "es": "Maestros de la Cadena Dorada (Silsila-i Aliyya)",
+        "id": "Para Guru Silsilah Aliyyah",
+        "ar": "أكابر السلسلة العلية"
       },
       "meanings": {
-        "en": "Silsile-i Aliyye (Büyükler Silsilesi): Peygamber Efendimizden günümüze kadar tasavvufi yolla gelen İslam büyüklerinin, manevi silsilenin ismidir. Dualarda zikredilen isimler bu silsilenin manevi önderleridir.",
-        "de": "Silsile-i Aliyye (Büyükler Silsilesi): Peygamber Efendimizden günümüze kadar tasavvufi yolla gelen İslam büyüklerinin, manevi silsilenin ismidir. Dualarda zikredilen isimler bu silsilenin manevi önderleridir.",
-        "fr": "Silsile-i Aliyye (Büyükler Silsilesi): Peygamber Efendimizden günümüze kadar tasavvufi yolla gelen İslam büyüklerinin, manevi silsilenin ismidir. Dualarda zikredilen isimler bu silsilenin manevi önderleridir.",
-        "ar": "Silsile-i Aliyye (Büyükler Silsilesi): Peygamber Efendimizden günümüze kadar tasavvufi yolla gelen İslam büyüklerinin, manevi silsilenin ismidir. Dualarda zikredilen isimler bu silsilenin manevi önderleridir.",
-        "ru": "Silsile-i Aliyye (Büyükler Silsilesi): Peygamber Efendimizden günümüze kadar tasavvufi yolla gelen İslam büyüklerinin, manevi silsilenin ismidir. Dualarda zikredilen isimler bu silsilenin manevi önderleridir.",
-        "es": "Silsile-i Aliyye (Büyükler Silsilesi): Peygamber Efendimizden günümüze kadar tasavvufi yolla gelen İslam büyüklerinin, manevi silsilenin ismidir. Dualarda zikredilen isimler bu silsilenin manevi önderleridir.",
-        "id": "Silsile-i Aliyye (Büyükler Silsilesi): Peygamber Efendimizden günümüze kadar tasavvufi yolla gelen İslam büyüklerinin, manevi silsilenin ismidir. Dualarda zikredilen isimler bu silsilenin manevi önderleridir."
+        "en": "Silsila-i Aliyya: The spiritual chain of Sunni Sufi masters extending from the Prophet (peace be upon him) to the present day. They are mentioned as a means of seeking spiritual blessing in supplications.",
+        "de": "Silsila-i Aliyya: Die spirituelle Kette sunnitischer Sufi-Meister vom Propheten (Friede sei mit ihm) bis in die Gegenwart. Sie werden in Bittgebeten erwähnt, um Segen und geistige Fülle zu erbitten.",
+        "fr": "Silsila-i Aliyya : La chaîne spirituelle des maîtres soufis sunnites s'étendant du Prophète (paix et bénédictions sur lui) jusqu'à nos jours, évoquée dans les invocations pour solliciter la bénédiction divine.",
+        "ar": "السلسلة العلية: هي السلسلة الروحية المباركة لأكابر علماء أهل السنة المتصل سندهم من النبي صلى الله عليه وسلم إلى يومنا هذا، ويُتوسل بذكرهم في الدعاء رجاء البركة والفيض.",
+        "ru": "Сильсиля-и Алийя: Духовная цепь суннитских суфийских наставников, восходящая от Пророка (мир ему и благословение) до наших дней. Упоминается в мольбах в надежде на благодать и духовную поддержку.",
+        "es": "Silsila-i Aliyya: La cadena espiritual de maestros sufíes suníes desde el Profeta (la paz sea con él) hasta nuestros días, mencionada en las súplicas para pedir bendición y guía espiritual.",
+        "id": "Silsilah Aliyyah: Mata rantai spiritual para guru tasawuf Ahlussunnah dari Rasulullah shallallahu 'alaihi wa sallam hingga masa kini, yang disebut dalam doa untuk mengharap keberkahan."
       }
     },
     {
@@ -1212,12 +1213,13 @@
       "source": "Özel Münâcât",
       "goal": 1,
       "names": {
-        "en": "duam",
-        "de": "duam",
-        "fr": "duam",
-        "ru": "duam",
-        "es": "duam",
-        "id": "duam"
+        "en": "Prayer for a Blessed Life and Good End",
+        "de": "Bittgebet für ein gesegnetes Leben und ein gutes Ende",
+        "fr": "Invocation pour une vie bénie et une belle fin",
+        "ru": "Мольба о благословенной жизни и благом конце",
+        "es": "Súplica por una vida bendecida y un buen final",
+        "id": "Doa Umur Berkah dan Husnul Khatimah",
+        "ar": "دعاء العمر المبارك وحسن الخاتمة"
       },
       "meanings": {
         "en": "O Lord! Grant me the ability to perform my prayers beautifully until my death, and to fulfill my acts of worship with ease and without neglect. My Lord! Grant me good health, well-being, and clarity of mind to attend to my own needs until my last breath. O Allah! Bless me with a life filled with dignity and honor, without becoming bedridden or being a burden to anyone. O Allah! Grant me to behold the radiant countenance of our Prophet sallallahu alayhi wa sallam and to breathe my last with faith by reciting the testimony of faith. Amin.",
@@ -1241,21 +1243,22 @@
       "source": "İslam Büyükleri",
       "goal": 1,
       "names": {
-        "en": "Din Büyükleri",
-        "de": "Din Büyükleri",
-        "fr": "Din Büyükleri",
-        "ru": "Din Büyükleri",
-        "es": "Din Büyükleri",
-        "id": "Din Büyükleri"
+        "en": "Great Scholars and Saints (Awliyaullah)",
+        "de": "Große Gelehrte und Heilige (Awliyaullah)",
+        "fr": "Grands Savants et Saints (Awliyaullah)",
+        "ru": "Великие учёные и праведники (Авлияуллах)",
+        "es": "Grandes Sabios y Santos (Awliyaullah)",
+        "id": "Para Ulama Besar dan Wali Allah",
+        "ar": "أكابر العلماء والأولياء والصالحون"
       },
       "meanings": {
-        "en": "İslam tarihinde yaşamış, ilim, irfan ve takvasıyla ümmete önderlik etmiş din büyüklerinin isimleridir. Maneviyatlarından feyiz almak umuduyla zikredilir.",
-        "de": "İslam tarihinde yaşamış, ilim, irfan ve takvasıyla ümmete önderlik etmiş din büyüklerinin isimleridir. Maneviyatlarından feyiz almak umuduyla zikredilir.",
-        "fr": "İslam tarihinde yaşamış, ilim, irfan ve takvasıyla ümmete önderlik etmiş din büyüklerinin isimleridir. Maneviyatlarından feyiz almak umuduyla zikredilir.",
-        "ar": "İslam tarihinde yaşamış, ilim, irfan ve takvasıyla ümmete önderlik etmiş din büyüklerinin isimleridir. Maneviyatlarından feyiz almak umuduyla zikredilir.",
-        "ru": "İslam tarihinde yaşamış, ilim, irfan ve takvasıyla ümmete önderlik etmiş din büyüklerinin isimleridir. Maneviyatlarından feyiz almak umuduyla zikredilir.",
-        "es": "İslam tarihinde yaşamış, ilim, irfan ve takvasıyla ümmete önderlik etmiş din büyüklerinin isimleridir. Maneviyatlarından feyiz almak umuduyla zikredilir.",
-        "id": "İslam tarihinde yaşamış, ilim, irfan ve takvasıyla ümmete önderlik etmiş din büyüklerinin isimleridir. Maneviyatlarından feyiz almak umuduyla zikredilir."
+        "en": "The names of great Islamic scholars and saints who guided the community with knowledge, wisdom, and piety, mentioned in supplications in hope of spiritual blessing.",
+        "de": "Die Namen großer islamischer Gelehrter und Gottesfreunde, die die Gemeinschaft mit Wissen, Weisheit und Frömmigkeit leiteten und in Bittgebeten um geistigen Segen erwähnt werden.",
+        "fr": "Les noms des grands savants et saints de l'histoire islamique qui ont guidé la communauté par leur science, leur sagesse et leur piété, évoqués dans les invocations.",
+        "ar": "أسماء أكابر العلماء والأولياء الصالحين في تاريخ الإسلام الذين قادوا الأمة بالعلم والحكمة والتقوى، ويُذكرون في الدعاء رجاء البركة والفيض.",
+        "ru": "Имена великих исламских учёных и праведников, которые вели общину знанием, мудростью и богобоязненностью; упоминаются в мольбах в надежде на духовную благодать.",
+        "es": "Los nombres de grandes sabios y santos de la historia islámica que guiaron a la comunidad con conocimiento, sabiduría y piedad, mencionados en las súplicas buscando bendición espiritual.",
+        "id": "Nama-nama para ulama besar dan wali Allah dalam sejarah Islam yang membimbing umat dengan ilmu, hikmah, dan ketakwaan, yang disebut dalam doa untuk mengharap keberkahan."
       }
     },
     {
@@ -1277,13 +1280,13 @@
         "id": "Allahümme mâ emsa"
       },
       "meanings": {
-        "en": "Allah’ım! Bana ve yaratıklarından herhangi birine akşam vaktine kadar verdiğin her nimet sendendir. Sen teksin, ortağın yoktur. Hamd sana mahsustur, şükür sana mahsustur.",
-        "de": "Allah’ım! Bana ve yaratıklarından herhangi birine akşam vaktine kadar verdiğin her nimet sendendir. Sen teksin, ortağın yoktur. Hamd sana mahsustur, şükür sana mahsustur.",
-        "fr": "Allah’ım! Bana ve yaratıklarından herhangi birine akşam vaktine kadar verdiğin her nimet sendendir. Sen teksin, ortağın yoktur. Hamd sana mahsustur, şükür sana mahsustur.",
-        "ar": "Allah’ım! Bana ve yaratıklarından herhangi birine akşam vaktine kadar verdiğin her nimet sendendir. Sen teksin, ortağın yoktur. Hamd sana mahsustur, şükür sana mahsustur.",
-        "ru": "Allah’ım! Bana ve yaratıklarından herhangi birine akşam vaktine kadar verdiğin her nimet sendendir. Sen teksin, ortağın yoktur. Hamd sana mahsustur, şükür sana mahsustur.",
-        "es": "Allah’ım! Bana ve yaratıklarından herhangi birine akşam vaktine kadar verdiğin her nimet sendendir. Sen teksin, ortağın yoktur. Hamd sana mahsustur, şükür sana mahsustur.",
-        "id": "Allah’ım! Bana ve yaratıklarından herhangi birine akşam vaktine kadar verdiğin her nimet sendendir. Sen teksin, ortağın yoktur. Hamd sana mahsustur, şükür sana mahsustur."
+        "en": "O Allah, whatever blessing I or any of Your creation have reached this evening is from You alone, without partner; to You belongs all praise and thanks.",
+        "de": "O Allah, welche Gnade ich oder irgendeines Deiner Geschöpfe an diesem Abend auch erlangt hat, sie stammt allein von Dir, ohne Partner; Dir gebührt alles Lob und aller Dank.",
+        "fr": "Ô Allah, tout bienfait dont moi-même ou l'une de Tes créatures jouissons ce soir provient de Toi Seul, sans associé ; à Toi la louange et la gratitude.",
+        "ar": "اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.",
+        "ru": "О Аллах, какая бы милость ни пребывала со мной или с кем-либо из Твоих творений этим вечером — она от Тебя одного, нет у Тебя сотоварища; Тебе хвала и Тебе благодарность.",
+        "es": "¡Oh Allah! Cualquier bendición que hayamos alcanzado esta tarde yo o cualquiera de Tus criaturas proviene solo de Ti, sin asociados; a Ti pertenecen la alabanza y el agradecimiento.",
+        "id": "Ya Allah, nikmat apa pun yang aku terima atau diterima oleh salah seorang makhluk-Mu di petang hari ini, semuanya berasal dari-Mu semata, tiada sekutu bagi-Mu; bagi-Mu segala puji dan syukur."
       },
       "source": "Ebu Davud, Mektubat-ı Rabbani"
     },
@@ -1321,11 +1324,11 @@
       "grpid": "g00005",
       "tur": "sabah",
       "name": "Sabah Zikri",
-      "text": "Asbahnâ ve asbahal-mülkü lillâh",
-      "meaning": "Sabaha ulaştık; mülk de Allah'ındır.",
+      "text": "Asbahnâ ve asbahal-mülkü lillâh, vel-hamdü lillâh, lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehül-mülkü ve lehül-hamdü ve hüve alâ külli şey'in kadîr. Rabbi es'elüke hayra mâ fî hâzel-yevmi ve hayra mâ ba'deh, ve eûzü bike min şerri mâ fî hâzel-yevmi ve şerri mâ ba'deh. Rabbi eûzü bike minel-keseli ve sûil-kiber, Rabbi eûzü bike min azâbin fin-nâri ve azâbin fil-kabr.",
+      "meaning": "Sabaha ulaştık, mülk de Allah'ındır. Hamd Allah'a mahsustur. Allah'tan başka ilâh yoktur; O tektir, ortağı yoktur. Mülk O'nundur, hamd O'nadır ve O'nun her şeye gücü yeter. Rabbim! Senden bu günün ve bundan sonrasının hayrını dilerim; bu günün ve bundan sonrasının şerrinden Sana sığınırım. Rabbim! Tembellikten ve yaşlılığın kötülüğünden Sana sığınırım. Rabbim! Cehennem azabından ve kabir azabından Sana sığınırım.",
       "goal": 1,
-      "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ",
-      "source": "Müslim",
+      "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+      "source": "Müslim 2723",
       "names": {
         "en": "Sabah zikri",
         "de": "Sabah zikri",
@@ -1336,13 +1339,13 @@
         "id": "Sabah zikri"
       },
       "meanings": {
-        "en": "We have reached the morning, and all sovereignty belongs to Allah.",
-        "de": "Wir haben den Morgen erreicht, und alle Herrschaft gehört Allah.",
-        "fr": "Nous avons atteint le matin, et la royauté appartient à Allah.",
-        "ar": "أصبحنا وأصبح الملك لله.",
-        "ru": "Мы встретили утро, и вся власть принадлежит Аллаху.",
-        "es": "Hemos amanecido, y la soberanía pertenece a Allah.",
-        "id": "Kami telah memasuki waktu pagi, dan segala kerajaan milik Allah."
+        "en": "We have reached the morning, and all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise, and He is over all things omnipotent. My Lord, I ask You for the good of this day and the good of what follows it, and I seek refuge in You from the evil of this day and the evil of what follows it. My Lord, I seek refuge in You from laziness and senility. My Lord, I seek refuge in You from torment in the Fire and torment in the grave.",
+        "de": "Wir haben den Morgen erreicht, und alle Herrschaft gehört Allah, und alles Lob gebührt Allah. Es gibt keinen Gott außer Allah allein, ohne Partner; Ihm gehört die Herrschaft und Ihm gebührt das Lob, und Er hat Macht über alle Dinge. Mein Herr, ich bitte Dich um das Gute dieses Tages und das Gute dessen, was danach kommt, und ich suche Zuflucht bei Dir vor dem Übel dieses Tages und dem Übel dessen, was danach kommt. Mein Herr, ich suche Zuflucht bei Dir vor Faulheit und den Gebrechen des Alters. Mein Herr, ich suche Zuflucht bei Dir vor der Strafe im Feuer und der Strafe im Grab.",
+        "fr": "Nous voici au matin et la royauté appartient à Allah, et la louange est à Allah. Il n'y a de divinité digne d'adoration qu'Allah Seul, sans associé ; à Lui la royauté, à Lui la louange et Il est Omnipotent. Seigneur, je Te demande le bien de ce jour et le bien de ce qui le suit, et je cherche refuge auprès de Toi contre le mal de ce jour et le mal de ce qui le suit. Seigneur, je cherche refuge auprès de Toi contre la paresse et la décrépitude de la vieillesse. Seigneur, je cherche refuge auprès de Toi contre le châtiment du Feu et le châtiment de la tombe.",
+        "ar": "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر.",
+        "ru": "Мы дожили до утра, и вся власть принадлежит Аллаху, и хвала Аллаху. Нет бога, кроме одного лишь Аллаха, у Которого нет сотоварища; Ему принадлежит власть, Ему хвала, и Он над всякой вещью мощен. Господь мой, я прошу Тебя о благе этого дня и благе того, что последует за ним, и прибегаю к Твоей защите от зла этого дня и зла того, что последует за ним. Господь мой, прибегаю к Тебе от лени и дряхлости старости. Господь мой, прибегаю к Тебе от мучений в Огне и мучений в могиле.",
+        "es": "Hemos amanecido, y toda la soberanía pertenece a Allah, y todas las alabanzas son para Allah. No hay más dios que Allah, Único, sin asociados; Suya es la soberanía, Suya es la alabanza y Él es Todopoderoso. Señor mío, Te pido el bien de este día y el bien de lo que viene después, y me refugio en Ti del mal de este día y del mal de lo que viene después. Señor mío, me refugio en Ti de la pereza y de los males de la vejez. Señor mío, me refugio en Ti del castigo del Fuego y del castigo de la tumba.",
+        "id": "Kami telah memasuki waktu pagi, dan segala kerajaan milik Allah, segala puji bagi Allah. Tidak ada Tuhan yang berhak disembah selain Allah Yang Maha Esa, tidak ada sekutu bagi-Nya; milik-Nya segala kerajaan dan segala puji, dan Dia Maha Kuasa atas segala sesuatu. Wahai Rabbku, aku memohon kepada-Mu kebaikan hari ini dan kebaikan setelahnya, dan aku berlindung kepada-Mu dari kejahatan hari ini dan kejahatan setelahnya. Wahai Rabbku, aku berlindung kepada-Mu dari kemalasan dan keburukan masa tua. Wahai Rabbku, aku berlindung kepada-Mu dari siksa neraka dan siksa kubur."
       }
     },
     {
@@ -1350,10 +1353,10 @@
       "grpid": "g00006",
       "tur": "akşam",
       "name": "Akşam Zikri",
-      "text": "“Emseynâ ve emse’l-mülkü lillâh, vel-hamdu lillâh, lâ ilâhe illallahu vahdehû lâ şerîke leh, lehu’l-mülkü ve lehü’l-hamdü ve hüve alâ külli şey’in kadîr, rabbi es’elüke hayra mâ fî hâzihi’l-leyleti ve hayra mâ ba‘dehâ ve eûzü bike min şerri mâ fi hâzihi’l-leyleti ve şerri mâ ba‘dehâ, rabbi eûzü bike mine’l-keseli ve sûi’l-kiber, eûzü bike min azâbi’n-nâr ve azâbi’l-kabr",
-      "arabic": "وعَن ابْن مَسْعُودٍ رضي اللَّه عنهُ قالَ : كانَ نبيُّ اللَّهِ صَلّى اللهُ عَلَيْهِ وسَلَّم إِذَا أَمسى قال : أَمْسَيْنَا وأَمْسى المُلكُ للَّهِ ، والحمْدُ للَّهِ ، لاَ إِلهَ إِلاَّ اللَّه وحْدَهُ لاَ شَريكَ لَه » قالَ الرواي: أَرَاهُ قال فيهِنَّ : « لهُ المُلكُ وَلَه الحمْدُ وهُوَ عَلى كلِّ شَيءٍ قدِيرٌ ، ربِّ أَسْأَلُكَ خَيْرَ مَا في هذِهِ اللَّيلَةِ ، وَخَيْرَ مَا بَعْدَهَا ، وأَعُوذُ بِكَ منْ شَرِّ مَا في هذِهِ اللَّيْلَةِ وشَرِّ ما بعْدَهَا ، ربِّ أَعُوذُ بِكَ من الكَسَلِ ، وَسُوءِ الكِبْرِ ، أعوذُ بِكَ منْ عذَابٍ في النَّار ، وَعَذَابٍ في القبر » وَإِذَا أَصْبحَ قال ذلك أَيْضاً : « أَصْبحْنَا وَأَصْبَحَ المُلْك للَّهِ »رواه مسلم .",
-      "meaning": "Akşama girdik. Bütün mülk Allah’ındır. Hamdü senâ da O’na mahsustur. Allah’tan başka ilâh yoktur; yalnız Allah vardır. O tektir, ortağı yoktur. Mülk O’nundur, hamd O’na mahsustur. O’nun gücü her şeye yeter. Allahım! Bu gecenin ve bundan sonrakilerin hayrını senden dilerim. Bu gecenin ve bundan sonrakilerin şerrinden sana sığınırım. Rabbim! Tembellikten, insanı perişan eden yaşlılıktan sana sığınırım. Cehennem azâbından ve kabir azâbından sana sığınırım.\"",
-      "source": "Müslim",
+      "text": "Emseynâ ve emsel-mülkü lillâh, vel-hamdü lillâh, lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehül-mülkü ve lehül-hamdü ve hüve alâ külli şey'in kadîr. Rabbi es'elüke hayra mâ fî hâzihil-leyleti ve hayra mâ ba'dehâ, ve eûzü bike min şerri mâ fî hâzihil-leyleti ve şerri mâ ba'dehâ. Rabbi eûzü bike minel-keseli ve sûil-kiber, Rabbi eûzü bike min azâbin fin-nâri ve azâbin fil-kabr.",
+      "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+      "meaning": "Akşama ulaştık, mülk de Allah'ındır. Hamd Allah'a mahsustur. Allah'tan başka ilâh yoktur; O tektir, ortağı yoktur. Mülk O'nundur, hamd O'nadır ve O'nun her şeye gücü yeter. Rabbim! Senden bu gecenin ve bundan sonrasının hayrını dilerim; bu gecenin ve bundan sonrasının şerrinden Sana sığınırım. Rabbim! Tembellikten ve yaşlılığın kötülüğünden Sana sığınırım. Rabbim! Cehennem azabından ve kabir azabından Sana sığınırım.",
+      "source": "Müslim 2723",
       "goal": 1,
       "names": {
         "en": "Akşam zikri",
@@ -1365,13 +1368,13 @@
         "id": "Akşam zikri"
       },
       "meanings": {
-        "en": "We have reached the evening, and all sovereignty belongs to Allah.",
-        "de": "Wir haben den Abend erreicht, und alle Herrschaft gehört Allah.",
-        "fr": "Nous avons atteint le soir, et la royauté appartient à Allah.",
-        "ar": "أمسينا وأمسى الملك لله.",
-        "ru": "Мы встретили вечер, и вся власть принадлежит Аллаху.",
-        "es": "Hemos anochecido, y la soberanía pertenece a Allah.",
-        "id": "Kami telah memasuki waktu petang, dan segala kerajaan milik Allah."
+        "en": "We have reached the evening, and all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise, and He is over all things omnipotent. My Lord, I ask You for the good of this night and the good of what follows it, and I seek refuge in You from the evil of this night and the evil of what follows it. My Lord, I seek refuge in You from laziness and senility. My Lord, I seek refuge in You from torment in the Fire and torment in the grave.",
+        "de": "Wir haben den Abend erreicht, und alle Herrschaft gehört Allah, und alles Lob gebührt Allah. Es gibt keinen Gott außer Allah allein, ohne Partner; Ihm gehört die Herrschaft und Ihm gebührt das Lob, und Er hat Macht über alle Dinge. Mein Herr, ich bitte Dich um das Gute dieser Nacht und das Gute dessen, was danach kommt, und ich suche Zuflucht bei Dir vor dem Übel dieser Nacht und dem Übel dessen, was danach kommt. Mein Herr, ich suche Zuflucht bei Dir vor Faulheit und den Gebrechen des Alters. Mein Herr, ich suche Zuflucht bei Dir vor der Strafe im Feuer und der Strafe im Grab.",
+        "fr": "Nous voici au soir et la royauté appartient à Allah, et la louange est à Allah. Il n'y a de divinité digne d'adoration qu'Allah Seul, sans associé ; à Lui la royauté, à Lui la louange et Il est Omnipotent. Seigneur, je Te demande le bien de cette nuit et le bien de ce qui la suit, et je cherche refuge auprès de Toi contre le mal de cette nuit et le mal de ce qui la suit. Seigneur, je cherche refuge auprès de Toi contre la paresse et la décrépitude de la vieillesse. Seigneur, je cherche refuge auprès de Toi contre le châtiment du Feu et le châtiment de la tombe.",
+        "ar": "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر.",
+        "ru": "Мы дожили до вечера, и вся власть принадлежит Аллаху, и хвала Аллаху. Нет бога, кроме одного лишь Аллаха, у Которого нет сотоварища; Ему принадлежит власть, Ему хвала, и Он над всякой вещью мощен. Господь мой, я прошу Тебя о благе этой ночи и благе того, что последует за ней, и прибегаю к Твоей защите от зла этой ночи и зла того, что последует за ней. Господь мой, прибегаю к Тебе от лени и дряхлости старости. Господь мой, прибегаю к Тебе от мучений в Огне и мучений в могиле.",
+        "es": "Hemos anochecido, y toda la soberanía pertenece a Allah, y todas las alabanzas son para Allah. No hay más dios que Allah, Único, sin asociados; Suya es la soberanía, Suya es la alabanza y Él es Todopoderoso. Señor mío, Te pido el bien de esta noche y el bien de lo que viene después, y me refugio en Ti del mal de esta noche y del mal de lo que viene después. Señor mío, me refugio en Ti de la pereza y de los males de la vejez. Señor mío, me refugio en Ti del castigo del Fuego y del castigo de la tumba.",
+        "id": "Kami telah memasuki waktu petang, dan segala kerajaan milik Allah, segala puji bagi Allah. Tidak ada Tuhan yang berhak disembah selain Allah Yang Maha Esa, tidak ada sekutu bagi-Nya; milik-Nya segala kerajaan dan segala puji, dan Dia Maha Kuasa atas segala sesuatu. Wahai Rabbku, aku memohon kepada-Mu kebaikan malam ini dan kebaikan setelahnya, dan aku berlindung kepada-Mu dari kejahatan malam ini dan kejahatan setelahnya. Wahai Rabbku, aku berlindung kepada-Mu dari kemalasan dan keburukan masa tua. Wahai Rabbku, aku berlindung kepada-Mu dari siksa neraka dan siksa kubur."
       }
     },
     {
@@ -1553,10 +1556,10 @@
       "grpid": "g00005",
       "tur": "sabah",
       "name": "Afiyet Duası",
-      "text": "Allâhümme innî es’elükel-afve vel-âfiyete fid-dünyâ vel-âhireh",
-      "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",
-      "meaning": "Allah'ım! Senden dünyada ve ahirette af ve afiyet dilerim.",
-      "source": "Ebu Davud, İbn Mace",
+      "text": "Allâhümme innî es'elükel-afve vel-âfiyete fid-dünyâ vel-âhireh. Allâhümme innî es'elükel-afve vel-âfiyete fî dînî ve dünyâye ve ehlî ve mâlî. Allâhümmestür avrâtî ve âmin rav'âtî. Allâhümmahfaznî min beyni yedeyye ve min halfî ve an yemînî ve an şimâlî ve min fevkî, ve eûzü bi-azametike en uğtâle min tahtî.",
+      "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+      "meaning": "Allah'ım! Senden dünyada ve ahirette af ve afiyet dilerim. Allah'ım! Senden dinim, dünyam, ailem ve malım hakkında af ve afiyet dilerim. Allah'ım! Ayıplarımı ört ve korkularımdan beni emin kıl. Allah'ım! Beni önümden, arkamdan, sağımdan, solumdan ve üstümden koru; altımdan ansızın helak edilmekten de Senin azametine sığınırım.",
+      "source": "Ebû Dâvûd 5074, İbn Mâce 3871",
       "goal": 1,
       "names": {
         "en": "Afiyet duası",
@@ -1568,13 +1571,13 @@
         "id": "Afiyet duası"
       },
       "meanings": {
-        "en": "O Allah, I ask You for pardon and well-being in this world and in the Hereafter.",
-        "de": "O Allah, ich bitte Dich um Vergebung und Wohlergehen in dieser Welt und im Jenseits.",
-        "fr": "Ô Allah, je Te demande le pardon et la santé ici-bas et dans l'au-delà.",
-        "ar": "اللهم إني أسألك العفو والعافية في الدنيا والآخرة.",
-        "ru": "О Аллах, я прошу у Тебя прощения и благополучия в этом мире и в Последней жизни.",
-        "es": "¡Oh Allah! Te pido perdón y bienestar en esta vida y en la otra.",
-        "id": "Ya Allah, aku memohon kepada-Mu ampunan dan kesehatan di dunia dan akhirat."
+        "en": "O Allah, I ask You for pardon and well-being in this world and the Hereafter. O Allah, I ask You for pardon and well-being in my religion, my worldly affairs, my family, and my wealth. O Allah, conceal my faults and calm my fears. O Allah, protect me from before me and behind me, from my right and my left, and from above me, and I seek refuge in Your greatness from being destroyed unexpectedly from beneath me.",
+        "de": "O Allah, ich bitte Dich um Vergebung und Wohlergehen in dieser Welt und im Jenseits. O Allah, ich bitte Dich um Vergebung und Wohlergehen in meiner Religion, meinem weltlichen Leben, meiner Familie und meinem Besitz. O Allah, bedecke meine Fehler und beruhige meine Ängste. O Allah, beschütze mich von vorne und von hinten, von meiner Rechten und meiner Linken und von oben, und ich suche Zuflucht bei Deiner Größe davor, unerwartet von unten vernichtet zu werden.",
+        "fr": "Ô Allah, je Te demande le pardon et le salut ici-bas et dans l'au-delà. Ô Allah, je Te demande le pardon et le salut dans ma religion, ma vie d'ici-bas, ma famille et mes biens. Ô Allah, couvre mes défauts et apaise mes frayeurs. Ô Allah, protège-moi devant moi et derrière moi, à ma droite et à ma gauche, et au-dessus de moi, et je cherche refuge auprès de Ta grandeur contre le fait d'être saisi par-dessous.",
+        "ar": "اللهم إني أسألك العفو والعافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي، اللهم استر عوراتي وآمن روعاتي، اللهم احفظني من بين يدي ومن خلفي وعن يميني وعن شمالي ومن فوقي، وأعوذ بعظمتك أن أغتال من تحتي.",
+        "ru": "О Аллах, я прошу у Тебя прощения и благополучия в этом мире и в мире вечном. О Аллах, я прошу у Тебя прощения и благополучия в моей религии, моих мирских делах, моей семье и моём имуществе. О Аллах, скрой мои недостатки и огради меня от страхов. О Аллах, защити меня спереди и сзади, справа и слева, и сверху, и прибегаю к Твоему величию от того, чтобы быть погубленным снизу.",
+        "es": "¡Oh Allah! Te pido perdón y bienestar en esta vida y en la otra. ¡Oh Allah! Te pido perdón y bienestar en mi religión, en mis asuntos mundanos, en mi familia y en mis bienes. ¡Oh Allah! Cubre mis faltas y calma mis temores. ¡Oh Allah! Protégeme por delante y por detrás, por mi derecha y por mi izquierda, y por encima de mí, y me refugio en Tu grandeza de ser destruido inesperadamente desde abajo.",
+        "id": "Ya Allah, aku memohon kepada-Mu ampunan dan keselamatan di dunia dan akhirat. Ya Allah, aku memohon kepada-Mu ampunan dan keselamatan dalam agamaku, duniaku, keluargaku, dan hartaku. Ya Allah, tutupilah aib-aibku dan tenangkanlah rasa takutku. Ya Allah, jagalah aku dari depanku, dari belakangku, dari kananku, dari kiriku, dan dari atasku, dan aku berlindung dengan keagungan-Mu agar tidak dibinasakan secara tiba-tiba dari bawahku."
       }
     },
     {
@@ -1597,13 +1600,13 @@
         "id": "Allahümme inni es'elükel afve vel afiyete"
       },
       "meanings": {
-        "en": "Allah'ım! Senden af ve afiyet isterim.",
-        "de": "Allah'ım! Senden af ve afiyet isterim.",
-        "fr": "Allah'ım! Senden af ve afiyet isterim.",
-        "ar": "Allah'ım! Senden af ve afiyet isterim.",
-        "ru": "Allah'ım! Senden af ve afiyet isterim.",
-        "es": "Allah'ım! Senden af ve afiyet isterim.",
-        "id": "Allah'ım! Senden af ve afiyet isterim."
+        "en": "O Allah, I ask You for pardon and well-being.",
+        "de": "O Allah, ich bitte Dich um Vergebung und Wohlergehen.",
+        "fr": "Ô Allah, je Te demande le pardon et la préservation.",
+        "ar": "اللهم إني أسألك العفو والعافية.",
+        "ru": "О Аллах, я прошу у Тебя прощения и благополучия.",
+        "es": "¡Oh Allah! Te pido perdón y bienestar.",
+        "id": "Ya Allah, aku memohon kepada-Mu ampunan dan keselamatan."
       }
     },
     {
@@ -1611,10 +1614,10 @@
       "grpid": "g00005",
       "tur": "sabah",
       "name": "Sabah Şahitliği Duası",
-      "text": "Allâhümme innî asbahtü üşhidüke ve üşhidü hamelete arşike ve melâiketeke ve cemîa halqıke enneke entellâhu lâ ilâhe illa ente ve enne Muhammeden abdüke ve rasûlük.",
-      "arabic": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ",
-      "meaning": "Allah'ım! Bu sabah Seni, Arşını taşıyanları, meleklerini ve bütün yaratıklarını şahit tutarım ki Sen Allah'sın, Senden başka ilah yoktur.",
-      "source": "Ebu Davud",
+      "text": "Allâhümme innî asbahtü üşhidüke ve üşhidü hamelete arşike ve melâiketeke ve cemîa halkıke enneke entellâhü lâ ilâhe illâ ente vahdeke lâ şerîke leke ve enne Muhammeden abdüke ve resûlük.",
+      "arabic": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
+      "meaning": "Allah'ım! Bu sabah Seni, Arşını taşıyanları, meleklerini ve bütün yaratıklarını şahit tutarım ki Sen Allah'sın, Senden başka ilâh yoktur; Sen teksin, ortağın yoktur ve Muhammed Senin kulun ve resûlündür.",
+      "source": "Ebû Dâvûd 5069",
       "goal": 4,
       "names": {
         "en": "Sabah şahitliği",
@@ -1626,13 +1629,13 @@
         "id": "Sabah şahitliği"
       },
       "meanings": {
-        "en": "O Allah, this morning I call You to witness, and the bearers of Your Throne, Your angels and all Your creation, that You are Allah; there is no deity except You.",
-        "de": "O Allah, ich nehme an diesem Morgen Dich zum Zeugen, die Träger Deines Thrones, Deine Engel und Deine gesamte Schöpfung, daß Du Allah bist; es gibt keinen Gott außer Dir.",
-        "fr": "Ô Allah, ce matin, je Te prends à témoin, ainsi que les porteurs de Ton Trône, Tes anges et toute Ta création, que Tu es Allah; il n'y a de divinité que Toi.",
-        "ar": "اللهم إني أصبحت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله لا إله إلا أنت.",
-        "ru": "О Аллах! Этим утром я призываю в свидетели Тебя, носителей Твоего Трона, Твоих ангелов и всё Твоё творение, что Ты — Аллах, и нет божества, кроме Тебя.",
-        "es": "¡Oh Allah! Esta mañana te tomo por testigo, así como a los portadores de Tu Trono, a Tus ángeles y a toda Tu creación, de que Tú eres Allah; no hay más dios que Tú.",
-        "id": "Ya Allah, pada pagi ini aku mempersaksikan Engkau, para pemikul Arsy-Mu, para malaikat-Mu dan seluruh makhluk-Mu, bahwa Engkau adalah Allah, tiada tuhan selain Engkau."
+        "en": "O Allah, this morning I call upon You, the bearers of Your Throne, Your angels, and all of Your creation to witness that You are Allah, there is no deity worthy of worship except You alone, without partner, and that Muhammad is Your servant and Messenger.",
+        "de": "O Allah, an diesem Morgen rufe ich Dich, die Träger Deines Thrones, Deine Engel und Deine gesamte Schöpfung zu Zeugen, dass Du Allah bist, es keinen Gott außer Dir allein ohne Partner gibt und dass Muhammad Dein Diener und Gesandter ist.",
+        "fr": "Ô Allah, en ce matin, je Te prends à témoin, ainsi que les porteurs de Ton Trône, Tes anges et toute Ta création, que Tu es Allah, qu'il n'y a de divinité qu'en Toi Seul, sans associé, et que Muhammad est Ton serviteur et Ton Messager.",
+        "ar": "اللهم إني أصبحت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله لا إله إلا أنت وحدك لا شريك لك وأن محمداً عبدك ورسولك.",
+        "ru": "О Аллах, этим утром я призываю в свидетели Тебя, носителей Твоего Трона, Твоих ангелов и все Твои творения, что Ты — Аллах, нет бога, кроме Тебя одного, у Которого нет сотоварища, и что Мухаммад — Твой раб и Твой Посланник.",
+        "es": "¡Oh Allah! Esta mañana Te tomo por testigo a Ti, a los portadores de Tu Trono, a Tus ángeles y a toda Tu creación, de que Tú eres Allah, no hay más dios que Tú, Único, sin asociados, y de que Muhammad es Tu siervo y Tu Mensajero.",
+        "id": "Ya Allah, di pagi hari ini aku mempersaksikan Engkau, para pemikul Arsy-Mu, para malaikat-Mu, dan seluruh makhluk-Mu bahwa Engkau adalah Allah, tidak ada Tuhan selain Engkau semata, tiada sekutu bagi-Mu, dan sesungguhnya Muhammad adalah hamba dan utusan-Mu."
       }
     },
     {
@@ -1655,13 +1658,13 @@
         "id": "Uyanma zikri"
       },
       "meanings": {
-        "en": "Bizi öldürdükten sonra dirilten Allah'a hamdolsun; dönüş O'nadır.",
-        "de": "Bizi öldürdükten sonra dirilten Allah'a hamdolsun; dönüş O'nadır.",
-        "fr": "Bizi öldürdükten sonra dirilten Allah'a hamdolsun; dönüş O'nadır.",
-        "ar": "Bizi öldürdükten sonra dirilten Allah'a hamdolsun; dönüş O'nadır.",
-        "ru": "Bizi öldürdükten sonra dirilten Allah'a hamdolsun; dönüş O'nadır.",
-        "es": "Bizi öldürdükten sonra dirilten Allah'a hamdolsun; dönüş O'nadır.",
-        "id": "Bizi öldürdükten sonra dirilten Allah'a hamdolsun; dönüş O'nadır."
+        "en": "All praise is due to Allah who gave us life after having caused us to die, and unto Him is the resurrection.",
+        "de": "Alles Lob gebührt Allah, der uns wieder zum Leben erweckt hat, nachdem Er uns sterben ließ, und zu Ihm ist die Rückkehr.",
+        "fr": "Louange à Allah qui nous a rendu la vie après nous avoir fait mourir, et vers Lui se fera la résurrection.",
+        "ar": "الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور.",
+        "ru": "Хвала Аллаху, Который оживил нас после того, как умертвил нас, и к Нему предстоит воскрешение.",
+        "es": "Todas las alabanzas son para Allah, Quien nos ha devuelto la vida después de habernos hecho morir, y a Él es la resurrección.",
+        "id": "Segala puji bagi Allah yang telah menghidupkan kami kembali setelah mematikan kami, dan hanya kepada-Nya kami dibangkitkan."
       }
     },
     {
@@ -1684,13 +1687,13 @@
         "id": "Yatış zikri"
       },
       "meanings": {
-        "en": "Allah'ım! Senin adınla ölür ve dirilirim.",
-        "de": "Allah'ım! Senin adınla ölür ve dirilirim.",
-        "fr": "Allah'ım! Senin adınla ölür ve dirilirim.",
-        "ar": "Allah'ım! Senin adınla ölür ve dirilirim.",
-        "ru": "Allah'ım! Senin adınla ölür ve dirilirim.",
-        "es": "Allah'ım! Senin adınla ölür ve dirilirim.",
-        "id": "Allah'ım! Senin adınla ölür ve dirilirim."
+        "en": "In Your name, O Allah, I die and I live.",
+        "de": "In Deinem Namen, o Allah, sterbe ich und lebe ich.",
+        "fr": "En Ton nom, ô Allah, je meurs et je vis.",
+        "ar": "باسمك اللهم أموت وأحيا.",
+        "ru": "С именем Твоим, о Аллах, я умираю и оживаю.",
+        "es": "En Tu nombre, ¡oh Allah!, muero y vivo.",
+        "id": "Dengan nama-Mu, ya Allah, aku mati dan aku hidup."
       }
     },
     {
@@ -1713,13 +1716,13 @@
         "id": "Uyku tesbihatı"
       },
       "meanings": {
-        "en": "Allah'ı tenzih ederim; hamd Allah'adır; Allah en büyüktür.",
-        "de": "Allah'ı tenzih ederim; hamd Allah'adır; Allah en büyüktür.",
-        "fr": "Allah'ı tenzih ederim; hamd Allah'adır; Allah en büyüktür.",
-        "ar": "Allah'ı tenzih ederim; hamd Allah'adır; Allah en büyüktür.",
-        "ru": "Allah'ı tenzih ederim; hamd Allah'adır; Allah en büyüktür.",
-        "es": "Allah'ı tenzih ederim; hamd Allah'adır; Allah en büyüktür.",
-        "id": "Allah'ı tenzih ederim; hamd Allah'adır; Allah en büyüktür."
+        "en": "Glory be to Allah 33 times, praise be to Allah 33 times, and Allah is the Greatest 34 times.",
+        "de": "33-mal Gepriesen sei Allah (Subhanallah), 33-mal Alles Lob gebührt Allah (Alhamdulillah) und 34-mal Allah ist der Größte (Allahu Akbar).",
+        "fr": "33 fois Gloire à Allah (Soubhanallah), 33 fois Louange à Allah (Alhamdoulillah) et 34 fois Allah est le Plus Grand (Allahou Akbar).",
+        "ar": "سبحان الله (٣٣)، والحمد لله (٣٣)، والله أكبر (٣٤).",
+        "ru": "33 раза «Слава Аллаху» (Субханаллах), 33 раза «Хвала Аллаху» (Альхамдулиллях) и 34 раза «Аллах Велик» (Аллаху Акбар).",
+        "es": "33 veces Gloria a Allah (Subhanallah), 33 veces Alabado sea Allah (Alhamdulillah) y 34 veces Allah es el Más Grande (Allahu Akbar).",
+        "id": "33 kali Subhanallah (Maha Suci Allah), 33 kali Alhamdulillah (Segala puji bagi Allah), dan 34 kali Allahu Akbar (Allah Maha Besar)."
       }
     },
     {
@@ -1727,28 +1730,28 @@
       "grpid": "g00001",
       "tur": "genel",
       "name": "Muavvizât (İhlas, Felak, Nas)",
-      "text": "İhlâs, Felak ve Nâs Sûreleri",
+      "text": "İhlâs Sûresi:\n1. Kul huvallâhu ehad\n2. Allâhus samed\n3. Lem yelid ve lem yûled\n4. Ve lem yekun lehu kufuven ehad\n\nFelak Sûresi:\n1. Kul eûzu bi rabbil felak\n2. Min şerri mâ halak\n3. Ve min şerri gâsikın izâ vekab\n4. Ve min şerrin neffâsâti fîl ukad\n5. Ve min şerri hâsidin izâ hased\n\nNâs Sûresi:\n1. Kul eûzu bi rabbin nâs\n2. Melikin nâs\n3. İlâhin nâs\n4. Min şerril vesvâsil hannâs\n5. Ellezî yuvesvisu fî sudûrin nâs\n6. Minel cinneti ven nâs",
       "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ\n\nبِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ\n\nبِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ مَلِكِ ٱلنَّاسِ إِلَٰهِ ٱلنَّاسِ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
-      "meaning": "İhlas, Felak ve Nas surelerini okuyarak Allah'ın birliğini ikrar eder ve her türlü şerden O'na sığınırım.",
+      "meaning": "İhlâs Sûresi:\n1. De ki: O Allah tektir.\n2. Allah Samed'dir (her şey O'na muhtaçtır, O hiçbir şeye muhtaç değildir).\n3. O doğurmamış ve doğmamıştır.\n4. Hiçbir şey O'na denk değildir.\n\nFelak Sûresi:\n1. De ki: Sabahın Rabbine sığınırım,\n2. Yarattığı şeylerin şerrinden,\n3. Karanlığı çöktüğü zaman gecenin şerrinden,\n4. Düğümlere üfleyen büyücülerin şerrinden,\n5. Ve haset ettiği zaman hasetçinin şerrinden.\n\nNâs Sûresi:\n1. De ki: İnsanların Rabbine sığınırım,\n2. İnsanların hükümdarına,\n3. İnsanların ilâhına;\n4. O sinsi vesvesecinin şerrinden,\n5. Ki o, insanların göğüslerine vesvese verir,\n6. Gerek cinlerden gerek insanlardan.",
       "source": "Buhari",
       "goal": 3,
       "names": {
-        "en": "Muavvizat",
-        "de": "Muavvizat",
-        "fr": "Muavvizat",
-        "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ",
-        "ru": "Muavvizat",
-        "es": "Muavvizat",
-        "id": "Muavvizat"
+        "en": "Al-Mu'awwidhat (Ikhlas, Falaq, Nas)",
+        "de": "Al-Mu'awwidhat (Ichlas, Falaq, Nas)",
+        "fr": "Al-Mu'awwidhat (Ikhlas, Falaq, Nas)",
+        "ar": "المعوذات (الإخلاص والفلق والناس)",
+        "ru": "Аль-Муаввизат (Ихлас, Фалак, Нас)",
+        "es": "Al-Mu'awwidhat (Ijlas, Falaq, Nas)",
+        "id": "Al-Mu'awwidzat (Ikhlas, Falaq, Nas)"
       },
       "meanings": {
-        "en": "Allah'ın birliğini ilan eder ve O'na sığınırım.",
-        "de": "Allah'ın birliğini ilan eder ve O'na sığınırım.",
-        "fr": "Allah'ın birliğini ilan eder ve O'na sığınırım.",
-        "ar": "Allah'ın birliğini ilan eder ve O'na sığınırım.",
-        "ru": "Allah'ın birliğini ilan eder ve O'na sığınırım.",
-        "es": "Allah'ın birliğini ilan eder ve O'na sığınırım.",
-        "id": "Allah'ın birliğini ilan eder ve O'na sığınırım."
+        "en": "Surah Al-Ikhlas:\n1. Say, \"He is Allah, [who is] One,\n2. Allah, the Eternal Refuge.\n3. He neither begets nor is born,\n4. Nor is there to Him any equivalent.\"\n\nSurah Al-Falaq:\n1. Say, \"I seek refuge in the Lord of daybreak\n2. From the evil of that which He created\n3. And from the evil of darkness when it settles\n4. And from the evil of the blowers in knots\n5. And from the evil of an envier when he envies.\"\n\nSurah An-Nas:\n1. Say, \"I seek refuge in the Lord of mankind,\n2. The Sovereign of mankind.\n3. The God of mankind,\n4. From the evil of the retreating whisperer -\n5. Who whispers [evil] into the breasts of mankind -\n6. From among the jinn and mankind.\"",
+        "de": "Sure Al-Ichlas:\n1. Sag: Er ist Allah, ein Einer,\n2. Allah, der Überlegene.\n3. Er hat nicht gezeugt und ist nicht gezeugt worden,\n4. und niemand ist Ihm jemals gleich.\n\nSure Al-Falaq:\n1. Sag: Ich nehme Zuflucht beim Herrn des Tagesanbruchs\n2. vor dem Übel dessen, was Er erschaffen hat,\n3. und vor dem Übel der Dunkelheit, wenn sie zunimmt,\n4. und vor dem Übel der Knotenanbläserinnen\n5. und vor dem Übel eines (jeden) Neidenden, wenn er neidet.\n\nSure An-Nas:\n1. Sag: Ich nehme Zuflucht beim Herrn der Menschen,\n2. dem König der Menschen,\n3. dem Gott der Menschen,\n4. vor dem Übel des Einflüsterers, des Davonschleichers,\n5. der in die Brüste der Menschen einflüstert,\n6. von den Ginn und den Menschen.",
+        "fr": "Sourate Al-Ikhlas:\n1. Dis: «Il est Allah, Unique.\n2. Allah, Le Seul à être imploré pour ce que nous désirons.\n3. Il n'a jamais engendré, n'a pas été engendré non plus.\n4. Et nul n'est égal à Lui».\n\nSourate Al-Falaq:\n1. Dis: «Je cherche protection auprès du Seigneur de l'aube naissante,\n2. contre le mal des êtres qu'Il a créés,\n3. contre le mal de l'obscurité quand elle s'approfondit,\n4. contre le mal de celles qui soufflent [les sorcières] sur les nœuds,\n5. et contre le mal de l'envieux quand il envie».\n\nSourate An-Nas:\n1. Dis: «Je cherche protection auprès du Seigneur des hommes.\n2. Le Souverain des hommes,\n3. Dieu des hommes,\n4. contre le mal du mauvais conseiller, furtif,\n5. qui souffle le mal dans les poitrines des hommes,\n6. qu'il (le conseiller) soit un djinn, ou un être humain».",
+        "ar": "سورة الإخلاص:\n1. قل -أيها الرسول-: هو الله المتفرد بالألوهية والربوبية والأسماء والصفات، لا يشاركه أحد فيها.\n2. الله وحده المقصود في قضاء الحوائج والرغائب.\n3. ليس له ولد ولا والد ولا صاحبة.\n4. ولم يكن له مماثلا ولا مشابهًا أحد من خلقه، لا في أسمائه ولا في صفاته، ولا في أفعاله، تبارك وتعالى وتقدَّس.\n\nسورة الفلق:\n1. قل -أيها الرسول-: أعوذ وأعتصم برب الفلق، وهو الصبح.\n2. من شر جميع المخلوقات وأذاها.\n3. ومن شر ليل شديد الظلمة إذا دخل وتغلغل، وما فيه من الشرور والمؤذيات.\n4. ومن شر الساحرات اللاتي ينفخن فيما يعقدن من عُقَد بقصد السحر.\n5. ومن شر حاسد مبغض للناس إذا حسدهم على ما وهبهم الله من نعم، وأراد زوالها عنهم، وإيقاع الأذى بهم.\n\nسورة الناس:\n1. قل -أيها الرسول-: أعوذ وأعتصم برب الناس، القادر وحده على ردِّ شر الوسواس.\n2. ملك الناس المتصرف في كل شؤونهم، الغنيِّ عنهم.\n3. إله الناس الذي لا معبود بحق سواه.\n4. من أذى الشيطان الذي يوسوس عند الغفلة، ويختفي عند ذكر الله.\n5. الذي يبثُّ الشر والشكوك في صدور الناس.\n6. من شياطين الجن والإنس.",
+        "ru": "Сура Аль-Ихлас:\n1. Скажи: «Он - Аллах Единый,\n2. Аллах Самодостаточный.\n3. Он не родил и не был рожден,\n4. и нет никого равного Ему».\n\nСура Аль-Фалак:\n1. Скажи: «Прибегаю к защите Господа рассвета\n2. от зла того, что Он сотворил,\n3. от зла мрака, когда он наступает,\n4. от зла колдуний, поплевывающих на узлы,\n5. от зла завистника, когда он завидует».\n\nСура Ан-Нас:\n1. Скажи: «Прибегаю к защите Господа людей,\n2. Царя людей,\n3. Бога людей,\n4. от зла искусителя отступающего (или сжимающегося) при поминании Аллаха,\n5. который наущает в груди людей\n6. и бывает из джиннов и людей».",
+        "es": "Sura Al-Ijlas:\n1. Di: «¡Él es Alá, Uno,\n2. Dios, el Eterno.\n3. No ha engendrado, ni ha sido engendrado.\n4. No tiene par».\n\nSura Al-Falaq:\n1. Di: «Me refugio en el Señor del alba\n2. del mal que hacen sus criaturas,\n3. del mal de la oscuridad cuando se extiende,\n4. del mal de las que soplan en los nudos,\n5. del mal envidioso cuando envidia».\n\nSura An-Nas:\n1. Di: «Me refugio en el Señor de los hombres,\n2. el Rey de los hombres,\n3. el Dios de los hombres,\n4. del mal de la insinuación, del que se escabulle,\n5. que insinúa en el ánimo de los hombres,\n6. sea genio, sea hombre».",
+        "id": "Surah Al-Ikhlas:\n1. Katakanlah: \"Dialah Allah, Yang Maha Esa.\n2. Allah adalah Tuhan yang bergantung kepada-Nya segala sesuatu.\n3. Dia tiada beranak dan tidak pula diperanakkan,\n4. dan tidak ada seorangpun yang setara dengan Dia\".\n\nSurah Al-Falaq:\n1. Katakanlah: \"Aku berlindung kepada Tuhan Yang Menguasai subuh,\n2. dari kejahatan makhluk-Nya,\n3. dan dari kejahatan malam apabila telah gelap gulita,\n4. dan dari kejahatan wanita-wanita tukang sihir yang menghembus pada buhul-buhul,\n5. dan dari kejahatan pendengki bila ia dengki\".\n\nSurah An-Nas:\n1. Katakanlah: \"Aku berlindung kepada Tuhan (yang memelihara dan menguasai) manusia.\n2. Raja manusia.\n3. Sembahan manusia.\n4. Dari kejahatan (bisikan) syaitan yang biasa bersembunyi,\n5. yang membisikkan (kejahatan) ke dalam dada manusia,\n6. dari (golongan) jin dan manusia."
       }
     },
     {
@@ -1800,13 +1803,13 @@
         "id": "Eve giriş zikri"
       },
       "meanings": {
-        "en": "Allah'ın adıyla girdik, Allah'ın adıyla çıktık ve Rabbimiz Allah'a tevekkül ettik.",
-        "de": "Allah'ın adıyla girdik, Allah'ın adıyla çıktık ve Rabbimiz Allah'a tevekkül ettik.",
-        "fr": "Allah'ın adıyla girdik, Allah'ın adıyla çıktık ve Rabbimiz Allah'a tevekkül ettik.",
-        "ar": "Allah'ın adıyla girdik, Allah'ın adıyla çıktık ve Rabbimiz Allah'a tevekkül ettik.",
-        "ru": "Allah'ın adıyla girdik, Allah'ın adıyla çıktık ve Rabbimiz Allah'a tevekkül ettik.",
-        "es": "Allah'ın adıyla girdik, Allah'ın adıyla çıktık ve Rabbimiz Allah'a tevekkül ettik.",
-        "id": "Allah'ın adıyla girdik, Allah'ın adıyla çıktık ve Rabbimiz Allah'a tevekkül ettik."
+        "en": "In the name of Allah we enter, in the name of Allah we leave, and upon Allah our Lord we rely.",
+        "de": "Im Namen Allahs treten wir ein, im Namen Allahs gehen wir hinaus, und auf Allah, unseren Herrn, vertrauen wir.",
+        "fr": "Au nom d'Allah nous entrons, au nom d'Allah nous sortons, et en Allah notre Seigneur nous plaçons notre confiance.",
+        "ar": "بسم الله ولجنا وبسم الله خرجنا وعلى الله ربنا توكلنا.",
+        "ru": "С именем Аллаха мы входим, с именем Аллаха мы выходим, и на Аллаха, Господа нашего, мы уповаем.",
+        "es": "En el nombre de Allah entramos, en el nombre de Allah salimos y en Allah, nuestro Señor, confiamos.",
+        "id": "Dengan nama Allah kami masuk, dengan nama Allah kami keluar, dan kepada Allah Tuhan kami, kami bertawakal."
       }
     },
     {
@@ -1843,10 +1846,10 @@
       "grpid": "g00001",
       "tur": "genel",
       "name": "Yemek Sonrası Hamd",
-      "text": "Elhamdü lillâhillezî et’amenî hâzâ ve rezakanîh",
-      "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ",
-      "meaning": "Bunu bana yediren ve beni rızıklandıran Allah'a hamdolsun.",
-      "source": "Ebu Davud, Tirmizi",
+      "text": "Elhamdü lillâhillezî et'amenî hâzâ ve rezakanîhi min gayri havlin minnî ve lâ kuvveh",
+      "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+      "meaning": "Benden hiçbir güç ve kuvvet olmaksızın bunu bana yediren ve beni rızıklandıran Allah'a hamdolsun.",
+      "source": "Ebû Dâvûd 4023, Tirmizî 3458",
       "goal": 1,
       "names": {
         "en": "Yemek sonrası hamd",
@@ -1858,13 +1861,13 @@
         "id": "Yemek sonrası hamd"
       },
       "meanings": {
-        "en": "Bunu bana yediren ve rızık veren Allah'a hamdolsun.",
-        "de": "Bunu bana yediren ve rızık veren Allah'a hamdolsun.",
-        "fr": "Bunu bana yediren ve rızık veren Allah'a hamdolsun.",
-        "ar": "Bunu bana yediren ve rızık veren Allah'a hamdolsun.",
-        "ru": "Bunu bana yediren ve rızık veren Allah'a hamdolsun.",
-        "es": "Bunu bana yediren ve rızık veren Allah'a hamdolsun.",
-        "id": "Bunu bana yediren ve rızık veren Allah'a hamdolsun."
+        "en": "All praise is due to Allah who has fed me this and provided it for me without any might or power on my part.",
+        "de": "Alles Lob gebührt Allah, der mir dies zu essen gegeben und mich damit versorgt hat, ohne meine eigene Macht oder Kraft.",
+        "fr": "Louange à Allah qui m'a nourri de ceci et me l'a accordé sans aucune force ni puissance de ma part.",
+        "ar": "الحمد لله الذي أطعمني هذا ورزقنيه من غير حول مني ولا قوة.",
+        "ru": "Хвала Аллаху, Который накормил меня этим и наделил меня этим без всякой моей силы и мощи.",
+        "es": "Todas las alabanzas son para Allah, Quien me ha dado de comer esto y me lo ha provisto sin fuerza ni poder de mi parte.",
+        "id": "Segala puji bagi Allah yang telah memberiku makanan ini dan menganugerahkannya kepadaku tanpa daya dan kekuatan dariku."
       }
     },
     {
@@ -1949,13 +1952,13 @@
         "id": "Salavat"
       },
       "meanings": {
-        "en": "Allah'ım, Muhammed'e salât eyle.",
-        "de": "Allah'ım, Muhammed'e salât eyle.",
-        "fr": "Allah'ım, Muhammed'e salât eyle.",
-        "ar": "Allah'ım, Muhammed'e salât eyle.",
-        "ru": "Allah'ım, Muhammed'e salât eyle.",
-        "es": "Allah'ım, Muhammed'e salât eyle.",
-        "id": "Allah'ım, Muhammed'e salât eyle."
+        "en": "O Allah, send peace and blessings upon Muhammad.",
+        "de": "O Allah, segne Muhammad und schenke ihm Frieden.",
+        "fr": "Ô Allah, prie sur Muhammad et accorde-lui la paix.",
+        "ar": "اللهم صلِّ على محمد وعلى آله وسلم.",
+        "ru": "О Аллах, благослови Мухаммада и ниспошли ему мир.",
+        "es": "¡Oh Allah! Envía bendiciones y paz sobre Muhammad.",
+        "id": "Ya Allah, limpahkanlah shalawat dan salam atas Nabi Muhammad."
       }
     },
     {
@@ -2040,13 +2043,13 @@
         "id": "La ilahe illallahul melikül hakk"
       },
       "meanings": {
-        "en": "Gerçek ve apaçık hükümdar Allah'tan başka ilah yoktur.",
-        "de": "Gerçek ve apaçık hükümdar Allah'tan başka ilah yoktur.",
-        "fr": "Gerçek ve apaçık hükümdar Allah'tan başka ilah yoktur.",
-        "ar": "Gerçek ve apaçık hükümdar Allah'tan başka ilah yoktur.",
-        "ru": "Gerçek ve apaçık hükümdar Allah'tan başka ilah yoktur.",
-        "es": "Gerçek ve apaçık hükümdar Allah'tan başka ilah yoktur.",
-        "id": "Gerçek ve apaçık hükümdar Allah'tan başka ilah yoktur."
+        "en": "There is no deity worthy of worship except Allah, the Sovereign, the Manifest Truth.",
+        "de": "Es gibt keinen Gott außer Allah, dem König, der offenkundigen Wahrheit.",
+        "fr": "Il n'y a de divinité qu'Allah, le Roi, la Vérité manifeste.",
+        "ar": "لا إله إلا الله الملك الحق المبين.",
+        "ru": "Нет бога, кроме Аллаха, Царя, Явной Истины.",
+        "es": "No hay más dios que Allah, el Soberano, la Verdad Manifiesta.",
+        "id": "Tidak ada Tuhan selain Allah, Yang Maha Merajai, Yang Maha Benar lagi Maha Nyata."
       }
     },
     {
@@ -2069,13 +2072,13 @@
         "id": "Allahümme inni es'elükel huda"
       },
       "meanings": {
-        "en": "Allah'ım! Senden hidayet, takva, iffet ve gönül zenginliği isterim.",
-        "de": "Allah'ım! Senden hidayet, takva, iffet ve gönül zenginliği isterim.",
-        "fr": "Allah'ım! Senden hidayet, takva, iffet ve gönül zenginliği isterim.",
-        "ar": "Allah'ım! Senden hidayet, takva, iffet ve gönül zenginliği isterim.",
-        "ru": "Allah'ım! Senden hidayet, takva, iffet ve gönül zenginliği isterim.",
-        "es": "Allah'ım! Senden hidayet, takva, iffet ve gönül zenginliği isterim.",
-        "id": "Allah'ım! Senden hidayet, takva, iffet ve gönül zenginliği isterim."
+        "en": "O Allah, I ask You for guidance, piety, chastity, and contentment.",
+        "de": "O Allah, ich bitte Dich um Rechtleitung, Gottesfurcht, Keuschheit und innere Genügsamkeit.",
+        "fr": "Ô Allah, je Te demande la guidée, la piété, la chasteté et la suffisance du cœur.",
+        "ar": "اللهم إني أسألك الهدى والتقى والعفاف والغنى.",
+        "ru": "О Аллах, я прошу у Тебя руководства на прямой путь, богобоязненности, целомудрия и душевного богатства.",
+        "es": "¡Oh Allah! Te pido guía, piedad, castidad y suficiencia.",
+        "id": "Ya Allah, aku memohon kepada-Mu petunjuk, ketakwaan, kesucian diri, dan kecukupan hati."
       }
     },
     {
@@ -5158,8 +5161,8 @@
         "en": "Al-Hadi",
         "de": "Al-Hadi",
         "fr": "Al-Hadi",
-        "ar": "الْHَادِي",
-        "ru": "Al-Hadi",
+        "ar": "الْهَادِي",
+        "ru": "Аль-Хади",
         "es": "Al-Hadi",
         "id": "Al-Hadi"
       },
@@ -5167,8 +5170,8 @@
         "en": "The Guide",
         "de": "Der Wegweiser",
         "fr": "Le Guide",
-        "ar": "الْHَادِي",
-        "ru": "Направляющий",
+        "ar": "الْهَادِي",
+        "ru": "Направляющий на истинный путь",
         "es": "El Guía",
         "id": "Yang Maha Memberi Petunjuk"
       }
