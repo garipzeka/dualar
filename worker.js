@@ -76,11 +76,180 @@ function cors(ekBasliklar = {}) {
     return {
         'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Methods': 'GET, HEAD, POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Range, Content-Type, Authorization, X-Admin-Key',
+        'Access-Control-Allow-Headers': 'Range, Content-Type',
         'Access-Control-Max-Age': '86400',
         'X-Robots-Tag': 'noindex, nofollow',
         ...ekBasliklar
     };
+}
+
+function adminCors(ekBasliklar = {}) {
+    return {
+        'Access-Control-Allow-Origin': 'null',
+        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Admin-Key',
+        'Access-Control-Max-Age': '86400',
+        'X-Robots-Tag': 'noindex, nofollow',
+        ...ekBasliklar
+    };
+}
+
+const ADMIN_RATE_LIMIT_MAX_FAILS = 10;
+const ADMIN_RATE_LIMIT_WINDOW_SEC = 900; // 15 dk
+const DUA_ONER_MAX_BODY_BYTES = 32768; // 32 KB
+const DUA_ONER_SHORT_LIMIT = 5;        // 10 dakikada en fazla 5 istek
+const DUA_ONER_SHORT_WINDOW_SEC = 600;
+const DUA_ONER_DAILY_LIMIT = 20;       // Günde en fazla 20 istek
+const DUA_ONER_DAILY_WINDOW_SEC = 86400;
+const GECICI_LIMITLER = new Map();
+const GECICI_LIMIT_MAX_KEYS = 2000;
+
+function getClientIp(request) {
+    const cfIp = request.headers.get('CF-Connecting-IP');
+    if (cfIp && cfIp.trim()) return cfIp.trim().slice(0, 64);
+    const xff = request.headers.get('X-Forwarded-For');
+    if (xff && xff.trim()) return xff.split(',')[0].trim().slice(0, 64);
+    return 'unknown';
+}
+
+function getMemLimit(key, nowMs) {
+    const entry = GECICI_LIMITLER.get(key);
+    if (!entry) return 0;
+    if (entry.exp <= nowMs) {
+        GECICI_LIMITLER.delete(key);
+        return 0;
+    }
+    return entry.count;
+}
+
+function setMemLimit(key, count, ttlSec, nowMs) {
+    if (!GECICI_LIMITLER.has(key) && GECICI_LIMITLER.size >= GECICI_LIMIT_MAX_KEYS) {
+        for (const [k, v] of GECICI_LIMITLER) {
+            if (v.exp <= nowMs) GECICI_LIMITLER.delete(k);
+        }
+        if (GECICI_LIMITLER.size >= GECICI_LIMIT_MAX_KEYS) {
+            const firstKey = GECICI_LIMITLER.keys().next().value;
+            if (firstKey !== undefined) GECICI_LIMITLER.delete(firstKey);
+        }
+    }
+    GECICI_LIMITLER.set(key, { count, exp: nowMs + ttlSec * 1000 });
+}
+
+async function readLimitCount(env, key, nowMs) {
+    const mem = getMemLimit(key, nowMs);
+    if (env && env.BEKLEYEN_DUALAR) {
+        try {
+            const raw = await env.BEKLEYEN_DUALAR.get(key);
+            const kvVal = raw ? parseInt(raw, 10) : 0;
+            if (Number.isFinite(kvVal) && kvVal > mem) return kvVal;
+        } catch (kvErr) {
+            console.error('KV limit okuma hatası:', kvErr);
+        }
+    }
+    return mem;
+}
+
+async function writeLimitCount(env, key, count, ttlSec, nowMs) {
+    setMemLimit(key, count, ttlSec, nowMs);
+    if (env && env.BEKLEYEN_DUALAR) {
+        try {
+            await env.BEKLEYEN_DUALAR.put(key, String(count), { expirationTtl: Math.max(60, ttlSec) });
+        } catch (kvErr) {
+            console.error('KV limit yazma hatası:', kvErr);
+        }
+    }
+}
+
+function tryReserveMemLimits(shortKey, dayKey, nowMs) {
+    const shortMem = getMemLimit(shortKey, nowMs);
+    const dayMem = getMemLimit(dayKey, nowMs);
+    if (shortMem >= DUA_ONER_SHORT_LIMIT) {
+        return { ok: false, reason: 'short' };
+    }
+    if (dayMem >= DUA_ONER_DAILY_LIMIT) {
+        return { ok: false, reason: 'daily' };
+    }
+    setMemLimit(shortKey, shortMem + 1, DUA_ONER_SHORT_WINDOW_SEC + 60, nowMs);
+    setMemLimit(dayKey, dayMem + 1, DUA_ONER_DAILY_WINDOW_SEC + 3600, nowMs);
+    return { ok: true, shortCount: shortMem + 1, dayCount: dayMem + 1 };
+}
+
+async function readKvLimitCount(env, key) {
+    if (env && env.BEKLEYEN_DUALAR) {
+        try {
+            const raw = await env.BEKLEYEN_DUALAR.get(key);
+            const kvVal = raw ? parseInt(raw, 10) : 0;
+            if (Number.isFinite(kvVal) && kvVal > 0) return kvVal;
+        } catch (kvErr) {
+            console.error('KV limit okuma hatası:', kvErr);
+        }
+    }
+    return 0;
+}
+
+async function writeKvLimitCount(env, key, count, ttlSec) {
+    if (env && env.BEKLEYEN_DUALAR) {
+        try {
+            await env.BEKLEYEN_DUALAR.put(key, String(count), { expirationTtl: Math.max(60, ttlSec) });
+        } catch (kvErr) {
+            console.error('KV limit yazma hatası:', kvErr);
+        }
+    }
+}
+
+async function constantTimeEqual(aStr, bStr) {
+    const enc = new TextEncoder();
+    const [aBuf, bBuf] = await Promise.all([
+        crypto.subtle.digest('SHA-256', enc.encode(String(aStr))),
+        crypto.subtle.digest('SHA-256', enc.encode(String(bStr)))
+    ]);
+    if (typeof crypto.subtle.timingSafeEqual === 'function') {
+        return crypto.subtle.timingSafeEqual(aBuf, bBuf);
+    }
+    const a = new Uint8Array(aBuf);
+    const b = new Uint8Array(bBuf);
+    let diff = a.length ^ b.length;
+    for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+    return diff === 0;
+}
+
+async function adminYetkiKontrol(request, env) {
+    const adminKey = String((env && (env.ADMIN_KEY || env.X_ADMIN_KEY)) || '').trim();
+    if (!adminKey) {
+        return { ok: false, status: 503, hata: 'ADMIN_KEY yapılandırılmamış' };
+    }
+
+    const nowMs = Date.now();
+    const ip = getClientIp(request);
+    const rlKey = `rl:admin:${ip}`;
+    const fails = await readLimitCount(env, rlKey, nowMs);
+    if (fails >= ADMIN_RATE_LIMIT_MAX_FAILS) {
+        return {
+            ok: false,
+            status: 429,
+            hata: 'Çok fazla başarısız deneme. Lütfen daha sonra tekrar deneyin.',
+            retryAfter: ADMIN_RATE_LIMIT_WINDOW_SEC
+        };
+    }
+
+    const gelenKey = (request.headers.get('X-Admin-Key') ||
+        (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')).trim();
+    if (!gelenKey || !(await constantTimeEqual(adminKey, gelenKey))) {
+        await writeLimitCount(env, rlKey, fails + 1, ADMIN_RATE_LIMIT_WINDOW_SEC, nowMs);
+        return { ok: false, status: 401, hata: 'Yetkisiz erişim: X-Admin-Key gerekli' };
+    }
+
+    if (fails > 0) {
+        GECICI_LIMITLER.delete(rlKey);
+        if (env && env.BEKLEYEN_DUALAR && typeof env.BEKLEYEN_DUALAR.delete === 'function') {
+            try { await env.BEKLEYEN_DUALAR.delete(rlKey); } catch (_) {}
+        }
+    }
+    return { ok: true };
+}
+
+function escapeTelegramMarkdown(s) {
+    return String(s || '').replace(/([_*`\[\]()~>#+\-=|{}.!\\])/g, '\\$1');
 }
 
 // KV bağlı değilken veya soğuk başlangıçta kesintisiz çalışması için geçici bellek
@@ -89,7 +258,29 @@ const GECICI_ONERILER = new Map();
 /** 🤲 Kullanıcılardan gelen anonim dua önerisini kabul eder ve Telegram bildirimi atar. */
 async function handleDuaOner(request, env) {
     try {
-        const data = await request.json();
+        const contentLengthHeader = request.headers.get('Content-Length');
+        if (contentLengthHeader) {
+            const declaredLen = parseInt(contentLengthHeader, 10);
+            if (Number.isFinite(declaredLen) && declaredLen > DUA_ONER_MAX_BODY_BYTES) {
+                return json({ ok: false, hata: 'İstek gövdesi çok büyük' }, 413);
+            }
+        }
+
+        const rawBody = await request.text();
+        if (new TextEncoder().encode(rawBody).length > DUA_ONER_MAX_BODY_BYTES) {
+            return json({ ok: false, hata: 'İstek gövdesi çok büyük' }, 413);
+        }
+
+        let data;
+        try {
+            data = JSON.parse(rawBody);
+        } catch (_) {
+            return json({ ok: false, hata: 'Geçersiz JSON verisi' }, 400);
+        }
+        if (!data || typeof data !== 'object' || Array.isArray(data)) {
+            return json({ ok: false, hata: 'Geçersiz veri' }, 400);
+        }
+
         const name = String(data.name || '').slice(0, 150).trim();
         const text = String(data.text || '').slice(0, 4000).trim();
         const arabic = String(data.arabic || '').slice(0, 4000).trim();
@@ -100,6 +291,76 @@ async function handleDuaOner(request, env) {
 
         if (!name && !text) {
             return json({ ok: false, hata: 'Dua adı veya metni boş olamaz' }, 400);
+        }
+
+        const nowMs = Date.now();
+        const ip = getClientIp(request);
+
+        if (env && env.RATE_LIMITER && typeof env.RATE_LIMITER.limit === 'function') {
+            try {
+                const rlRes = await env.RATE_LIMITER.limit({ key: ip });
+                if (rlRes && rlRes.success === false) {
+                    return json(
+                        { ok: false, hata: 'Çok sık dua önerisi gönderildi. Lütfen birkaç dakika sonra tekrar deneyin.' },
+                        429,
+                        { 'Retry-After': String(DUA_ONER_SHORT_WINDOW_SEC) }
+                    );
+                }
+            } catch (rlErr) {
+                console.error('RATE_LIMITER hatası:', rlErr);
+            }
+        }
+
+        const shortBucket = Math.floor(nowMs / (DUA_ONER_SHORT_WINDOW_SEC * 1000));
+        const dayBucket = new Date(nowMs).toISOString().slice(0, 10);
+        const shortKey = `rl:dua:m:${ip}:${shortBucket}`;
+        const dayKey = `rl:dua:d:${ip}:${dayBucket}`;
+
+        const reserved = tryReserveMemLimits(shortKey, dayKey, nowMs);
+        if (!reserved.ok) {
+            if (reserved.reason === 'short') {
+                return json(
+                    { ok: false, hata: 'Çok sık dua önerisi gönderildi. Lütfen birkaç dakika sonra tekrar deneyin.' },
+                    429,
+                    { 'Retry-After': String(DUA_ONER_SHORT_WINDOW_SEC) }
+                );
+            }
+            return json(
+                { ok: false, hata: 'Günlük dua önerisi sınırına ulaşıldı. Lütfen yarın tekrar deneyin.' },
+                429,
+                { 'Retry-After': String(DUA_ONER_DAILY_WINDOW_SEC) }
+            );
+        }
+
+        if (env && env.BEKLEYEN_DUALAR) {
+            const [shortKv, dayKv] = await Promise.all([
+                readKvLimitCount(env, shortKey),
+                readKvLimitCount(env, dayKey)
+            ]);
+            if (shortKv >= DUA_ONER_SHORT_LIMIT) {
+                setMemLimit(shortKey, Math.max(getMemLimit(shortKey, nowMs), shortKv), DUA_ONER_SHORT_WINDOW_SEC + 60, nowMs);
+                return json(
+                    { ok: false, hata: 'Çok sık dua önerisi gönderildi. Lütfen birkaç dakika sonra tekrar deneyin.' },
+                    429,
+                    { 'Retry-After': String(DUA_ONER_SHORT_WINDOW_SEC) }
+                );
+            }
+            if (dayKv >= DUA_ONER_DAILY_LIMIT) {
+                setMemLimit(dayKey, Math.max(getMemLimit(dayKey, nowMs), dayKv), DUA_ONER_DAILY_WINDOW_SEC + 3600, nowMs);
+                return json(
+                    { ok: false, hata: 'Günlük dua önerisi sınırına ulaşıldı. Lütfen yarın tekrar deneyin.' },
+                    429,
+                    { 'Retry-After': String(DUA_ONER_DAILY_WINDOW_SEC) }
+                );
+            }
+            const nextShort = Math.max(getMemLimit(shortKey, nowMs), shortKv + 1);
+            const nextDay = Math.max(getMemLimit(dayKey, nowMs), dayKv + 1);
+            setMemLimit(shortKey, nextShort, DUA_ONER_SHORT_WINDOW_SEC + 60, nowMs);
+            setMemLimit(dayKey, nextDay, DUA_ONER_DAILY_WINDOW_SEC + 3600, nowMs);
+            await Promise.all([
+                writeKvLimitCount(env, shortKey, nextShort, DUA_ONER_SHORT_WINDOW_SEC + 60),
+                writeKvLimitCount(env, dayKey, nextDay, DUA_ONER_DAILY_WINDOW_SEC + 3600)
+            ]);
         }
 
         const docId = 'oner_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
@@ -139,26 +400,41 @@ async function handleDuaOner(request, env) {
         const tgToken = (env && env.TELEGRAM_BOT_TOKEN) || '';
         const tgChat = (env && env.TELEGRAM_CHAT_ID) || '';
         if (tgToken && tgChat) {
-            const tgMetin =
-                `🤲 *Yeni Dua Önerisi Geldi!*\n\n` +
-                `📖 *Ad:* ${name}\n` +
-                `📿 *Hedef:* ${goal}  |  📂 *Kategori:* ${category}\n\n` +
-                (text ? `📝 *Okunuş:*\n${text}\n\n` : '') +
-                (arabic ? `🔤 *Arapça:*\n${arabic}\n\n` : '') +
-                (meaning ? `💡 *Anlamı:*\n${meaning}\n\n` : '') +
-                (source ? `📚 *Kaynak:* ${source}\n\n` : '') +
-                `💻 _Yönetici aracını (yonetici.py) açıp inceleyebilir ve onaylayabilirsiniz._`;
+            const eName = escapeTelegramMarkdown(name);
+            const eCategory = escapeTelegramMarkdown(category);
+            const eText = escapeTelegramMarkdown(text.slice(0, 1000));
+            const eArabic = escapeTelegramMarkdown(arabic.slice(0, 1000));
+            const eMeaning = escapeTelegramMarkdown(meaning.slice(0, 1000));
+            const eSource = escapeTelegramMarkdown(source.slice(0, 200));
+
+            let tgMetin =
+                `🤲 *Yeni Dua Önerisi Geldi\\!*\n\n` +
+                `📖 *Ad:* ${eName}\n` +
+                `📿 *Hedef:* ${goal}  \\|  📂 *Kategori:* ${eCategory}\n\n` +
+                (text ? `📝 *Okunuş:*\n${eText}\n\n` : '') +
+                (arabic ? `🔤 *Arapça:*\n${eArabic}\n\n` : '') +
+                (meaning ? `💡 *Anlamı:*\n${eMeaning}\n\n` : '') +
+                (source ? `📚 *Kaynak:* ${eSource}\n\n` : '') +
+                `💻 _Yönetici aracını \\(yonetici\\.py\\) açıp inceleyebilir ve onaylayabilirsiniz\\._`;
+
+            if (tgMetin.length > 4000) {
+                tgMetin = tgMetin.slice(0, 3950).replace(/\\+$/, '') + '\n\n_\\.\\.\\. \\(kırpıldı\\)_';
+            }
 
             try {
-                await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
+                const tgRes = await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         chat_id: tgChat,
                         text: tgMetin,
-                        parse_mode: 'Markdown'
+                        parse_mode: 'MarkdownV2'
                     })
                 });
+                if (!tgRes.ok) {
+                    const tgErrText = await tgRes.text().catch(() => '');
+                    console.error('Telegram gönderim hatası:', tgRes.status, tgErrText);
+                }
             } catch (tgErr) {
                 console.error('Telegram bildirim hatası:', tgErr);
             }
@@ -166,7 +442,8 @@ async function handleDuaOner(request, env) {
 
         return json({ ok: true, id: docId, mesaj: 'Dua öneriniz iletildi' });
     } catch (e) {
-        return json({ ok: false, hata: e.message || 'Geçersiz veri' }, 400);
+        console.error('Dua öneri hatası:', e);
+        return json({ ok: false, hata: 'Geçersiz veri' }, 400);
     }
 }
 
@@ -174,10 +451,10 @@ async function handleDuaOner(request, env) {
 async function handleBekleyenDualar(request, env) {
     const dualarMap = new Map();
 
-    // Önce KV'den oku (varsa)
+    // Önce KV'den oku (varsa) — hız sınırı (rl:) anahtarları listeye karışmasın
     if (env && env.BEKLEYEN_DUALAR) {
         try {
-            const list = await env.BEKLEYEN_DUALAR.list();
+            const list = await env.BEKLEYEN_DUALAR.list({ prefix: 'oner_' });
             for (const key of list.keys) {
                 const val = await env.BEKLEYEN_DUALAR.get(key.name);
                 if (val) {
@@ -199,7 +476,7 @@ async function handleBekleyenDualar(request, env) {
 
     const dualar = Array.from(dualarMap.values());
     dualar.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
-    return json({ ok: true, dualar, adet: dualar.length });
+    return adminJson({ ok: true, dualar, adet: dualar.length });
 }
 
 /** 🗑️ Onaylanan veya reddedilen dua önerisini kuyruktan siler. */
@@ -217,9 +494,10 @@ async function handleDuaSil(request, env) {
                 }
             }
         }
-        return json({ ok: true, silindi: true, id });
+        return adminJson({ ok: true, silindi: true, id });
     } catch (e) {
-        return json({ ok: false, hata: e.message }, 500);
+        console.error('Dua silme hatası:', e);
+        return adminJson({ ok: false, hata: 'İşlem sırasında hata oluştu' }, 500);
     }
 }
 
@@ -228,7 +506,7 @@ async function handleTelegramTest(request, env) {
     const tgToken = (env && env.TELEGRAM_BOT_TOKEN) || '';
     const tgChat = (env && env.TELEGRAM_CHAT_ID) || '';
     if (!tgToken || !tgChat) {
-        return json({ ok: false, hata: 'TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID ayarlanmamış' }, 400);
+        return adminJson({ ok: false, hata: 'TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID ayarlanmamış' }, 400);
     }
     try {
         const tgRes = await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
@@ -236,23 +514,39 @@ async function handleTelegramTest(request, env) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 chat_id: tgChat,
-                text: '🧪 *Zikirmatik Bot Testi:* Telegram bildirim bağlantısı başarıyla çalışıyor! ✅',
-                parse_mode: 'Markdown'
+                text: '🧪 *Zikirmatik Bot Testi:* Telegram bildirim bağlantısı başarıyla çalışıyor\\! ✅',
+                parse_mode: 'MarkdownV2'
             })
         });
-        const resData = await tgRes.json();
-        return json({ ok: resData.ok, telegram: resData });
+        const resData = await tgRes.json().catch(() => ({}));
+        if (!tgRes.ok) {
+            return adminJson({ ok: false, hata: `Telegram API hatası (${tgRes.status})`, telegram: resData }, 502);
+        }
+        return adminJson({ ok: resData.ok, telegram: resData });
     } catch (e) {
-        return json({ ok: false, hata: e.message }, 500);
+        console.error('Telegram test hatası:', e);
+        return adminJson({ ok: false, hata: 'Telegram bağlantısı kurulamadı' }, 500);
     }
 }
 
-function json(govde, durum = 200) {
+function json(govde, durum = 200, ekBasliklar = {}) {
     return new Response(JSON.stringify(govde), {
         status: durum,
         headers: cors({
             'Content-Type': 'application/json; charset=utf-8',
-            'Cache-Control': NO_STORE
+            'Cache-Control': NO_STORE,
+            ...ekBasliklar
+        })
+    });
+}
+
+function adminJson(govde, durum = 200, ekBasliklar = {}) {
+    return new Response(JSON.stringify(govde), {
+        status: durum,
+        headers: adminCors({
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': NO_STORE,
+            ...ekBasliklar
         })
     });
 }
@@ -271,7 +565,7 @@ async function dualarJson() {
         headers: cors({
             'Content-Type': 'application/json; charset=utf-8',
             // Yayındaki eski sürüm böyle dönüyordu; üzerine yazınca davranış değişmesin.
-            'Cache-Control': 'public, max-age=60, s-maxage=60'
+            'Cache-Control': NO_STORE
         })
     });
 }
@@ -444,8 +738,10 @@ export default {
     async fetch(request, env) {
         const yol = new URL(request.url).pathname;
 
+        const isAdminYol = yol === '/api/bekleyen-dualar' || yol === '/api/dua-sil' || yol === '/api/telegram-test';
+
         if (request.method === 'OPTIONS') {
-            return new Response(null, { status: 204, headers: cors() });
+            return new Response(null, { status: 204, headers: isAdminYol ? adminCors() : cors() });
         }
 
         // ── Dua Öner (Anonim Topluluk Paylaşımı) Uç Noktaları ──
@@ -453,16 +749,23 @@ export default {
             if (request.method === 'POST') return handleDuaOner(request, env);
             return json({ hata: 'Yalnızca POST desteklenir' }, 405);
         }
-        if (yol === '/api/bekleyen-dualar') {
-            if (request.method === 'GET') return handleBekleyenDualar(request, env);
-            return json({ hata: 'Yalnızca GET desteklenir' }, 405);
-        }
-        if (yol === '/api/dua-sil') {
-            if (request.method === 'POST') return handleDuaSil(request, env);
-            return json({ hata: 'Yalnızca POST desteklenir' }, 405);
-        }
-        if (yol === '/api/telegram-test') {
-            return handleTelegramTest(request, env);
+        if (isAdminYol) {
+            const auth = await adminYetkiKontrol(request, env);
+            if (!auth.ok) {
+                const extra = auth.retryAfter ? { 'Retry-After': String(auth.retryAfter) } : {};
+                return adminJson({ ok: false, hata: auth.hata }, auth.status, extra);
+            }
+            if (yol === '/api/bekleyen-dualar') {
+                if (request.method === 'GET') return handleBekleyenDualar(request, env);
+                return adminJson({ hata: 'Yalnızca GET desteklenir' }, 405);
+            }
+            if (yol === '/api/dua-sil') {
+                if (request.method === 'POST') return handleDuaSil(request, env);
+                return adminJson({ hata: 'Yalnızca POST desteklenir' }, 405);
+            }
+            if (yol === '/api/telegram-test') {
+                return handleTelegramTest(request, env);
+            }
         }
 
         if (request.method !== 'GET' && request.method !== 'HEAD') {
