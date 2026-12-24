@@ -19,8 +19,29 @@
         location.replace('telefon.html');
         return;
     }
-    // Google girişi yalnızca Android uygulamasında çalışır; web'de düğmesi gösterilmez.
-    var stil = document.createElement('style');
-    stil.textContent = '.btn-google, #driveConnectBtn { display: none !important; }';
-    document.head.appendChild(stil);
+    // Google Cloud'daki "Web application" istemcisinin kimliği (gizli değildir; gizli
+    // anahtar "client secret" buraya YAZILMAZ). Boşken web'de Google girişi kapalıdır.
+    window.WEB_GOOGLE_CLIENT_ID = '284416304977-5mb36jotmisrhgb0p54iedk14h0rcvh7.apps.googleusercontent.com';
+    window.WEB_DRIVE_BITIS_KEY = 'zikir_web_drive_bitis';
+    if (!window.WEB_GOOGLE_CLIENT_ID) {
+        var stil = document.createElement('style');
+        stil.textContent = '#authOptions .btn-google, #driveConnectBtn, #topMenuAccountBtn { display: none !important; }';
+        document.head.appendChild(stil);
+    }
+    // Uygulama durumunu localStorage'a yazarken Google anahtarını da ekliyor. Tarayıcıda
+    // anahtar kalıcı olmasın: yalnızca bu sekmenin sessionStorage'ında dursun.
+    var asilYaz = Storage.prototype.setItem;
+    function anahtarsiz(deger) { return String(deger).replace(/"driveRefreshToken":"[^"]*"/g, '"driveRefreshToken":""'); }
+    Storage.prototype.setItem = function (ad, deger) {
+        return asilYaz.call(this, ad, this === window.localStorage ? anahtarsiz(deger) : deger);
+    };
+    // Uygulama, bulduğu anahtarı Android'deki yenileme anahtarı sanıp Google'a gönderir ve
+    // oturumu düşürür. Bu yüzden anahtar burada alınır; oturumu web-drive.js sürdürür.
+    try {
+        var anahtar = sessionStorage.getItem('zikir_drive_rt_session');
+        var bitis = Number(sessionStorage.getItem(window.WEB_DRIVE_BITIS_KEY)) || 0;
+        sessionStorage.removeItem('zikir_drive_rt_session');
+        sessionStorage.removeItem(window.WEB_DRIVE_BITIS_KEY);
+        if (anahtar && bitis - Date.now() > 60000) window.__webDriveOturum = { anahtar: anahtar, bitis: bitis };
+    } catch (_) { /* saklama kapalı */ }
 })();
