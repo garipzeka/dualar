@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>Zikirmatik</title>
+    <link rel="icon" href="icon-48.png">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; min-height: 100svh; padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: #0f172a; color: #f1f5f9; font-family: system-ui, sans-serif; text-align: center; }
+        img { width: 72px; height: 72px; border-radius: 18px; }
+        h1 { margin: 0; font-size: 1.6rem; }
+        p { margin: 0; max-width: 340px; line-height: 1.5; color: #cbd5e1; }
+        #say { width: min(60vw, 230px); aspect-ratio: 1; border: 6px solid #10b981; border-radius: 50%; background: #1e293b; color: inherit; font: inherit; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+        #say:active { background: #273449; }
+        #sayi { display: block; font-size: 3.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+        #say small { color: #94a3b8; font-size: .9rem; }
+        #sifirla { min-height: 44px; padding: 0 20px; border: 1px solid #475569; border-radius: 12px; background: none; color: #cbd5e1; font: inherit; }
+        a.indir { display: block; width: 100%; max-width: 340px; padding: 15px; border-radius: 14px; background: #10b981; color: #06281d; font-weight: 700; text-decoration: none; }
+        a.politika { color: #94a3b8; font-size: .85rem; }
+    </style>
+</head>
+<body>
+    <img src="icon-192.png" alt="">
+    <h1>Zikirmatik</h1>
+    <button id="say" type="button" aria-live="polite"><span id="sayi">0</span><small>Saymak için dokunun</small></button>
+    <button id="sifirla" type="button">Sıfırla</button>
+    <a class="indir" href="https://play.google.com/store/apps/details?id=app.garipzeka.zikirmatik">Google Play'den tam sürümü yükle</a>
+    <p>Hürmeten, dua metinleri telefon tarayıcısında gösterilmez. Dualar ve listeler Android uygulamasında ve bilgisayardaki web sayfasındadır.</p>
+    <a class="politika" href="privacy.html">Gizlilik politikası</a>
+    <script src="telefon.js"></script>
+</body>
+</html>
