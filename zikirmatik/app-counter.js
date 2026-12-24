@@ -2074,12 +2074,6 @@
 
         function editDua(i) {
             const it = state.items[i];
-            console.info('[diag] editDua clicked', {
-                index: i,
-                itemExists: !!it,
-                itemName: it ? it.name : null,
-                listModalVisible: document.getElementById('listModal').style.display === 'flex'
-            });
             if (!it) return;
 
             const editModal = document.getElementById('editModal');
@@ -2124,8 +2118,6 @@
             const meaning = document.getElementById('editMeaning').value;
             const arabic = document.getElementById('editArabic').value;
             const source = document.getElementById('editSource').value;
-
-            console.info('[diag] saveEditModal input', { idx, name, goal });
 
             if (!name || Number.isNaN(goal)) {
                 showToast(window.t ? window.t('toast_name_and_goal_required') : 'Ad ve hedef gerekli');
