@@ -192,6 +192,238 @@
         window.getLocalizedListName = getLocalizedListName;
 
         // ─── GENEL İSTATİSTİK (liste bazlı: kaç kez tamamlandı, ne kadar vakit) ───
+        // Dates are civil days. UTC indices avoid shifts when daylight saving changes.
+        function statsTimeline(rows, seconds, today) {
+            const DAY = 86400000;
+            const toDay = date => /^\d{4}-\d{2}-\d{2}$/.test(date) ? Date.parse(date + 'T00:00:00Z') / DAY : NaN;
+            const end = toDay(today);
+            const days = new Map();
+            function add(day, field, value) {
+                const n = Number(value);
+                if (!Number.isFinite(day) || day > end || !Number.isFinite(n) || n <= 0) return;
+                if (!days.has(day)) days.set(day, {count:0, seconds:0, completed:0, times:0});
+                days.get(day)[field] += n;
+            }
+            const lists = rows.map(row => {
+                const counts = new Map();
+                const {stats = {}, itemStats = {}} = row.lst;
+                for (const date of new Set([...Object.keys(stats), ...Object.keys(itemStats)])) {
+                    const day = toDay(date);
+                    // A list total and its breakdown describe the same taps.
+                    const count = Number(stats[date]) || Object.values(itemStats[date] || {}).reduce((n,v)=>n+(Number(v)||0),0);
+                    if (count > 0 && Number.isFinite(count) && day <= end) {
+                        counts.set(day,count);
+                        add(day,'count',count);
+                    }
+                }
+                for (const [date,n] of Object.entries(row.tams || {})) add(toDay(date),'completed',n);
+                for (const [date,n] of Object.entries(row.vakitler || {})) add(toDay(date),'times',n);
+                return {list:row.lst, counts};
+            });
+            for (const [date,n] of Object.entries(seconds || {})) add(toDay(date),'seconds',n);
+            let first = end;
+            for (const [day,v] of days) {
+                first = Math.min(first,day);
+                if (!v.seconds) v.seconds = v.times;
+            }
+            function sum(start, finish) {
+                const result = {count:0,seconds:0,completed:0,active:0,peak:0};
+                for (const [day,v] of days) {
+                    if (day < start || day > finish) continue;
+                    result.count += v.count;
+                    result.seconds += v.seconds;
+                    result.completed += v.completed;
+                    result.peak = Math.max(result.peak,v.count);
+                    if (v.count || v.seconds || v.completed) result.active++;
+                }
+                return result;
+            }
+            return {end, first, days, lists, sum, date:day=>new Date(day*DAY), index:(y,m,d)=>Date.UTC(y,m,d)/DAY};
+        }
+
+        function mountDurationChart(box, rows = [], prayer = null) {
+            const history = statsTimeline(rows,prayer ? {} : state.timeStats,localTodayStr());
+            const {end, first, days, lists, sum, date, index} = history;
+            const lang = window.I18N?.currentLang || 'tr';
+            const words = window.t('chart_labels').split('|');
+            const [,,,week,month,year,all,goal,active,rank,distribution,periodLabel,other,more,empty,goalHelp,notSaved] = words;
+            const countLabel = window.t('stats_th_dhikr'), timeLabel = window.t('stats_time_all');
+            const num = n => Math.round(n).toLocaleString(lang);
+            const stamp = (day,options={day:'numeric',month:'short'}) => date(day).toLocaleDateString(lang,{...options,timeZone:'UTC'});
+            const safe = v=>escapeHtml(String(v));
+            const read = key=>{try{return localStorage.getItem(key);}catch(_){return null;}};
+            const write = (key,value)=>{try{localStorage.setItem(key,String(value));}catch(_){showToast(notSaved);}};
+            const modes = ['ring','curve','calendar'];
+            const viewKey = prayer ? 'zikir_item_chart_view' : 'zikir_chart_view';
+            const saved = read(viewKey);
+            let view = modes.includes(saved) ? saved : 'ring';
+            let target = Number(read('zikir_chart_daily_goal')) || 0;
+            let period = 7, selected = end, measure = 'count';
+            const panel = document.createElement('section');
+            panel.className='history-panel';
+            const modal = box.closest(prayer ? '#statsSheet' : '#genelIstatistikModal');
+            const original = document.createElement('details');
+            original.className='history-previous';
+            const summary = document.createElement('summary');
+            summary.textContent=more;
+            original.append(summary,...Array.from(box.childNodes));
+            if (prayer) box.replaceChildren(panel);
+            else box.replaceChildren(panel,original);
+            const icons = {
+                ring:'M20 12a8 8 0 1 1-8-8M16 4l4 0 0 4M12 12l8-8M15 12a3 3 0 1 1-3-3',
+                curve:'M3 4v16h18M6 15l5-6 4 3 6-8',
+                calendar:'M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1',
+                clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+                check:'M21 10v2a9 9 0 1 1-5-8M9 11l3 3 9-10',
+                pulse:'M2 12h5l3-8 4 16 3-8h5',
+                edit:'M4 16l12-12 4 4-12 12H4ZM14 6l4 4'
+            };
+            const icon = k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>';
+            const button = (act,value,title,pressed)=>'<button type="button" data-'+act+'="'+value+'"'+(pressed===undefined?'':' aria-pressed="'+pressed+'"')+'>'+title+'</button>';
+            const heading = (title,extra='')=>'<div class="hs-heading"><strong>'+safe(title)+'</strong>'+extra+'</div>';
+            const cell = (symbol,title,value)=>'<div class="hs-cell">'+icon(symbol)+'<div><small>'+safe(title)+'</small><b>'+safe(value)+'</b></div></div>';
+            const format = n=>measure==='count'?num(n)+' '+countLabel:formatTime(n);
+            const range = (a,b)=>a===b?stamp(a):stamp(a)+' – '+stamp(b);
+            const dateRange = (a,b)=>a===b?stamp(a,{dateStyle:'long'}):stamp(a,{dateStyle:'medium'})+' – '+stamp(b,{dateStyle:'medium'});
+            const startDay = ()=>period===0?first:end-period+1;
+
+            function drawPlot(start) {
+                const size = end-start+1;
+                const span = size<=7?1:size<=30?5:Math.ceil(size/12);
+                const points = [];
+                for(let a=start;a<=end;a+=span){
+                    const b=Math.min(end,a+span-1);
+                    points.push({a,b,value:sum(a,b)[measure],label:size<=7?stamp(a,{weekday:'short'}):size<=30?stamp(a,{day:'numeric'}):size<=365?stamp(a,{month:'short'}):stamp(a,{month:'numeric',year:'2-digit'})});
+                }
+                const max = Math.max(1,...points.map(p=>p.value));
+                const width = 310/points.length;
+                for (const [i,p] of points.entries()) {
+                    p.x=(i+.5)*width;
+                    p.y=100-92*p.value/max;
+                }
+                let paths='';
+                if(view==='curve' && points.length>1) {
+                    let line='M'+points[0].x+' '+points[0].y;
+                    points.slice(1).forEach((p,i)=>{
+                        const prev=points[i], mid=(p.x+prev.x)/2;
+                        line+=' C'+mid+' '+prev.y+' '+mid+' '+p.y+' '+p.x+' '+p.y;
+                    });
+                    paths='<defs><linearGradient id="hsFade" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity=".02"/></linearGradient></defs><path fill="url(#hsFade)" d="'+line+' V100 H'+points[0].x+'Z"/><path stroke="currentColor" stroke-width="3" fill="none" d="'+line+'"/>';
+                }
+                const current=points.find(p=>p.a<=selected && p.b>=selected) || points[points.length-1];
+                const bw=Math.min(27,width*.56);
+                const lineMode=view==='curve' && points.length>1;
+                for(const p of points){
+                    paths+=lineMode?'<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(current===p?5:3.5)+'" stroke="currentColor" stroke-width="2.3" fill="'+(p===current?'currentColor':'var(--hs-card)')+'"/>':
+                        '<rect x="'+(p.x-bw/2)+'" y="'+p.y+'" width="'+bw+'" height="'+(100-p.y)+'" rx="4" opacity="'+(p===current?1:.6)+'" fill="currentColor"/>';
+                }
+                const labels=points.map((p,i)=>button('point',p.b,'<span>'+safe(points.length>7&&i%2?'':p.label)+'</span><i>'+safe(range(p.a,p.b)+' '+format(p.value))+'</i>',p===current)).join('');
+                return '<div class="hs-card">'+heading(periodLabel,prayer?'':button('measure','swap',safe(measure==='count'?countLabel:timeLabel)+' ⇄'))+
+                    '<div class="hs-plot" dir="ltr"><svg viewBox="0 0 310 105" preserveAspectRatio="none" aria-hidden="true">'+paths+'</svg><div class="bars">'+labels+'</div></div>'+
+                    '<div class="hs-bottom" aria-live="polite">'+safe(range(current.a,current.b))+'<b>'+safe(format(current.value))+'</b></div></div>';
+            }
+
+            function drawCalendar(start) {
+                const y=date(selected).getUTCFullYear(), m=date(selected).getUTCMonth();
+                const a=index(y,m,1), b=index(y,m+1,1)-1;
+                const back=a>start?button('point',a-1,'‹'):'<span></span>';
+                const next=b<end?button('point',b+1,'›'):'<span></span>';
+                let grid='';
+                for(let i=4;i<11;i++) grid+='<small>'+safe(stamp(i,{weekday:'short'}))+'</small>';
+                grid+='<span></span>'.repeat((date(a).getUTCDay()+6)%7);
+                const max=Math.max(1,sum(Math.max(a,start),Math.min(b,end)).peak);
+                for(let d=a;d<=b;d++){
+                    const day=num(d-a+1), n=days.get(d)?.count||0;
+                    grid+=d<start||d>end?'<span>'+day+'</span>':button('point',d,'<span style="--heat:'+(n ? .14+.53*n/max:0)+'">'+day+'</span><i>'+safe(stamp(d)+' · '+num(n))+'</i>',d===selected);
+                }
+                return '<div class="hs-card"><div class="hs-nav" dir="ltr">'+back+'<strong>'+safe(stamp(selected,{month:'long',year:'numeric'}))+'</strong>'+next+'</div><div class="hs-grid" dir="ltr">'+grid+'</div><div class="hs-bottom" aria-live="polite">'+safe(stamp(selected))+'<b>'+safe(num(days.get(selected)?.count||0)+' '+countLabel+(prayer?'':' · '+formatTime(days.get(selected)?.seconds||0)))+'</b></div></div>';
+            }
+
+            function breakdown(start,total) {
+                if(!total) return '<div class="hs-card">'+safe(empty)+'</div>';
+                const colors=['var(--hs-accent)','#529bef','#c383e5','#e99552'];
+                const top=lists.map(({list,counts})=>{
+                    let n=0;
+                    for(const [day,value] of counts) if(day>=start) n+=value;
+                    return {list,n};
+                }).filter(r=>r.n).sort((a,b)=>b.n-a.n);
+                if(top.length>3) top.push({n:top.splice(3).reduce((s,r)=>s+r.n,0)});
+                let offset=0;
+                const stops=[];
+                const legend=top.map(({list,n},i)=>{
+                    const share=100*n/total;
+                    stops.push(colors[i]+' '+offset+'% '+(offset+share)+'%');
+                    offset+=share;
+                    const label=list?getLocalizedListName(list):other;
+                    return '<div class="hs-row" style="--ink:'+colors[i]+'"><div><span>'+safe(label)+'</span><b>'+num(n)+'</b></div><div class="hs-track"><div style="width:'+share+'%"></div></div></div>';
+                }).join('');
+                const donut=view==='curve'?'<div class="hs-donut" style="background:conic-gradient('+stops.join(',')+')"></div>':'';
+                return '<div class="hs-card">'+heading(donut?distribution:rank)+'<div class="hs-flex">'+donut+'<div class="hs-legend">'+legend+'</div></div></div>';
+            }
+
+            function render(){
+                if(modal) modal.dataset.view=view;
+                const start=startDay(), totals=sum(start,end), today=days.get(end)?.count||0;
+                const progress=target?Math.min(100,100*today/target):0;
+                const tabs=modes.map((id,i)=>button('mode',id,icon(id)+safe(words[i]),view===id)).join('');
+                const ranges=[1,7,30,365,0].map((n,i)=>button('days',n,safe([window.t('stats_today'),week,month,year,all][i]),period===n)).join('');
+                const controls='<div class="hs-tabs">'+tabs+'</div><div class="hs-period">'+ranges+'</div>';
+                if (prayer) {
+                    const length=end-start+1;
+                    const activeDays=num(totals.active)+' / '+num(length);
+                    const ringHtml='<div class="hs-dial" style="--done:'+(100*totals.active/length)+'%"><div><small>'+safe(active)+'</small><strong>'+num(totals.active)+'</strong><small>/ '+num(length)+'</small></div></div>';
+                    const cells=cell('pulse',window.t('stats_today'),num(prayer.today))+
+                        cell('calendar',stamp(end,{month:'long'}),num(prayer.month))+
+                        cell('calendar',stamp(end,{year:'numeric'}),num(prayer.year))+
+                        cell('check',window.t('stats_total'),num(prayer.total));
+                    const title='<strong class="hs-total">'+num(totals.count)+' <small>'+safe(countLabel)+'</small></strong>';
+                    const activity=view==='ring'?'':'<b>'+safe(active)+' · '+activeDays+'</b>';
+                    panel.innerHTML=controls+'<div class="hs-card"><small>'+safe(dateRange(start,end))+'</small><div class="hs-heading">'+title+activity+'</div>'+
+                        '<div class="hs-flex">'+(view==='ring'?ringHtml:'')+'<div class="hs-stack">'+cells+'</div></div></div>'+
+                        (view==='calendar'?drawCalendar(start):drawPlot(start));
+                    return;
+                }
+                const cells=cell('clock',timeLabel,formatTime(totals.seconds))+cell('pulse',active,num(totals.active))+cell('check',window.t('stats_completed_total'),num(totals.completed));
+                const edit=button('edit',1,icon('edit')+safe(goal)+(target?' · '+num(target):''));
+                const dial='<div class="hs-dial" style="--done:'+progress+'%"><div><small>'+safe(window.t('stats_today'))+'</small><strong>'+num(today)+'</strong><small>'+safe(target?Math.floor(100*today/target)+'%':countLabel)+'</small></div></div>';
+                const total='<div class="hs-heading"><strong class="hs-total">'+num(totals.count)+' <small>'+safe(countLabel)+'</small></strong>'+edit+'</div>';
+                const form='<form hidden><label>'+safe(goalHelp)+'<input type="number" inputmode="numeric" required min="0" max="999999999" step="1" value="'+target+'"></label><button type="submit">'+safe(window.t('btn_save'))+'</button>'+button('cancel',1,safe(window.t('btn_cancel')))+'</form>';
+                const intro='<div class="hs-card"><small>'+safe(dateRange(start,end))+'</small>'+total+form+
+                    (view==='ring'?'<div class="hs-flex">'+dial+'<div class="hs-stack">'+cells+'</div></div>':
+                    (view==='calendar'&&target?'<div class="hs-track"><div style="width:'+progress+'%"></div></div><small>'+safe(window.t('stats_today'))+' · '+num(today)+' / '+num(target)+'</small>':''))+'</div>';
+                panel.innerHTML=controls+intro+
+                    (view==='calendar'?drawCalendar(start):drawPlot(start))+
+                    (view==='ring'?'':'<div class="hs-card hs-metrics">'+cells+'</div>')+breakdown(start,totals.count);
+            }
+            panel.addEventListener('submit',e=>{
+                e.preventDefault();
+                target=e.target.querySelector('input').valueAsNumber;
+                write('zikir_chart_daily_goal',target);
+                render();
+                panel.querySelector('[data-edit]').focus({preventScroll:true});
+            });
+            panel.addEventListener('click',e=>{
+                const btn=e.target.closest('button[type="button"]');
+                if(!btn) return;
+                const d=btn.dataset;
+                if(d.mode){view=d.mode;write(viewKey,view);}
+                else if(d.days){period=Number(d.days);selected=end;}
+                else if(d.point) selected=Number(d.point);
+                else if(d.measure) measure=measure==='count'?'seconds':'count';
+                else if(d.edit||d.cancel){
+                    const form=panel.querySelector('form');
+                    form.hidden=!!d.cancel;
+                    if(d.edit){form.querySelector('input').focus();form.querySelector('input').select();}
+                    else panel.querySelector('[data-edit]').focus();
+                    return;
+                } else return;
+                const key=Object.keys(d)[0];
+                render();
+                panel.querySelector('[data-'+key+'="'+d[key]+'"]')?.focus({preventScroll:true});
+            });
+            render();
+        }
+
         function openGenelIstatistik() {
             closeTopMenu();
             closeList();
@@ -230,7 +462,7 @@
                     const vakitler = sumListGroupHistory(memberExtras, 'listTimeStats');
                     let vakitBugun = Number(vakitler[today]) || 0, vakitToplam = 0;
                     Object.keys(vakitler).forEach(k => { vakitToplam += Number(vakitler[k]) || 0; });
-                    return { lst, bugun, toplam, vakitBugun, vakitToplam, adet: (lst.items || []).length };
+                    return { lst, tams, vakitler, bugun, toplam, vakitBugun, vakitToplam, adet: (lst.items || []).length };
                 });
                 // Bulut/şablon listelerde (cloud_*) birikmiş tamamlama/vakit geçmişi varsa onu da göster
                 if (typeof sharedLists !== 'undefined' && Array.isArray(sharedLists)) {
@@ -242,9 +474,9 @@
                         Object.keys(tams).forEach(k => { toplam += Number(tams[k]) || 0; });
                         let vakitBugun = Number(vakitler[today]) || 0, vakitToplam = 0;
                         Object.keys(vakitler).forEach(k => { vakitToplam += Number(vakitler[k]) || 0; });
-                        if (toplam > 0 || vakitToplam > 0) {
+                        if (toplam > 0 || vakitToplam > 0 || Object.keys(sl.stats || {}).length || Object.keys(sl.itemStats || {}).length) {
                             _coveredIds.add(String(sl.id));
-                            satirlar.push({ lst: sl, bugun, toplam, vakitBugun, vakitToplam, adet: (sl.items || []).length });
+                            satirlar.push({ lst: sl, tams, vakitler, bugun, toplam, vakitBugun, vakitToplam, adet: (sl.items || []).length });
                         }
                     });
                 }
@@ -278,6 +510,7 @@
                         </div>`).join('');
                 }
                 box.innerHTML = html;
+                if (typeof mountDurationChart === 'function') mountDurationChart(box,satirlar);
                 modal.style.display = 'flex';
             } catch (err) {
                 console.error("Genel istatistik açma hatası:", err);
@@ -1283,7 +1516,7 @@
             const id = escapeHtml(String(lst.id));
             return `<div class="list-card reading-list-card ${lst.id === state.activeListId ? 'active' : ''}" data-list-idx="${i}" data-list-id="${escapeHtml(id)}">
                 <div class="reading-list-heading"><h3>${escapeHtml(getLocalizedListName(lst))} ${p.total && listeBugunTamamlandi(lst.id) ? `<span class="reading-list-done" role="img" aria-label="${escapeHtml(t('list_completed_today'))}" title="${escapeHtml(t('list_completed_today'))}">✓</span>` : ''}</h3><span class="drag-grip card-drag-handle" title="${t('drag_to_reorder')}" aria-hidden="true"></span></div>
-                <p class="reading-list-count">${p.total} ${t('prayers_suffix')}</p>
+                <p class="reading-list-count">${p.total} ${t('prayers_suffix')} <b aria-hidden="true">${(p.percent / 100).toLocaleString(window.I18N?.currentLang || 'tr', {style:'percent'})}</b></p>
                 <div class="reading-list-progress" role="progressbar" aria-label="${escapeHtml(getLocalizedListName(lst))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p.percent}"><span style="width:${p.percent}%"></span></div>
                 <div class="reading-list-actions"><button type="button" class="btn-primary" data-on-click="openPersonalListForReadingFromCard">${t(action)}</button><button type="button" class="mini-btn" data-on-click="openListEditorFromCard">${t('btn_edit')}</button></div>
             </div>`;
@@ -1309,6 +1542,7 @@
         function renderListManager() {
             syncActiveListIntoState();
             ensureStateLists();
+            if (document.documentElement.hasAttribute('data-tv-home')) return; // TV öğrenme ekranı açıkken gizli liste çizilmez
             const box = document.getElementById('listManagerRows');
             if (!box) return;
 
@@ -1450,11 +1684,13 @@
         }
 
         function deleteList(listId) {
+            if (window.__TV_SILME_KAPALI__) return; // TV'de dua silme varsayılan olarak kapalı
             ensureStateLists();
             if (state.lists.length <= 1) return showToast(window.t ? window.t('toast_cannot_delete_last_list') : 'Son liste silinemez');
             const list = state.lists.find(l => l.id === listId);
             if (!list) return;
             if (!confirm(window.t ? window.t('confirm_delete_list_msg', { name: list.name }) : `"${list.name}" listesi silinsin mi?`)) return;
+            if (typeof protectProgress === 'function' && !protectProgress('list', list.id)) return;
             removePersonalListGroup(list);
             if (!Array.isArray(state.deletedListIds)) state.deletedListIds = [];
             if (!state.deletedListIds.includes(listId)) state.deletedListIds.push(listId);
@@ -2995,8 +3231,16 @@
         }
 
         async function load(isRetry = false) {
-            await PhonePrivacy.migrateFiles(window.Capacitor?.Plugins?.Filesystem);
-            await PhonePrivacy.migrateNotifications(window.Capacitor?.Plugins?.LocalNotifications);
+            const incomplete = await PhonePrivacy.migrateFiles(window.Capacitor?.Plugins?.Filesystem);
+            let notificationError = false;
+            try {
+                await PhonePrivacy.migrateNotifications(window.Capacitor?.Plugins?.LocalNotifications);
+            } catch (_) {
+                notificationError = true;
+            }
+            if (!isRetry && (incomplete || notificationError) && typeof showToast === 'function') {
+                showToast('Bazı eski kayıtların gizlilik temizliği tamamlanamadı. Uygulamayı yeniden açarak tekrar deneyin.', 8000);
+            }
             if (autoRetryTimer) {
                 clearTimeout(autoRetryTimer);
                 autoRetryTimer = null;

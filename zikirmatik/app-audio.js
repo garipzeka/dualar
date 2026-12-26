@@ -368,6 +368,7 @@
         const _userAudioDriveIndex = new Map(); // safeKey -> { fileId, fileName, mime, size }
         let _userAudioDriveLoaded = false;
         let _userAudioDriveLoading = null;
+        let _userAudioGeneration = 0;
         let _userAudioRecorder = null;
         let _userAudioRecStream = null;
         let _userAudioRecChunks = [];
@@ -433,6 +434,8 @@
             return Boolean(key && (_userAudioRam.has(key) || _userAudioDriveIndex.has(key)));
         }
         function clearUserAudioRamCache(options) {
+            _userAudioGeneration++;
+            _userAudioRecChunks = [];
             const keepKey = (options && options.keepItemKey) ? userAudioSafeKey(options.keepItemKey) : '';
             stopUserAudioRecording(true);
             clearUserAudioPreview();
@@ -478,6 +481,7 @@
             return _userAudioDriveLoading;
         }
         async function saveUserAudio(itemKey, blob, mime) {
+            const generation = _userAudioGeneration;
             const key = userAudioSafeKey(itemKey);
             if (!key || !blob || !blob.size) throw new Error('Geçersiz ses kaydı');
             const maxBytes = (typeof USER_AUDIO_MAX_BYTES === 'number') ? USER_AUDIO_MAX_BYTES : (5 * 1024 * 1024);
@@ -497,6 +501,7 @@
                 if (prev && prev.fileId && prev.fileId !== up.fileId && prev.fileName !== fileName && typeof driveDeleteFileById === 'function') {
                     try { await driveDeleteFileById(prev.fileId); } catch (_) {}
                 }
+                if (generation !== _userAudioGeneration) return { syncedToDrive: true };
                 _userAudioDriveIndex.set(key, { fileId: up.fileId, fileName: up.fileName, mime: cleanMime, size: blob.size });
                 syncedToDrive = true;
             }
@@ -522,7 +527,9 @@
             if (cached && cached.blob) return cached.blob;
             const driveEntry = _userAudioDriveIndex.get(key);
             if (driveEntry && driveEntry.fileId && typeof driveIsConnected === 'function' && driveIsConnected() && typeof driveDownloadBlobById === 'function') {
+                const generation = _userAudioGeneration;
                 const blob = await driveDownloadBlobById(driveEntry.fileId);
+                if (generation !== _userAudioGeneration) return null;
                 if (blob && blob.size) {
                     _userAudioRam.set(key, { blob, mime: blob.type || driveEntry.mime || 'audio/mpeg', size: blob.size, syncedToDrive: true });
                     return blob;
@@ -710,6 +717,8 @@
             }
         }
         function handleDuaAudioEnded() {
+            // TV öğrenme ekranı ayet tekrarını ve sıradaki ayeti kendisi yönetir.
+            if (window.tvAyetBitti && window.tvAyetBitti()) return;
             // Tam sure çalınıyorsa sıradaki ayete geç (kesintisiz tilavet akışı)
             if (duaAudioAyet < duaAudioSonAyet) {
                 ayetCal(duaAudioSure, duaAudioAyet + 1);
@@ -866,7 +875,7 @@
             setDuaAudioBtn('⏸');
             if (!adaylar.length) {
                 setDuaAudioBtn('▶');
-                setDuaAudioLabel('Ses kaynağı tanımlı değil.');
+                setDuaAudioLabel('Ses kaynağı tanımlı değil.'); if (window.tvPlaybackFailed && jeton === duaAudioJeton) window.tvPlaybackFailed();
                 return;
             }
             setDuaAudioLabel('🎧 ' + kariAdi(kari) + audioIlerlemeEtiketi(ayet) + ' • ' + (window.t ? window.t('audio_loading') : 'yükleniyor…'));
@@ -921,7 +930,7 @@
                 duaAudioAutoCounting = false;
                 releaseAudioWakeLock();
                 setDuaAudioBtn('▶');
-                setDuaAudioLabel('Ses indirilemedi — bağlantı gerekli.');
+                setDuaAudioLabel('Ses indirilemedi — bağlantı gerekli.'); if (window.tvPlaybackFailed && jeton === duaAudioJeton) window.tvPlaybackFailed();
                 return;
             }
             duaAudioFiiliKari = kari;
@@ -933,7 +942,7 @@
             duaAudioDuration = 0;
             ensureSpeakerOutput();
             try { await el.play(); }
-            catch (_) { duaAudioAutoCounting = false; releaseAudioWakeLock(); setDuaAudioBtn('▶'); setDuaAudioLabel('Ses çalınamadı.'); }
+            catch (_) { duaAudioAutoCounting = false; releaseAudioWakeLock(); setDuaAudioBtn('▶'); setDuaAudioLabel('Ses çalınamadı.'); if (window.tvPlaybackFailed && jeton === duaAudioJeton) window.tvPlaybackFailed(); }
         }
         // Tek dosyalık zikir/Esma klibini indirir ve bellekten çalar.
         // Kur'an akışındaki jeton/blob kurallarının aynısı geçerlidir: baytlar
@@ -1748,6 +1757,8 @@
             if (typeof updateDuaScrollHint === 'function') updateDuaScrollHint();
         }
         function updateAudioBar(it, isSayacFlag) {
+            // The library can finish loading while the TV already streams a verse.
+            if (window.__ZIKIRMATIK_IS_TV__ && String(duaAudioKey).startsWith('tv|')) return;
             const bar = document.getElementById('duaAudioBar');
             const playerRow = document.getElementById('duaAudioPlayerRow');
             const addRow = document.getElementById('duaAudioAddRow');
@@ -2030,7 +2041,12 @@
                 return;
             }
             try {
+                const generation = _userAudioGeneration;
                 const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                if (generation !== _userAudioGeneration || document.hidden) {
+                    stream.getTracks().forEach(track => track.stop());
+                    return;
+                }
                 _userAudioRecStream = stream;
                 const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
                 const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
@@ -2039,9 +2055,13 @@
                 _userAudioRecSec = 0;
                 rec._discardOnStop = false;
                 rec.ondataavailable = (ev) => {
-                    if (ev && ev.data && ev.data.size > 0) _userAudioRecChunks.push(ev.data);
+                    if (generation === _userAudioGeneration && !rec._discardOnStop && ev?.data?.size) _userAudioRecChunks.push(ev.data);
                 };
                 rec.onstop = () => {
+                    if (generation !== _userAudioGeneration || rec !== _userAudioRecorder) {
+                        stream.getTracks().forEach(track => track.stop());
+                        return;
+                    }
                     if (_userAudioRecTimer) { clearInterval(_userAudioRecTimer); _userAudioRecTimer = null; }
                     if (_userAudioRecStream) {
                         try { _userAudioRecStream.getTracks().forEach(tr => tr.stop()); } catch (_) {}
@@ -3180,6 +3200,8 @@
                 if (live) syncVoiceLevelFromEq();
             } catch (_) { /* mod paneli yok */ }
             try { refreshModeMeterLive(); } catch (_) {}
+            // The browser may deny microphone access after the mode panel opens.
+            if (typeof syncModePanel === 'function' && getProgressMode() === 'voice') syncModePanel();
         }
         function applyVoiceIncrement(times) {
             const n = Math.max(0, Math.min(5, Math.floor(Number(times) || 0)));

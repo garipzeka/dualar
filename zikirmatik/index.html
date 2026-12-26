@@ -15,8 +15,8 @@
     <meta property="og:url" content="https://garipzeka.github.io/dualar/zikirmatik/">
     <meta property="og:image" content="https://garipzeka.github.io/dualar/zikirmatik/icon-512.png">
 
-    <script src="web-ek.js?v=1.063"></script>
-    <script src="app-boot.js?v=1.063"></script>
+    <script src="web-ek.js?v=1.064"></script>
+    <script src="app-boot.js?v=1.064"></script>
 
     
     <link rel="manifest" href="manifest.json?v=104">
@@ -26,12 +26,12 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Lora:ital,wght@0,400;0,700&family=Montserrat:wght@400;700;900&family=Poppins:wght@400;700;900&family=Comfortaa:wght@400;700&family=Caveat:wght@400;700&family=Amiri:ital,wght@0,400;0,700&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap"
         rel="stylesheet">
-    <script src="confetti.browser.min.js?v=1.063"></script>
-    <script src="privacy-storage.js?v=1.063"></script>
-    <script src="i18n.js?v=1.063"></script>
-    <script src="geomag.js?v=1.063"></script>
+    <script src="confetti.browser.min.js?v=1.064"></script>
+    <script src="privacy-storage.js?v=1.064"></script>
+    <script src="i18n.js?v=1.064"></script>
+    <script src="geomag.js?v=1.064"></script>
     
-    <script src="sync-engine.js?v=1.063"></script>
+    <script src="sync-engine.js?v=1.064"></script>
 
     <!-- Uygulama Veri ve Ses Kaynakları (senkron başlatılır, modül beklemez) -->
     
@@ -347,33 +347,232 @@
             border-color: var(--accent);
         }
 
+        #backupModal .modal-content, #genelIstatistikModal .modal-content, #listModal .modal-content, #statsSheet {
+            background: rgb(var(--sheet-rgb));
+            border-radius: 24px;
+            border: 1px solid rgba(132,157,193,.22);
+            color: var(--text);
+        }
+        #statsSheet { border-radius: 24px 24px 0 0; }
+        #backupModal .modal-content { max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; }
+        #backupModalBody { text-align: start; }
+        #genelIstatistikModal .sheet-header h3, #backupModalTitle, #listModal .sheet-header h3 { color:var(--text); }
+        #genelIstatistikRows { --accent:#66dfba; }
+        [data-theme="light"] #genelIstatistikRows { --accent:#00614e; }
+        .day-start-setting .setting-label,.day-start-presets { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+        .day-start-setting .setting-label { flex-wrap:wrap; }
+        #statsDayStart,.day-start-presets button { border:1px solid #849eb840; border-radius:11px; background:#849eb817; color:var(--text); font-weight:700; min-height:42px; padding:6px; }
+        .day-start-presets { margin:10px 0; }
+        .day-start-presets button { flex:1; font-size:14px; }
+        .day-start-presets [aria-pressed=true] { color:white; background:#00755e; }
+        #statsDayInfo { font-size:.82rem; line-height:1.45; opacity:.82; }
+        #statsSheet[data-view], #genelIstatistikModal { --hs-bg:#0b1426; --hs-card:#17263e; --hs-accent:#52dfb9; --hs-fg:#f2f6ff; --hs-soft:#afc2d9; padding: max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom)); }
+        #statsSheet[data-view=curve], #genelIstatistikModal[data-view=curve] { --hs-bg:#f2f7f5; --hs-card:white; --hs-accent:#00765c; --hs-fg:#112e2b; --hs-soft:#516d69; }
+        #statsSheet[data-view=calendar], #genelIstatistikModal[data-view=calendar] { --hs-bg:#082326; --hs-card:#113538; --hs-accent:#ffd18a; --hs-fg:#f6fcfb; --hs-soft:#b3cecb; }
+        #genelIstatistikModal .modal-content { --text:var(--hs-fg); background:var(--hs-bg); color:var(--hs-fg); width:100%; max-height:94dvh; padding:14px; overflow:auto; }
+        #genelIstatistikModal .sheet-header { background:var(--hs-bg); color:inherit; margin-bottom:12px; }
+        #genelIstatistikModal .sheet-header button { color:inherit; }
+        #genelIstatistikModal #genelIstatistikRows { --accent:var(--hs-accent); }
+        #statsSheet[data-view] {
+            --text:var(--hs-fg); --accent:var(--hs-accent); --muted:var(--hs-soft);
+            background:var(--hs-bg); color:var(--text); max-height:92dvh;
+            padding:16px max(14px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+        }
+        #statsSheet[data-view] .stats-overview { display:none !important; }
+        #statsSheet[data-view] .sheet-header { margin-bottom:12px; background:var(--hs-bg); }
+        #statsSheet[data-view] .sheet-header :is(h3,button) { color:var(--text); overflow-wrap:anywhere; }
+        #statsSheet[data-view] .sheet-header h3 { font-size:17px; min-width:0; }
+        #statsSheet[data-view] .stats-view-toggle-btn { color:var(--hs-soft); }
+        #statsSheet[data-view] .stats-view-toggle-btn.active { background:var(--accent); color:var(--hs-bg); }
+        #statsSheet[data-view] :is(.stats-prayer-card,#statsTableWrapper) { background:var(--hs-card) !important; }
+        #statsSheet[data-view] .stats-view-toggle-btn span { color:inherit !important; }
+        #prayerChart .hs-heading { margin:5px 0 10px; }
+        #prayerChart .hs-heading b { color:var(--hs-accent); }
+        #prayerChart .hs-dial { max-width:128px; }
+        #prayerChart .hs-stack .hs-cell { justify-content:space-between; }
+        #prayerChart .hs-stack .hs-cell div { display:flex; flex:1; align-items:center; justify-content:space-between; gap:5px; }
+        #prayerChart .hs-grid [aria-pressed=true] span { background:none; }
+        .history-panel,.history-previous { font-size:14px; font-variant-numeric:tabular-nums; text-align:start; overflow-wrap:anywhere; }
+        .history-panel { display:grid; grid-template-columns:100%; gap:10px; }
+        .history-panel button,.history-previous summary { color:inherit; font:inherit; font-weight:650; border:0; padding:6px; background:none; border-radius:11px; min-height:36px; cursor:pointer; }
+        .history-panel button:focus-visible { outline:2px solid var(--hs-accent); }
+        .history-panel svg:not(.hs-plot svg) { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; flex:none; }
+        .hs-tabs,.hs-period,.hs-flex,.hs-row>div,.hs-bottom,.hs-heading,.hs-nav,.hs-cell,.hs-metrics { display:flex; gap:8px; align-items:center; justify-content:space-between; }
+        .hs-tabs,.hs-period { gap:2px; padding:4px; background:rgba(122,151,176,.14); border-radius:14px; }
+        .hs-period { padding:0; background:none; font-size:13px; }
+        .hs-tabs button,.hs-period button { flex:1; display:flex; align-items:center; justify-content:center; gap:5px; min-width:0; padding:5px 2px; color:var(--hs-soft); }
+        .hs-tabs [aria-pressed=true],.history-panel [type=submit] { background:var(--hs-accent); color:var(--hs-bg); }
+        .hs-period [aria-pressed=true],.hs-heading button,.hs-nav button { color:var(--hs-accent); background:rgba(120,157,176,.14); }
+        .hs-card,.history-previous { padding:14px; background:var(--hs-card); border-radius:19px; box-shadow:0 3px 12px #001e3009; }
+        .history-previous { margin-top:10px; padding:8px; }
+        .history-previous summary { color:var(--hs-accent); }
+        .hs-heading { font-size:15px; margin-bottom:10px; flex-wrap:wrap; }
+        .hs-heading button { font-size:12px; display:flex; align-items:center; gap:5px; padding:7px 10px; }
+        .history-panel small,.hs-bottom,.hs-grid small { font-size:12px; color:var(--hs-soft); font-weight:550; }
+        .hs-total { font-size:27px; }
+        .hs-dial,.hs-donut { border-radius:50%; aspect-ratio:1; width:44%; max-width:158px; display:grid; place-items:center; background:conic-gradient(var(--hs-accent) var(--done),#859abd30 0); }
+        .hs-dial>div,.hs-donut:after { content:""; width:86%; height:86%; background:var(--hs-card); border-radius:50%; display:grid; align-content:center; text-align:center; }
+        .hs-dial strong { font-size:clamp(19px,6vw,27px); margin:2px 0; }
+        .hs-donut { width:31%; }
+        .hs-donut:after { width:66%; height:66%; }
+        .hs-stack,.hs-legend { flex:1; min-width:0; display:grid; gap:10px; }
+        .hs-cell { justify-content:start; flex:1; min-width:0; }
+        .hs-cell svg,.hs-plot,.hs-bottom b { color:var(--hs-accent); }
+        .hs-cell b { display:block; font-size:16px; }
+        .hs-metrics { align-items:start; }
+        .hs-metrics .hs-cell { display:grid; gap:5px; }
+        .hs-plot { height:130px; position:relative; background:linear-gradient(#8ca4b425 1px,transparent 1px) 0 0/100% 26px; }
+        .hs-plot svg { width:100%; height:109px; }
+        .hs-plot .bars { display:flex; position:absolute; inset:0; }
+        .hs-plot button { flex:1; padding:0; display:grid; align-items:end; color:var(--hs-soft); font-size:11px; min-width:0; }
+        .hs-plot [aria-pressed=true] { color:var(--hs-accent); }
+        .history-panel i { position:absolute; height:1px; width:1px; clip-path:inset(50%); overflow:hidden; }
+        .hs-bottom { margin-top:10px; }
+        .hs-row { font-size:13px; }
+        .hs-row span:before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--ink); margin-inline-end:6px; }
+        .hs-track { margin:5px 0; height:5px; border-radius:6px; background:#849fbd24; overflow:hidden; }
+        .hs-track>div { height:100%; background:var(--ink,var(--hs-accent)); border-radius:6px; }
+        .hs-donut+.hs-legend .hs-track { display:none; }
+        .hs-nav>* { min-width:36px; font-size:16px; }
+        .hs-grid { display:grid; grid-template-columns:repeat(7,1fr); text-align:center; gap:4px; margin:10px 0; align-items:center; }
+        .hs-grid>span { opacity:.38; }
+        .hs-grid button { background:#ffffff09; padding:0; }
+        .hs-grid button span { display:grid; place-items:center; min-height:36px; background:rgba(20,183,142,var(--heat)); border-radius:10px; }
+        .hs-grid [aria-pressed=true] { outline:2px solid var(--hs-accent); color:var(--hs-accent); }
+        .history-panel form:not([hidden]) { margin-bottom:12px; }
+        .history-panel input { display:block; width:100%; margin:7px 0; font-size:16px; padding:8px; border-radius:8px; background:var(--hs-bg); color:inherit; border:1px solid var(--hs-soft); }
+        @media(max-width:370px){ .history-panel .hs-tabs svg { display:none; } .hs-card { padding:10px; } .hs-period { font-size:12px; } }
+        .protection-head { display:flex; align-items:center; gap:10px; font-size:1.04rem; font-weight:800; margin: 4px 0 16px; }
+        .protection-head svg { color:var(--accent); }
+        .protection-grid, #listManagerRows .list-card, #genelIstatistikRows > div:not(:first-child), #statsCardsContainer .stats-card {
+            border: 1px solid rgba(139,163,201,.18);
+            border-radius: 16px;
+            background: rgba(125,156,201,.10);
+        }
+        .protection-grid { padding: 0 12px; }
+        .protection-grid > div { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; padding:8px 0; font-size:.82rem; }
+        .protection-grid > div + div { border-top:1px solid rgba(139,163,201,.18); }
+        .protection-grid b { font-size:.8rem; max-width:56%; text-align:end; overflow-wrap:anywhere; }
+        .protection-grid b[data-tone="good"] { color:#6ee7bf; }
+        [data-theme="light"] .protection-grid b[data-tone="good"] { color:#00664e; }
+        .protection-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:14px 0 6px; }
+        #backupModalBody .btn-primary { min-height:48px; font-size:.84rem; white-space:normal; justify-content:center; }
+        #checkArchive { background:rgba(125,156,201,.16); color:var(--text); }
+        #backupModalBody summary, .recovery-row { cursor:pointer; width:100%; padding:14px 4px; font:inherit; font-weight:650; font-size:.87rem; text-align:start; border:0; border-bottom:1px solid rgba(139,163,201,.2); color:var(--text); background:none; }
+        #backupModalBody details { margin-bottom:8px; }
+        #backupModalBody p, #recoveryPoints { font-size:.79rem; line-height:1.55; color:var(--muted); }
+        #listManagerRows .list-card.active { border: 2px solid var(--accent); }
+        #listManagerRows .list-item { padding:12px; border-radius:14px; background:rgba(125,156,201,.1); margin-bottom:8px; }
+        #genelIstatistikRows > div:first-of-type > div { min-width:0; overflow-wrap:anywhere; }
         .top-action-menu {
-            position: absolute;
-            top: calc(100% + 10px);
-            right: 0;
+            position: fixed;
+            inset: auto 0 0;
+            margin: 0 auto;
             display: none;
             flex-direction: column;
-            gap: 6px;
-            padding: 10px;
-            min-width: 210px;
-            max-width: calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
-            max-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 74px);
-            max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 74px);
+            box-sizing: border-box;
+            width: min(100%, 500px);
+            max-width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            max-height: 100%;
+            padding: 0 max(16px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
             overflow-y: auto;
             overflow-x: hidden;
             overscroll-behavior: contain;
-            -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
             scrollbar-width: thin;
-            border-radius: 18px;
-            background: rgba(var(--sheet-rgb), 0.78);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.35);
-            backdrop-filter: blur(10px);
-            z-index: 1001 !important;
-            pointer-events: auto !important;
+            border: 0;
+            border-radius: 0;
+            --menu-bg: #101b30;
+            --menu-card: #1b2941;
+            --menu-line: #30405a;
+            --menu-muted: #adbfdd;
+            --menu-quick: #123838;
+            --menu-highlight: #a8f5da;
+            background: var(--menu-bg);
+            color: #f2f6ff;
+            text-align: start;
+            z-index: 1501;
+            pointer-events: auto;
         }
-
+        .top-action-menu::backdrop { background: rgba(2,7,19,.72); }
+        [data-theme="light"] .top-action-menu {
+            --menu-bg: #f5f8fc;
+            --menu-card: white;
+            --menu-line: #d9e2ed;
+            --menu-muted: #475d78;
+            --menu-quick: #d6f3eb;
+            --menu-highlight: #005742;
+            color: #15233b;
+        }
+        #topActionMenu .menu-head {
+            position: sticky; top: 0; z-index: 1;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: max(10px, env(safe-area-inset-top)) 0 10px; font-size: 1.35rem; font-weight: 800;
+            background: var(--menu-bg);
+        }
+        #topActionMenu .menu-group { display: flex; flex-direction: column; flex: 1 0 auto; }
+        #topActionMenu .menu-group > button { flex: 1 0 auto; }
+        #topActionMenu #menuAccount summary { gap: 10px; min-height: clamp(48px, 7.5dvh, 88px); }
+        #menuAccountStatus {
+            margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px;
+            max-width: 43%; padding: 6px 10px; border-radius: 16px; font-size: .76rem;
+            background: var(--menu-bg); color: var(--menu-muted); font-weight: 700;
+        }
+        #menuAccountStatus::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+        #menuAccountStatus.linked { background: var(--menu-quick); color: var(--menu-highlight); }
+        #menuAccountStatus.linked::before { background: #34d399; }
+        [data-theme="light"] #menuAccountStatus.linked::before { background: #047857; }
+        #menuAccount summary::after { margin-inline-start: 3px; }
+        @media (max-width: 355px) {
+            #topActionMenu #menuAccount summary { gap: 6px; }
+            #menuAccountStatus { padding: 5px 7px; }
+        }
+        #menuClose { width: 46px; height: 46px; padding: 0; font: 26px/1 sans-serif; border: 0; background: var(--menu-card); color: inherit; border-radius: 50%; }
+        .menu-shortcuts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+        .menu-group { background: var(--menu-card); padding: 0 13px; border-radius: 16px; }
+        .menu-caption { margin: 15px 4px 7px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; color: var(--menu-muted); text-transform: uppercase; }
+        #topActionMenu .top-menu-item {
+            display: flex; align-items: center; justify-content: flex-start; gap: 12px;
+            font-size: .94rem; font-weight: 600; line-height: 1.25; text-align: start;
+            width: 100%; padding: 9px 0; border: none; border-radius: 0;
+            min-height: 48px; background: transparent; color: inherit; cursor: pointer;
+        }
+        #topActionMenu span { min-width: 0; overflow-wrap: anywhere; }
+        #topActionMenu svg { flex: none; width: 20px; height: 20px; color: var(--menu-muted); stroke-width: 1.75; }
+        #topActionMenu .menu-shortcuts button {
+            flex-direction: column; justify-content: center; gap: 8px; min-width: 0;
+            text-align: center; font-size: .82rem; font-weight: 700; padding: 12px 3px;
+            color: var(--menu-highlight); background: var(--menu-quick); border-radius: 15px;
+        }
+        #topActionMenu .menu-shortcuts svg { width: 24px; height: 24px; color: inherit; }
+        .menu-group > * + * { border-top: 1px solid var(--menu-line) !important; }
+        .menu-group > button::after, .menu-group summary::after {
+            content: ""; flex: none; margin-inline-start: auto; margin-inline-end: 3px;
+            width: 7px; height: 7px; border: solid var(--menu-muted);
+            border-width: 1.5px 1.5px 0 0; transform: rotate(45deg);
+        }
+        html[dir="rtl"] .menu-group > button::after, html[dir="rtl"] .menu-group summary::after { transform: rotate(225deg); }
+        #topActionMenu details[open] summary::after { transform: rotate(135deg); }
+        .menu-group summary::-webkit-details-marker { display: none; }
+        #topActionMenu .top-menu-account { margin: 0; padding: 0 0 10px; border: none; }
+        #topActionMenu #topMenuAccountBtn { border-radius: 12px; padding-inline: 10px; }
+        #topActionMenu #topMenuAccountBtn:not(.danger) { color: var(--menu-highlight) !important; background: var(--menu-quick) !important; }
+        #topActionMenu #topMenuAccountBtn.danger { color: #ffaaa5 !important; }
+        [data-theme="light"] #topActionMenu #topMenuAccountBtn.danger { color: #a12520 !important; }
+        #topActionMenu #topMenuAccountBtn svg { color: inherit; }
+        #topActionMenu .menu-links { display: flex; justify-content: space-evenly; gap: 8px; }
+        #topActionMenu .menu-links button { justify-content: center; text-align: center; font-size: .8rem; color: var(--menu-muted); }
+        #topActionMenu .menu-links svg { display: none; }
+        #topActionMenu .terms-menu-notice { min-height: 44px; font-size: .74rem; color: var(--menu-muted); opacity: 1; }
+        #topActionMenu :is(button,summary):active { opacity: .72; }
+        #topActionMenu :focus-visible { outline: 2px solid var(--menu-highlight); outline-offset: -2px; }
+        #topActionMenu:not([open]).open { box-shadow: 0 0 0 150vmax #020713bb; }
+        @media (prefers-reduced-motion: no-preference) {
+            .top-action-menu.open { animation: showMenuSheet .16s ease-out; }
+            @keyframes showMenuSheet { from { transform: translateY(28px); opacity: .25; } }
+        }
         .top-action-menu > * {
             flex-shrink: 0;
         }
@@ -892,56 +1091,6 @@
             display: flex;
         }
 
-        .top-menu-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 9px 12px;
-            width: 100%;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text);
-            font-size: 0.88rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background .2s, border-color .2s, transform .1s;
-            text-align: left;
-        }
-
-        .top-menu-item svg {
-            flex-shrink: 0;
-        }
-
-        .top-menu-item:active {
-            transform: scale(0.97);
-        }
-
-        [data-theme="light"] .top-menu-item {
-            background: rgba(0, 0, 0, 0.03);
-            border-color: rgba(0, 0, 0, 0.08);
-        }
-
-        .top-menu-item.danger {
-            color: #e74c3c;
-        }
-
-        /* Dualarım: menüde en belirgin öğe — vurgulu (accent) renkli şerit */
-        .top-menu-item.featured {
-            background: linear-gradient(90deg, rgba(46, 204, 113, 0.22), rgba(46, 204, 113, 0.08));
-            border: 1px solid rgba(46, 204, 113, 0.55);
-            color: #2ecc71;
-            font-weight: 800;
-        }
-        .top-menu-item.featured:active {
-            background: rgba(46, 204, 113, 0.32);
-        }
-        [data-theme="light"] .top-menu-item.featured {
-            background: linear-gradient(90deg, rgba(46, 204, 113, 0.18), rgba(46, 204, 113, 0.06));
-            border-color: rgba(46, 204, 113, 0.6);
-            color: #1e9e5a;
-        }
-
         .top-menu-account {
             border-top: 1px solid rgba(255, 255, 255, 0.12);
             margin-top: 4px;
@@ -1391,6 +1540,7 @@
         .appearance-style-card strong { display: block; font-size: .8rem; overflow-wrap: anywhere; }
         .appearance-style-card small { display: block; margin-top: 5px; font-size: .65rem; }
         .style-sample { display: block; margin-bottom: 10px; font-size: 1.5rem; font-weight: 700; }
+        .appearance-style-card .style-sample span { color: var(--style-text) !important; }
         .style-sample i { display: block; height: 6px; margin: 6px 12px 0; background: var(--style-accent); border-radius: 6px; }
         .appearance-section { border: 1px solid var(--glass); border-radius: 16px; padding: 0 14px; margin: 12px 0; background: var(--glass); }
         .appearance-section > summary { cursor: pointer; padding: 16px 0; font-weight: 700; font-size: .95rem; min-height: 48px; box-sizing: border-box; }
@@ -2920,7 +3070,7 @@
         html[dir="rtl"] body { direction: rtl; text-align: right; }
         html[dir="rtl"] .top-menu-wrap { right: auto; left: max(8px, env(safe-area-inset-left, 0px)); }
         html[dir="rtl"] .sade-menu-wrap { right: auto; left: auto; }
-        html[dir="rtl"] .top-action-menu { right: auto; left: 0; }
+
         html[dir="rtl"] .sheet { text-align: right; }
         html[dir="rtl"] .modal-content { text-align: right; }
         html[dir="rtl"] .target-indicator { direction: ltr; display: inline-flex; }
@@ -3254,9 +3404,10 @@
             font-size: 0.7rem;
             color: var(--muted);
             margin-top: 3px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            overflow-wrap: anywhere;
+            white-space: normal;
+            text-wrap: balance;
+            line-height: 1.25;
         }
         .mode-sub b { color: var(--text); font-weight: 800; }
         .mode-src { color: var(--muted); }
@@ -3568,6 +3719,239 @@
             transform: translate(-50%, 0);
         }
 
+        /* Kullanım Koşulları — kısa bilgilendirme bağlantısı ve uygulama içi tam metin modalı */
+        .terms-notice-btn {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            padding: 6px 8px;
+            background: transparent;
+            border: none;
+            color: var(--muted, #94a3b8);
+            font-size: 0.72rem;
+            line-height: 1.45;
+            text-align: center;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+            opacity: 0.82;
+        }
+        .terms-notice-btn:hover,
+        .terms-notice-btn:focus-visible {
+            opacity: 1;
+            color: var(--accent, #10b981);
+        }
+        .terms-menu-notice {
+            margin-top: 2px;
+            padding: 4px 10px 8px;
+            font-size: 0.68rem;
+        }
+        #termsModal .modal-content {
+            max-width: 620px;
+            width: 92%;
+            max-height: 86vh;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+        .terms-modal-body {
+            overflow-y: auto;
+            flex: 1;
+            min-height: 140px;
+            padding: 6px 4px 10px;
+            font-size: 0.86rem;
+            line-height: 1.62;
+            color: var(--text);
+        }
+        .terms-meta {
+            background: rgba(128, 128, 128, 0.12);
+            border: 1px solid rgba(128, 128, 128, 0.22);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            font-size: 0.78rem;
+            line-height: 1.55;
+            opacity: 0.9;
+        }
+        .terms-intro {
+            margin: 0 0 14px;
+            padding: 10px 12px;
+            border-inline-start: 3px solid var(--accent, #10b981);
+            background: rgba(16, 185, 129, 0.08);
+            border-radius: 6px;
+            font-size: 0.84rem;
+        }
+        .terms-section {
+            margin-bottom: 14px;
+        }
+        .terms-section h4 {
+            margin: 0 0 6px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--accent, #10b981);
+        }
+        .terms-section p {
+            margin: 0 0 8px;
+            opacity: 0.92;
+        }
+        .terms-mail-link {
+            color: var(--accent, #10b981);
+            text-decoration: underline;
+        }
+        .terms-modal-footer {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(128, 128, 128, 0.2);
+            flex-shrink: 0;
+        }
+        .terms-modal-footer button {
+            flex: 1;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Mobile layout: retain the existing counting and gesture targets. */
+        #modernSayacContainer { padding-bottom:max(10px,env(safe-area-inset-bottom)) !important; --muted:#b7c8dc; --text:#f5f9ff; color:var(--text); }
+        .sade-top-bar .modern-secondary-btn svg { width:22px; height:22px; color:#78e3cb; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
+        #sadeTopMenuToggle { color:#78e3cb; }
+        #modernTargetButtons { margin-bottom:12px !important; }
+        #counterFace { display:grid; justify-items:center; gap:8px; padding:10px 0 15px; }
+        #counterRing { width:min(52vw,25dvh,216px); aspect-ratio:1; border-radius:50%; display:grid; place-items:center; position:relative; background:conic-gradient(#57e4c1 var(--filled,0%), #283958 0); box-shadow:0 8px 32px #0003; container-type:inline-size; }
+        #counterRing::before { content:""; position:absolute; inset:7px; border-radius:50%; background:radial-gradient(circle at 50% 25%,#1d324e,#101d33 78%); }
+        #modernCountText { z-index:1; font-size:clamp(24px, min(38cqi,calc(131cqi / var(--digits,1))),84px); color:#f4faff; font-variant-numeric:tabular-nums; line-height:1; font-weight:800; }
+        #modernProgressText { font-size:.92rem; font-weight:650; color:#c7d9ec; }
+        #modernStopwatchDisplay { color:#adbed5 !important; margin-top:0 !important; }
+        #modernProgressDots { display:none !important; }
+        #modernSayacContainer .modern-target-btn.active { background:#087962; border-color:#58d6b0; box-shadow:0 3px 12px #00957744; }
+        #modernSayacContainer .modern-tap-btn { background:linear-gradient(115deg,#09816d,#056756); border-color:#65ebcc60; box-shadow:0 6px 18px #007b6338; }
+        #modernSayacContainer .modern-tap-btn:active { background:#065b50; }
+        @media (max-height:740px) {
+            #counterRing { width:min(45vw,22dvh); }
+            #counterFace { padding:0 0 10px; gap:5px; }
+            #modernSayacContainer .sade-top-bar { margin-bottom:10px; }
+            #modernSayacContainer .modern-secondary-btn { padding:6px !important; }
+            #modernTargetButtons { margin-bottom:6px !important; }
+        }
+        @media (max-height:490px) { #counterRing { width:116px; } }
+        body[data-progress-mode="voice"] .mode-panel .row { flex-wrap:wrap; gap:7px; }
+        body[data-progress-mode="voice"] .mode-panel .mode-meta { flex:1 0 65%; order:-1; }
+        body[data-progress-mode="voice"] .mode-panel .mode-info-timer { order:-1; }
+        body[data-progress-mode="voice"] .mode-panel .mode-title { white-space:normal; }
+        body[data-progress-mode="voice"] .mode-panel .mode-sub { overflow-wrap:break-word; text-wrap:pretty; }
+        .mode-panel .mode-voice-slot { margin-inline-start:auto; }
+        .mode-panel .mode-chip { white-space:normal; line-height:1.25; height:auto; min-height:40px; padding:7px 8px; overflow-wrap:break-word; }
+        .mode-panel .mode-chip[data-arg0="rhythm"],.mode-panel .mode-chip[data-arg0="word"] { flex:1 1 110px; }
+        html:not([data-theme="light"]) :is(#namazTertipModal,#feedbackModal,#kazaModal) h3,
+        html:not([data-theme="light"]) #namazTertipModal [style*="color:var(--accent)"],
+        html:not([data-theme="light"]) #listModal :is(#depotAddHeader,.drag-grip,[data-on-click="editorChangeGoal"]) { color:#68dfc2 !important; }
+        html:not([data-theme="light"]) input:is([type="time"],[type="date"]) { color-scheme:dark; }
+        #namazTertipModal .tertip-surah-btn { min-height:44px; gap:4px; }
+        #namazTertipModal h3 { margin-inline-end:10px; line-height:1.25; }
+        #listModal .reading-list-card { padding:12px 14px; border-radius:17px; }
+        #listModal .reading-list-heading h3 { font-size:1.05rem; line-height:1.35; }
+        #listModal .reading-list-count { display:flex; justify-content:space-between; align-items:center; margin:5px 0; font-size:.86rem; }
+        #listModal .reading-list-progress { margin:6px 0 10px; height:6px; }
+        #listModal .reading-list-count b { font-variant-numeric:tabular-nums; color:var(--text); }
+        #settingsSheet .settings-section { margin:0 0 10px; border:1px solid #849eb82b; border-radius:18px; background:#849eb80b; }
+        #settingsSheet .settings-section summary { font-weight:750; font-size:1rem; padding:16px; cursor:pointer; }
+        #settingsSheet .settings-section summary::marker { color:#32b399; }
+        #settingsSheet .settings-section .setting-group { margin:0 9px 9px; }
+        #settingsSheet .settings-section select { min-width:0; max-width:100%; }
+        #settingsSheet .settings-section[open] summary { padding-bottom:12px; }
+        #settingsSheet .settings-section .setting-label { gap:8px; }
+        #settingsSheet .toggle-switch { flex-shrink:0; }
+        #appHeader .icon-btn { border-radius:13px; }
+        #tab_istatistik { border-color:currentColor; }
+        #tab_istatistik svg { width:21px; height:21px; }
+        #targetBadge { font-variant-numeric:tabular-nums; padding:6px 12px !important; }
+        #duaTitle { line-height:1.3; }
+
+        :is(#duaTitle,#targetBadge b,#stopwatchDisplay,#appHeader .icon-btn,#tab_istatistik) { color:color-mix(in srgb,var(--accent) 45%,var(--dua-color,#e6f8f3)) !important; }
+        #targetBadge span { color:var(--dua-color,#e6f8f3); }
+        #modernSayacContainer .sade-top-bar .modern-secondary-btn { color:#edf6ff; }
+        #listModal .library-top { justify-content:flex-end; margin-bottom:9px; }
+        #appHeader .logo,.floating-menu-wrap>.icon-btn:not(.active) { color:color-mix(in srgb,var(--accent) 45%,var(--dua-color,#e6f8f3)) !important; }
+        #bgCounterDisplay { font-size:clamp(3.5rem,17vw,8rem) !important; bottom:0 !important; }
+        body[data-progress-mode="voice"] #modernSayacContainer .sade-top-bar { margin-bottom:9px; }
+        body[data-progress-mode="voice"] #modernSayacContainer .modern-secondary-btn { padding:5px !important; }
+        body[data-progress-mode="voice"] #counterFace { gap:4px; padding:0 0 8px; }
+        body[data-progress-mode="voice"] #counterRing { width:clamp(100px,17dvh,156px); }
+        body[data-progress-mode="voice"] #modernTargetButtons { margin-bottom:6px !important; }
+        @media(max-height:720px) {
+            body[data-progress-mode="voice"] #modernSayacContainer .sade-top-bar .modern-secondary-btn { flex-direction:row !important; min-height:40px !important; }
+            body[data-progress-mode="voice"] #counterFace { grid-template-columns:auto 1fr; align-items:center; }
+            body[data-progress-mode="voice"] #counterRing { grid-row:span 2; width:92px; }
+            body[data-progress-mode="voice"] #modernProgressText { align-self:end; font-size:.8rem; }
+            body[data-progress-mode="voice"] #modernStopwatchDisplay { align-self:start; }
+        }
+        /* TV-only, sized against the visible area including 960 x 540 WebViews. */
+        #tvListen { position:fixed; inset:0; z-index:5500; padding:5vh 5vw; display:grid; grid-template-rows:8.5vh minmax(0,1fr); gap:3.4vh; color:#edf9ff; background:radial-gradient(ellipse at 5% 90%,#153b46,transparent 65%),#091427; font-size:clamp(16px,2.1vw,44px); text-align:start; }
+        #tvListen [hidden],#tvListen[hidden] { display:none !important; }
+        #tvListen header,.tv-pager,.tv-line { display:flex; align-items:center; justify-content:space-between; gap:1.2vw; }
+        #tvListen header strong { font-size:1.45em; letter-spacing:-.04em; }
+        #tvListen nav { display:flex; gap:1.4vw; height:100%; }
+        #tvListen button { font:inherit; font-weight:650; border-radius:1.3vw; border:2px solid #b4ddff20; background:#1b304a; color:#f5fbff; padding:0 1.35vw; line-height:1.22; min-width:0; }
+        #tvListen nav button { height:100%; color:#a0eacf; font-size:.9em; }
+        #tvListen button:focus { outline:4px solid #ffe0a3 !important; outline-offset:3px; background:#f3fffb !important; color:#092435 !important; box-shadow:0 0 25px #f7c96b30; }
+        #tvListen [aria-pressed=true] { border-color:#72e5ca; background:#125249; }
+        .tv-main { display:grid; grid-template-columns:32% 1fr; gap:3vw; min-height:0; }
+        #tvListen article { background:linear-gradient(155deg,#12544f,#0c2a3a); border:1px solid #b9fff42b; border-radius:2.4vw; padding:3vw; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-width:0; }
+        #tvListen h1 { color:#f6fffb; font-size:1.52em; margin:.8vh 0 1vh; line-height:1.16; overflow-wrap:anywhere; }
+        .tv-wave { height:15vh; margin-bottom:3vh; display:flex; align-items:center; gap:.48vw; }
+        .tv-wave i { display:block; width:.56vw; border-radius:1vw; background:#76efd4; }
+        #tvResumeLabel,#tvDetails,#tvStatus { font-size:.88em; color:#d0e8e7; }
+        #tvListen #tvPlay { margin-top:4vh; background:#087765; width:100%; min-height:11vh; }
+        .tv-library { display:grid; grid-template-rows:9vh minmax(0,1fr); gap:3vh; min-height:0; }
+        .tv-pager strong { font-size:.85em; color:#bed2e8; min-width:4.6em; text-align:center; }
+        #tvListen .tv-pager button { height:100%; font-size:.88em; }
+        #tvListen #tvPrev,#tvListen #tvNext { font-size:1.5em; width:5.4vw; }
+        #tvListen #tvPrev { margin-inline-start:auto; }
+        #tvChoices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(4,1fr); gap:2.5vh 1.6vw; }
+        #tvChoices button { text-align:start; display:flex; align-items:center; justify-content:space-between; gap:.8vw; }
+        #tvChoices b { font-weight:inherit; overflow-wrap:anywhere; }
+        #tvChoices small { opacity:.72; font-size:.72em; font-weight:500; white-space:nowrap; }
+        #tvStudy { display:grid; grid-template-rows:auto minmax(0,1fr) auto auto; gap:2.2vh; min-height:0; }
+        #tvListen.tv-reading { grid-template-rows:minmax(0,1fr); padding:4.4vh 5vw; }
+        #tvListen.tv-reading > header { display:none; }
+        #tvTitle { font-size:1.08em; color:#a0eacf; }
+        #tvAyah { overflow-y:auto; scrollbar-width:none; min-height:0; border-radius:1.6vw; padding:0 2vw; display:flex; flex-direction:column; text-align:center; --fit:1; }
+        #tvAyah::-webkit-scrollbar { display:none; }
+        #tvAyah p { margin:0; overflow-wrap:break-word; }
+        #tvAyah p:empty { display:none; }
+        #tvAyah p:first-child { margin-top:auto; }
+        #tvAyah::before,#tvAyah::after { content:''; margin:auto; }
+        #tvIntro { font-family:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif; color:#d9c58f; font-size:calc(1.35em * var(--fit)); line-height:1.7; }
+        #tvArabic { font-family:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif; color:#fffdf4; font-size:calc(2.75em * var(--fit)); line-height:1.75; }
+        #tvAyah #tvReading { color:#8ff0d8; font-size:calc(1.42em * var(--fit)); font-weight:650; line-height:1.4; margin-top:calc(1.6vh * var(--fit)); }
+        #tvAyah #tvMeaning { color:#d5e3f0; font-size:calc(1.12em * var(--fit)); line-height:1.45; margin-top:calc(1.6vh * var(--fit)); }
+        #tvProgress { display:block; width:100%; height:.9vh; accent-color:#65e8c9; }
+        .tv-controls { display:flex; gap:.9vw; height:12vh; }
+        #tvListen .tv-controls button { font-size:.8em; flex:1 1 0; padding:0 .5vw; overflow:hidden; }
+        #tvListen .tv-controls button small { display:block; font-size:.78em; font-weight:500; opacity:.75; margin-bottom:.4vh; }
+        #tvListen #tvBefore,#tvListen #tvAfter { flex:0 0 5.6vw; font-size:1.1em; }
+        #tvListen #tvToggle { flex:1.35 1 0; background:#087765; font-size:.95em; }
+        #tvPanel { position:absolute; inset:0; background:#040b18c9; display:grid; place-items:center; }
+        .tv-sheet { width:46vw; max-height:94vh; box-sizing:border-box; background:#0e2036; border:1px solid #b4ddff30; border-radius:2vw; padding:2vh 2.4vw 2.4vh; display:flex; flex-direction:column; }
+        .tv-sheet h2 { margin:0 0 1.4vh; font-size:1.15em; }
+        .tv-options { display:grid; gap:1.7vh; }
+        #tvListen .tv-options button { min-height:8.4vh; text-align:start; font-size:.92em; }
+        html[data-tv-home="1"] #syncStatus,html[data-tv-home="1"] #quranMemoryIndicator { display:none !important; }
+        html[data-tv="1"] .toast { top:7vh; max-width:44vw; }
+        html[data-tv="1"] ::-webkit-scrollbar { display:none; }
+        html[data-tv="1"]:not([data-tv-fx]) *,html[data-tv="1"]:not([data-tv-fx]) *::before,html[data-tv="1"]:not([data-tv-fx]) *::after { animation:none !important; transition:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; scroll-behavior:auto !important; }
+        html[data-tv="1"] #topActionMenu.open { width:88vw; max-width:88vw; max-height:92vh !important; inset:4vh 6vw; margin:0; border-radius:2vw; display:grid; grid-template-columns:1fr 1fr; gap:1.2vh 2.4vw; align-content:start; padding:3vh 2.6vw; box-sizing:border-box; }
+        html[data-tv="1"] #topActionMenu > .menu-head,html[data-tv="1"] #topActionMenu > .menu-shortcuts,html[data-tv="1"] #topActionMenu > .menu-links,html[data-tv="1"] #topActionMenu > .terms-notice-btn { grid-column:1 / -1; }
+        html[data-tv="1"] #topActionMenu > .menu-caption { grid-row:3; margin:0; }
+        html[data-tv="1"] #topActionMenu > .menu-group { grid-row:4; align-self:start; }
+        html[data-tv="1"] .sheet { max-height:92vh; }
+        html[data-tv="1"] .icon-btn { padding:0; }
+        html[data-tv="1"]:not([data-tv-del]) :is(#deleteListBtn,#btnDeletePrivatePrayer,[data-on-click="deleteDuaAt"],[data-on-click="editorRemoveDua"]) { display:none !important; }
+        html[data-tv="1"][data-tv-nocompass="1"] #topActionMenu [data-on-click="s017"] { display:none; }
     </style>
 </head>
 
@@ -3600,6 +3984,7 @@
                     </button>
                 </div>
                 <div id="loginFeedback" class="auth-feedback"></div>
+                <button type="button" class="terms-notice-btn" data-on-click="s212" data-i18n="terms_implied_notice">Uygulamayı kullanarak Kullanım Koşulları'nı kabul etmiş sayılırsınız.</button>
             </div>
 
             <div id="authContinue" class="auth-state">
@@ -3635,6 +4020,7 @@
                 <div id="introCounter" class="intro-counter">1 / 11</div>
             </div>
             <button id="introNextBtn" class="intro-next" data-on-click="s006" data-i18n="intro_next">Devam Et</button>
+            <button type="button" class="terms-notice-btn" data-on-click="s212" data-i18n="terms_implied_notice">Uygulamayı kullanarak Kullanım Koşulları'nı kabul etmiş sayılırsınız.</button>
         </div>
     </div>
 
@@ -3665,40 +4051,55 @@
                         <path d="M18 15l-6-6-6 6"/>
                     </svg>
                 </button>
-                <button class="icon-btn top-menu-toggle" id="topMenuToggle" data-on-click="s011" title="Menü" data-i18n-title="menu_title">
+                <button class="icon-btn top-menu-toggle" id="topMenuToggle" aria-haspopup="dialog" aria-controls="topActionMenu" data-on-click="s011" title="Menü" data-i18n-title="menu_title">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18">
                         <circle cx="12" cy="5" r="1"></circle>
                         <circle cx="12" cy="12" r="1"></circle>
                         <circle cx="12" cy="19" r="1"></circle>
                     </svg>
                 </button>
-                <div class="top-action-menu" id="topActionMenu">
+                <dialog class="top-action-menu" id="topActionMenu" aria-labelledby="menuHeading">
+                    <div class="menu-head">
+                        <span id="menuHeading" data-i18n="menu_title">Menü</span>
+                        <button type="button" id="menuClose" aria-label="Kapat" data-i18n-aria-label="btn_close">×</button>
+                    </div>
+                    <div class="menu-shortcuts">
                     <button class="top-menu-item" data-on-click="s012" title="Ana Ekran" data-i18n-title="menu_home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><span data-i18n="menu_home">Ana Ekran</span></button>
-                    <button class="top-menu-item featured" data-on-click="s013"><span data-i18n="my_lists">Listelerim</span></button>
-                    <button class="top-menu-item featured" data-on-click="s014"><span data-i18n="find_prayer">Dua Bul</span></button>
+                    <button class="top-menu-item featured" data-on-click="s013"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg><span data-i18n="my_lists">Listelerim</span></button>
+                    <button class="top-menu-item featured" data-on-click="s014"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg><span data-i18n="find_prayer">Dua Bul</span></button>
+                    </div>
+                    <div class="menu-caption" data-i18n="menu_tools">Araçlar</div>
+                    <div class="menu-group">
                     <button class="top-menu-item" data-on-click="s015" title="Kaza Namazı Borcu" data-i18n-title="menu_kaza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg><span data-i18n="menu_kaza">Kaza Namazı</span></button>
                     <button class="top-menu-item" data-on-click="s016" title="Namaz Sure Sıralaması" data-i18n-title="menu_namaz_tertip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg><span data-i18n="menu_namaz_tertip">Namaz Sure Sıralaması</span></button>
                     <button class="top-menu-item" data-on-click="s017" title="Kıble Pusulası" data-i18n-title="menu_qibla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg><span data-i18n="menu_qibla">Kıble Pusulası</span></button>
                     <button class="top-menu-item" data-on-click="s018" title="Genel İstatistik" data-i18n-title="menu_general_stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg><span data-i18n="menu_general_stats">Genel İstatistik</span></button>
-
+                    </div>
+                    <div class="menu-caption" data-i18n="menu_preferences">Ayarlar ve hesap</div>
+                    <div class="menu-group">
                     <button class="top-menu-item" data-on-click="s019" title="Görünüm Ayarları" data-i18n-title="menu_appearance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" /></svg><span data-i18n="menu_appearance">Görünüm Ayarları</span></button>
                     <button class="top-menu-item" data-on-click="s020" title="Genel Ayarlar" data-i18n-title="menu_settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg><span data-i18n="menu_settings">Genel Ayarlar</span></button>
-                    <button class="top-menu-item" data-on-click="s021" title="Uygulama Tanıtımı" data-i18n-title="menu_guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10" /><polygon points="10 8 16 12 10 16 10 8" /></svg><span data-i18n="menu_guide">Tanıtım</span></button>
                     <button class="top-menu-item" data-on-click="s022" title="Yedek İşlemleri" data-i18n-title="menu_backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></svg><span data-i18n="menu_backup">Yedek</span></button>
-                    <button class="top-menu-item" data-on-click="s023" title="Hata / Sorun Bildir" data-i18n-title="menu_feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg><span data-i18n="menu_feedback">Hata / Sorun Bildir</span></button>
-                    <!-- Sürüm satırı: yönetici aracı derlemede otomatik günceller (i18n'e bağlı değil). -->
-                    <div id="appVersionDisplay" style="text-align:center; font-size:0.72rem; opacity:0.55; padding:8px 10px 4px;">Zikirmatik Sürüm 1.063 (63) — Güncel</div>
-                    <!-- Serverless migration: Removed leaderboard and admin buttons -->
+                        <details id="menuAccount">
+                            <summary class="top-menu-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg><span data-i18n="menu_user_account">Kullanıcı Hesabı</span><span id="menuAccountStatus" data-i18n="menu_unlinked" role="status">Bağlı değil</span></summary>
                     <div class="top-menu-account">
-                        <div class="top-menu-account-label" data-i18n="menu_user_account">Kullanıcı Hesabı</div>
                         <div class="top-menu-account-info" id="topMenuUserInfo" style="display:none;"></div>
                         <div class="fb-cloud-status unknown" id="fbCloudStatus" data-on-click="s024" style="display:none" title="Google Drive durumu — yenilemek için dokun">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-.42-8.98 6 6 0 1 0-11.06 3.1A3.5 3.5 0 0 0 7 19h10.5z"/></svg>
                             <span id="fbCloudStatusText">Drive kontrol ediliyor...</span>
                         </div>
                         <button class="top-menu-item" id="topMenuAccountBtn" data-on-click="s025" title="Google ile Giriş Yap" style="background:linear-gradient(90deg, rgba(46, 204, 113, 0.22), rgba(46, 204, 113, 0.08)); border:1px solid rgba(46, 204, 113, 0.55); color:#2ecc71; font-weight:800;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" id="topMenuAccountIcon"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span id="topMenuAccountLabel">Google ile Giriş Yap</span></button>
+                    <!-- Sürüm satırı: yönetici aracı derlemede otomatik günceller (i18n'e bağlı değil). -->
+                    <div id="appVersionDisplay" style="text-align:center; font-size:0.72rem; opacity:0.55; padding:8px 10px 4px;">Zikirmatik Sürüm 1.064 (64) — Güncel</div>
                     </div>
-                </div>
+                        </details>
+                    </div>
+                    <div class="menu-links">
+                    <button class="top-menu-item" data-on-click="s021" title="Uygulama Tanıtımı" data-i18n-title="menu_guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10" /><polygon points="10 8 16 12 10 16 10 8" /></svg><span data-i18n="menu_guide">Tanıtım</span></button>
+                    <button class="top-menu-item" data-on-click="s023" title="Hata / Sorun Bildir" data-i18n-title="menu_feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg><span data-i18n="menu_feedback">Hata / Sorun Bildir</span></button>
+                    </div>
+                    <button type="button" class="terms-notice-btn terms-menu-notice" data-on-click="s215" data-i18n="terms_implied_notice">Uygulamayı kullanarak Kullanım Koşulları'nı kabul etmiş sayılırsınız.</button>
+                </dialog>
             </div>
 
     <div class="app">
@@ -3715,11 +4116,11 @@
                     <!-- YENİ ÜST MENÜ BUTONLARI (Listelerim / Dua Deposu) -->
                     <div id="actionButtonsBar" style="display: flex; gap: 12px; align-items: center; margin-bottom: 15px;">
                         <button class="btn-primary" style="flex: 1; padding: 12px 10px; min-height: 48px; font-size: 0.9rem; font-weight: 800; background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;" data-on-click="s027">
-                            <span style="font-size: 1.4rem; line-height: 1;">📋</span>
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4H5v17h14V4h-3M9 2h6v4H9zM9 11h6M9 15h6"/></svg>
                             <span style="font-weight: 600;" data-i18n="my_lists">Listelerim</span>
                         </button>
                         <button class="btn-primary" style="flex: 1; padding: 12px 10px; min-height: 48px; font-size: 0.9rem; font-weight: 800; background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;" data-on-click="s028">
-                            <span style="font-size: 1.4rem; line-height: 1;">🗂️</span>
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg>
                             <span style="font-weight: 600;" data-i18n="find_prayer">Dua Bul</span>
                         </button>
                     </div>
@@ -3894,15 +4295,15 @@
             <div style="position: relative; z-index: 2; width: calc(100% - 32px); max-width: 520px; margin: auto; padding: clamp(14px, 2.5vh, 22px); flex-shrink: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); border-radius: 28px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
                 <div class="sade-top-bar">
                     <button class="modern-secondary-btn" style="flex: 1; min-width: 0; padding: 12px 8px; min-height: 48px; border-radius: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;" data-on-click="s027">
-                        <span style="font-size: 1.4rem; line-height: 1;">📋</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4H5v17h14V4h-3M9 2h6v4H9zM9 11h6M9 15h6"/></svg>
                         <span style="font-size: 0.8rem; font-weight: 600; line-height: 1.2;" data-i18n="my_lists">Listelerim</span>
                     </button>
                     <button class="modern-secondary-btn" style="flex: 1; min-width: 0; padding: 12px 8px; min-height: 48px; border-radius: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;" data-on-click="s028">
-                        <span style="font-size: 1.4rem; line-height: 1;">🗂️</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg>
                         <span style="font-size: 0.8rem; font-weight: 600; line-height: 1.2;" data-i18n="find_prayer">Dua Bul</span>
                     </button>
                     <div class="top-menu-wrap sade-menu-wrap">
-                        <button type="button" class="icon-btn top-menu-toggle sade-menu-btn" id="sadeTopMenuToggle" data-on-click="s011" title="Menü" data-i18n-title="menu_title" aria-label="Menü">
+                        <button type="button" class="icon-btn top-menu-toggle sade-menu-btn" id="sadeTopMenuToggle" aria-haspopup="dialog" aria-controls="topActionMenu" data-on-click="s011" title="Menü" data-i18n-title="menu_title" aria-label="Menü">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
                                 <circle cx="12" cy="5" r="1"></circle>
                                 <circle cx="12" cy="12" r="1"></circle>
@@ -3926,18 +4327,13 @@
                     <button class="modern-target-btn" data-goal="100" data-on-click="s059">100</button>
                 </div>
 
-                <!-- Main Counter Display -->
-                <div style="background: rgba(0,0,0,0.3); border-radius: 24px; padding: clamp(15px, 3vh, 30px) 20px; text-align: center; border: 1px solid rgba(255,255,255,0.03); margin-bottom: clamp(12px, 3vh, 24px);">
-                    <div style="margin-bottom: 15px;"><img src="icon-96.png" alt="ikon" style="width: 64px; height: 64px; border-radius: 16px; opacity: 0.95; box-shadow: 0 8px 25px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.1);"></div>
-
-                    <!-- The HUGE Number -->
-                    <div id="modernCountText" style="font-size: clamp(3.5rem, 10vh, 5.5rem); font-weight: 800; color: #3b82f6; line-height: 1.1; text-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);">0</div>
-                    
+                <div id="counterFace">
+                    <div id="counterRing"><div id="modernCountText">0</div></div>
                     <!-- Progress Dots & Text -->
                     <div id="modernProgressDots" style="display: flex; justify-content: center; gap: 6px; margin: 15px 0;">
                         <div class="m-dot"></div><div class="m-dot"></div><div class="m-dot"></div><div class="m-dot"></div>
                     </div>
-                    <div id="modernProgressText" style="color: rgba(255,255,255,0.5); font-size: 0.85rem;">0 / 33 tamamlandı</div>
+                    <div id="modernProgressText">0 / 33 tamamlandı</div>
                     <div id="modernStopwatchDisplay" style="display:none; color:rgba(255,255,255,0.6); font-size:0.85rem; font-family:'Courier New', monospace; margin-top:8px;">⏱ 00:00</div>
                 </div>
 
@@ -3974,7 +4370,7 @@
                 <div id="sadeVoiceListenBar" style="margin-bottom: 8px; padding: 6px 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; display: flex; align-items: center; gap: 8px;">
                     <button id="sadeVoiceListenToggleBtn" type="button" data-on-click="s051" style="display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 11px; border-radius:10px; border:1px solid rgba(16,185,129,0.45); background:rgba(16,185,129,0.12); color:#f8fafc; font-size:0.76rem; font-weight:700; cursor:pointer; white-space:nowrap; flex-shrink:0;"><span id="sadeVoiceListenBtnIcon">🎙️</span><span id="sadeVoiceListenBtnText" data-i18n="voice_listen_btn">Sesli Zikir</span></button>
                     <div id="sadeVoiceListenLiveWrap" style="flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; gap:4px;">
-                        <div id="sadeVoiceListenStatusText" data-i18n="voice_listen_hint" style="font-size:0.72rem; color:rgba(255,255,255,0.72); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Siz okuyun, cihaz saysın</div>
+                        <div id="sadeVoiceListenStatusText" data-i18n="voice_listen_hint" style="font-size:0.72rem; line-height:1.25; color:inherit; opacity:.82; white-space:normal; overflow-wrap:anywhere;">Siz okuyun, cihaz saysın</div>
                         <div id="sadeVoiceLevelTrack" style="display:none; height:4px; border-radius:3px; background:rgba(255,255,255,0.14); overflow:hidden;">
                             <div id="sadeVoiceLevelFill" style="height:100%; width:0%; background:#10b981; transition:width 60ms linear;"></div>
                         </div>
@@ -4273,7 +4669,7 @@
                 </svg></button>
             <h3 data-i18n="settings_title">Kullanıcı Ayarları</h3>
         </div>
-        <div style="font-size:0.78rem; font-weight:900; letter-spacing:.08em; opacity:.65; margin:4px 0 10px; text-transform:uppercase;" data-i18n="settings_sec_general">Genel &amp; Dil</div>
+        <details class="settings-section" open><summary data-i18n="settings_sec_general">Genel &amp; Dil</summary>
         <div class="setting-group">
             <label class="setting-label" data-i18n="settings_language">Uygulama Dili / Language</label>
             <select id="languageSelect" data-on-change="s111" style="background:var(--card); color:var(--text); border:1px solid rgba(255,255,255,0.15); border-radius:12px; padding:10px 12px; font-size:0.95rem; width:100%;">
@@ -4295,13 +4691,28 @@
             </select>
         </div>
 
-        <div style="font-size:0.78rem; font-weight:900; letter-spacing:.08em; opacity:.65; margin:4px 0 10px; text-transform:uppercase;" data-i18n="settings_sec_interaction">Kullanım ve Etkileşim</div>
-        <div class="setting-group">
-            <label class="setting-label" data-i18n="stopwatch_title">Kronometre (Süre Ölçer)</label>
-            <div style="display:flex; align-items:center; gap:10px;">
-                <input autocomplete="off" type="checkbox" id="showStopwatchCheck" data-on-change="s112" style="width:24px; height:24px; margin:0;">
-                <span style="font-size:0.85rem; opacity:0.8;" data-i18n="stopwatch_desc">Zikir süresini ekranda göster</span>
+        <div class="setting-group day-start-setting">
+            <div class="setting-label">
+                <label for="statsDayStart" data-i18n="stats_day_start">İstatistik gün başlangıcı</label>
+                <input autocomplete="off" id="statsDayStart" aria-describedby="statsDayInfo" type="time" step="60" dir="ltr" value="04:00" required data-on-change="statsDayTime">
             </div>
+            <div class="day-start-presets" dir="ltr">
+                <button type="button" data-day-start="00:00" data-on-click="statsDayPreset">00:00</button>
+                <button type="button" data-day-start="02:00" data-on-click="statsDayPreset">02:00</button>
+                <button type="button" data-day-start="04:00" data-on-click="statsDayPreset">04:00</button>
+                <button type="button" data-day-start="05:00" data-on-click="statsDayPreset">05:00</button>
+            </div>
+            <div id="statsDayInfo" data-i18n="stats_day_info">Bu saatten önceki zikirler önceki güne yazılır. Geçmiş kayıtlar değişmez.</div>
+        </div>
+
+        </details>
+        <details class="settings-section"><summary data-i18n="settings_sec_interaction">Kullanım ve Etkileşim</summary>
+        <div class="setting-group">
+            <div class="setting-label" style="display:flex; justify-content:space-between; align-items:center;">
+                <label for="showStopwatchCheck" data-i18n="stopwatch_title">Kronometre (Süre Ölçer)</label>
+                <label class="toggle-switch"><input autocomplete="off" type="checkbox" id="showStopwatchCheck" data-on-change="s112"><span class="slider"></span></label>
+            </div>
+            <div style="font-size:0.8rem; opacity:0.8;" data-i18n="stopwatch_desc">Zikir süresini ekranda göster</div>
         </div>
         <div class="setting-group"><label class="setting-label" style="display:flex; justify-content:space-between; align-items:center;"><span data-i18n="keep_awake_title">Ekran Uyanık Kalsın (Zikir Sırasında)</span><label class="toggle-switch"><input autocomplete="off" type="checkbox" id="keepAwakeCheck" data-on-change="s113"><span class="slider"></span></label></label></div><div class="setting-group"><label class="setting-label" style="display:flex; justify-content:space-between; align-items:center;"><span data-i18n="purge_stops_audio_title">Telefon Bırakılınca Ses de Dursun</span><label class="toggle-switch"><input autocomplete="off" type="checkbox" id="purgeStopsAudioCheck" data-on-change="s114" checked><span class="slider"></span></label></label><div style="font-size:0.76rem; opacity:0.65; margin-top:-4px;" data-i18n="purge_stops_audio_desc">Dualar hafızadan temizlenirken (telefon düz zemine bırakıldığında / ekran kapanınca) tilavet de durdurulur ve ses baytları bırakılır</div></div>
         <div class="setting-group" style="border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px; margin-bottom:10px;">
@@ -4359,7 +4770,8 @@
             </select>
         </div>
         
-        <div style="font-size:0.78rem; font-weight:900; letter-spacing:.08em; opacity:.65; margin:18px 0 10px; text-transform:uppercase;" data-i18n="settings_sec_sound">Ses ve Titreşim</div>
+        </details>
+        <details class="settings-section"><summary data-i18n="settings_sec_sound">Ses ve Titreşim</summary>
         <div class="setting-group"><label class="setting-label" data-i18n="sound_setting_title">Ses Ayarı (seçince önizleme çalar)</label><select id="soundSelect"
                 data-on-change="s121">
                 <option value="none" data-i18n="snd_none">🔇 Kapalı</option>
@@ -4381,11 +4793,14 @@
         <div class="setting-group"><label class="setting-label"><span data-i18n="vibrate_finish_title">Dua Geçiş Uyarısı (Bitiş, önizleme titretir)</span>: <span
                     id="endVibrateValDisplay">200</span>ms</label><input autocomplete="off" type="range" min="0" max="5000" step="50"
                 id="endVibrateRange" data-on-input="s122" data-on-change="s123"></div>
+        </details>
         <!-- Sürüm etiketi artık 3 nokta menüsünde (Sorun Bildir altında, id=appVersionDisplay).
              Yönetici aracı derlemede otomatik günceller; telefonda initAppVersion() App.getInfo ile yazar. -->
         <div style="margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.1);">
-            <button data-on-click="s124" style="width:100%; background:var(--card); color:var(--text); border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:11px 16px; font-size:0.85rem; font-weight:700; cursor:pointer;" data-i18n="privacy_policy_btn">🔒 Gizlilik Politikası</button>
-            <button data-on-click="s125" style="width:100%; margin-top:10px; background:rgba(231,76,60,0.12); color:#e74c3c; border:1px solid rgba(231,76,60,0.3); border-radius:10px; padding:11px 16px; font-size:0.85rem; font-weight:700; cursor:pointer;" data-i18n="delete_account_btn">− Hesabımı ve Verilerimi Sil</button>
+            <button type="button" data-on-click="s124" style="width:100%; background:var(--card); color:var(--text); border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:11px 16px; font-size:0.85rem; font-weight:700; cursor:pointer;" data-i18n="privacy_policy_btn">🔒 Gizlilik Politikası</button>
+            <button type="button" data-on-click="s212" style="width:100%; margin-top:10px; background:var(--card); color:var(--text); border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:11px 16px; font-size:0.85rem; font-weight:700; cursor:pointer;" data-i18n="terms_of_use_btn">📜 Kullanım Koşulları</button>
+            <button type="button" data-on-click="s125" style="width:100%; margin-top:10px; background:rgba(231,76,60,0.12); color:#e74c3c; border:1px solid rgba(231,76,60,0.3); border-radius:10px; padding:11px 16px; font-size:0.85rem; font-weight:700; cursor:pointer;" data-i18n="delete_account_btn">− Hesabımı ve Verilerimi Sil</button>
+            <button type="button" class="terms-notice-btn" data-on-click="s212" data-i18n="terms_implied_notice">Uygulamayı kullanarak Kullanım Koşulları'nı kabul etmiş sayılırsınız.</button>
         </div>
     </div>
 
@@ -4402,7 +4817,8 @@
                     </svg></button></div>
             <h3 id="statsSheetTitle" data-i18n="stats_title">İstatistikler</h3>
         </div>
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div id="prayerChart"></div>
+        <div class="stats-overview" style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
             <div class="stats-card">
                 <div class="stats-val" id="statsToday">0</div>
                 <div class="stats-label" data-i18n="stats_today">Bugün</div>
@@ -4461,7 +4877,7 @@
 
     <div class="modal" id="listModal">
         <div class="modal-content" style="padding:18px 16px;">
-            <div class="library-top"><button type="button" class="mini-btn" data-on-click="s130">← <span data-i18n="browse_back">Geri</span></button></div>
+            <div class="library-top"><button type="button" class="icon-btn" data-on-click="s130" aria-label="Kapat" data-i18n-aria-label="btn_close"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M6 6l12 12M6 18L18 6"/></svg></button></div>
             <div class="library-tabs">
                 <button id="tab-listelerim" class="list-tab-btn active" data-on-click="s131" data-i18n="my_lists">Listelerim</button>
                 <button id="tab-depo" class="list-tab-btn" data-on-click="s132" data-i18n="find_prayer">Dua Bul</button>
@@ -4472,7 +4888,7 @@
                 <!-- Liste düzenleme paneli -->
                 <div id="listEditorPanel" style="display:none;">
                     <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-                        <button class="icon-btn" data-on-click="s133" style="min-width:36px;font-size:1.1rem;">←</button>
+                        <button class="icon-btn" data-on-click="s133" aria-label="Geri" data-i18n-aria-label="browse_back" style="min-width:36px;font-size:1.1rem;">←</button>
                         <b id="listEditorTitle" style="font-size:1rem;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></b>
                         <button class="mini-btn" data-i18n="btn_add_dua" style="background:var(--accent);color:white;border:none;white-space:nowrap;" data-on-click="s134">+ Dua Ekle</button>
                     </div>
@@ -4800,7 +5216,7 @@
                 <span data-i18n="feedback_include_sysinfo">Cihaz ve sürüm bilgisi eklensin</span>
             </label>
 
-            <div style="margin-bottom:16px;">
+            <div id="feedbackImageSection" hidden style="margin-bottom:16px;">
                 <label style="display:block; font-size:0.8rem; font-weight:bold; margin-bottom:4px; opacity:0.85;" data-i18n="feedback_image_label">Resim (isteğe bağlı)</label>
                 <div style="display:flex; gap:8px; align-items:center;">
                     <button class="btn-primary" data-on-click="s190" style="flex:1; background:rgba(255,255,255,0.08); color:var(--text); border:1px solid rgba(255,255,255,0.15); padding:11px; font-size:0.85rem; font-weight:700; border-radius:12px; display:flex; align-items:center; justify-content:center; gap:6px; cursor:pointer;">
@@ -4985,16 +5401,31 @@
     </div>
     </div>
 
+    <!-- KULLANIM KOŞULLARI MODALI (uygulama diline göre 14 dilde tam metin) -->
+    <div class="modal" id="termsModal" style="display:none; z-index:10200;" data-on-click="s214">
+        <div class="modal-content">
+            <div class="sheet-header" style="flex-shrink:0;">
+                <button type="button" class="icon-btn" aria-label="Kapat" data-i18n-aria-label="btn_close" data-on-click="s213"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+                <h3 data-i18n="terms_modal_title">Kullanım Koşulları</h3>
+            </div>
+            <div id="termsModalBody" class="terms-modal-body" tabindex="0"></div>
+            <div class="terms-modal-footer">
+                <button type="button" data-on-click="s124" style="background:var(--card); color:var(--text); border:1px solid rgba(128,128,128,0.28);" data-i18n="privacy_policy_btn">🔒 Gizlilik Politikası</button>
+                <button type="button" data-on-click="s213" style="background:var(--accent); color:#ffffff; border:none;" data-i18n="btn_close">Kapat</button>
+            </div>
+        </div>
+    </div>
+
     <div class="toast" id="toast"></div>
 
-    <script src="app-audio.js?v=1.063"></script>
-    <script src="app-stats.js?v=1.063"></script>
-    <script src="app-counter.js?v=1.063"></script>
-    <script src="app-lists.js?v=1.063"></script>
-    <script src="app-drive.js?v=1.063"></script>
-    <script src="app-events.js?v=1.063"></script>
-    <script src="app-tv.js?v=1.063"></script>
-    <script src="web-drive.js?v=1.063"></script>
+    <script src="app-audio.js?v=1.064"></script>
+    <script src="app-stats.js?v=1.064"></script>
+    <script src="app-counter.js?v=1.064"></script>
+    <script src="app-lists.js?v=1.064"></script>
+    <script src="app-drive.js?v=1.064"></script>
+    <script src="app-events.js?v=1.064"></script>
+    <script src="app-tv.js?v=1.064"></script>
+    <script src="web-drive.js?v=1.064"></script>
 </body>
 
 </html>

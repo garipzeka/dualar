@@ -207,6 +207,17 @@
   "purge_banner_title_suffix": "seconds",
   "purge_banner_sub": "Your progress and counter are saved. Tap the screen or button to continue.",
   "purge_cancel_btn": "✋ Continue",
+  "menu_linked": "Connected",
+  "menu_unlinked": "Not connected",
+  "stats_day_start": "Statistics day start",
+    "stats_day_info": "Counts before this time belong to the previous day. Past records stay unchanged.",
+    "tv_listen": "Quran|Browse chapters|Counter|Pause|Retry|Previous page|Next page|Check connection",
+    "tv_learn": "Short surahs|All surahs|Where you left off|Continue|Previous verse|Next verse|Repeat verse|Speed|View|Reciter|Everything|Arabic only|Arabic and reading|Arabic and meaning|Memorize: text hidden|Loop the surah|Your turn|On|Off|Settings|Pauses after each verse so you can repeat it",
+    "tv_effects": "Effects",
+    "tv_delete": "Delete prayers",
+    "chart_labels": "Ring|Curve|Calendar|7 days|30 days|1 year|All|Daily goal|Active days|Top lists|List shares|Trend|Other|All list details|No records in this period|Daily goal (0 to disable)|Could not save preference",
+    "menu_tools": "Tools",
+  "menu_preferences": "Settings and account",
   "menu_title": "Menu",
   "btn_toggle_top_title": "Show/hide top section",
   "firebase_conn_tooltip": "Firebase connection — tap to refresh",
@@ -911,7 +922,80 @@
   "voice_next_toast_generic": "🔔 Moved to next dhikr",
   "voice_next_speak_prefix": "Next dhikr: ",
   "voice_next_speak_generic": "Next dhikr",
-  "audio_add_compact_btn": "Add Audio"
+  "audio_add_compact_btn": "Add Audio",
+  "terms_of_use_btn": "📜 Terms of Use",
+  "terms_modal_title": "Terms of Use",
+  "terms_implied_notice": "By using this app, you agree to the Terms of Use.",
+  "terms_meta_updated": "Last Updated: December 24, 2026",
+  "terms_meta_developer": "Developer: GaripZeka",
+  "terms_meta_app": "App: Zikirmatik (app.garipzeka.zikirmatik)",
+  "terms_meta_contact": "Contact: garipzeka@gmail.com",
+  "terms_doc": {
+    "intro": "By downloading, opening, or using the Zikirmatik mobile, web, or Android TV / Google TV application, you acknowledge that you have read, understood, and agreed to these Terms of Use. If you do not agree, please do not use the application.",
+    "sections": [
+      {
+        "title": "1. Scope and Acceptance",
+        "paragraphs": [
+          "These Terms of Use govern your use of the Zikirmatik application provided by GaripZeka across all platforms (Android, Android TV / Google TV, and Web). Using the application also signifies that you have reviewed our Privacy Policy."
+        ]
+      },
+      {
+        "title": "2. Free Use and Guest Access",
+        "paragraphs": [
+          "Zikirmatik is provided free of charge and without advertisements. You may use the app in guest mode without creating an account. Signing in with Google and connecting Google Drive for backup and synchronization are completely optional."
+        ]
+      },
+      {
+        "title": "3. Religious Content and Qibla Compass Disclaimer",
+        "paragraphs": [
+          "All prayer and dhikr texts, translations, audio recitations, prayer surah order helpers, and missed prayer trackers are provided for convenience and informational purposes. While care is taken, typographical, translation, or audio discrepancies may occur; users are encouraged to verify important religious matters with authoritative sources.",
+          "The Qibla Compass and Qibla Map rely on your device's location services, magnetometer sensor, and ambient magnetic conditions. Deviations may occur due to calibration issues, metal/electronic interference, or hardware limitations; directional accuracy cannot be guaranteed."
+        ]
+      },
+      {
+        "title": "4. Temporary Memory, Device Storage, and Google Drive",
+        "paragraphs": [
+          "By design, prayer and Quran texts are not stored permanently in phone storage; they are processed in temporary memory (RAM) during reading and cleared when the app moves to the background. Only counters, list IDs, goals, statistics, and preferences are stored locally.",
+          "Your personal prayers, voice recordings, and cloud backups are stored solely in your own private Google Drive application folder (appDataFolder). The developer has no independent access to your Drive account and is not liable for data loss caused by device resets, uninstallation, disconnected accounts, or cloud outages. Regular backups are recommended."
+        ]
+      },
+      {
+        "title": "5. Voice Dhikr, Microphone, and Personal Audio",
+        "paragraphs": [
+          "Voice Dhikr and personal voice recording operate only when initiated by you with microphone permission. Speech recognition accuracy depends on device speech services and ambient noise.",
+          "You are solely responsible for ensuring that any audio you record or import complies with applicable laws and copyright rules."
+        ]
+      },
+      {
+        "title": "6. \"Suggest a Prayer\" and User-Submitted Content",
+        "paragraphs": [
+          "When submitting content through \"Suggest a Prayer,\" you confirm that it does not infringe third-party copyright or privacy rights and contains no unlawful, offensive, or confidential personal data.",
+          "By submitting content, you grant GaripZeka a worldwide, non-exclusive, royalty-free license to review, edit, publish, and distribute that content within Zikirmatik's public library for other users. The developer reserves the right to reject or remove any submission at any time without notice."
+        ]
+      },
+      {
+        "title": "7. Third-Party Services and Availability",
+        "paragraphs": [
+          "The application relies on third-party infrastructure including Google Drive, Cloudflare Workers, GitHub, jsDelivr, Codeberg, and external audio recitation sources. Outages, slowdowns, regional blocks, or policy changes by third parties are beyond the developer's control, and uninterrupted availability is not guaranteed."
+        ]
+      },
+      {
+        "title": "8. Intellectual Property and Acceptable Use",
+        "paragraphs": [
+          "Excluding public religious texts and third-party open-source components, the app's software code, design, icons, and branding belong to GaripZeka.",
+          "You agree not to abuse the service, send automated or excessive traffic to audio proxy or submission endpoints, or attempt to disrupt normal operation."
+        ]
+      },
+      {
+        "title": "9. Limitation of Liability, Changes, and Contact",
+        "paragraphs": [
+          "The application is provided \"as is\" and \"as available\" without warranties of any kind. To the fullest extent permitted by law, GaripZeka shall not be liable for any direct, indirect, incidental, or consequential damages, data loss, or device incompatibility arising from use or inability to use the app.",
+          "These Terms may be updated as features or legal requirements evolve. Continued use after updates constitutes acceptance of the revised Terms.",
+          "For questions, feedback, or content removal requests, contact us at garipzeka@gmail.com."
+        ]
+      }
+    ]
+  }
 });
     }
 })();

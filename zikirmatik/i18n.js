@@ -220,6 +220,17 @@
     "purge_banner_title_suffix": "saniye içinde uyku moduna geçecek",
     "purge_banner_sub": "Kaldığınız yer ve sayacınız kaydedildi. Devam etmek için iptal edebilir veya ekrana dokunabilirsiniz.",
     "purge_cancel_btn": "✋ Devam Et",
+    "menu_linked": "Bağlı",
+    "menu_unlinked": "Bağlı değil",
+    "stats_day_start": "İstatistik gün başlangıcı",
+    "stats_day_info": "Bu saatten önceki zikirler önceki güne yazılır. Geçmiş kayıtlar değişmez.",
+    "tv_listen": "Kur’an-ı Kerim|Sureleri aç|Sayaç|Duraklat|Tekrar dene|Önceki sayfa|Sonraki sayfa|Bağlantıyı kontrol edin",
+    "tv_learn": "Kısa sureler|Tüm sureler|Kaldığınız yer|Devam et|Önceki ayet|Sonraki ayet|Ayet tekrarı|Okuma hızı|Görünüm|Kâri|Hepsi|Yalnız Arapça|Arapça ve okunuş|Arapça ve meal|Ezber: metin gizli|Sureyi sürekli çal|Sıra sizde|Açık|Kapalı|Ayarlar|Her ayetten sonra tekrar etmeniz için beklenir",
+    "tv_effects": "Efektler",
+    "tv_delete": "Dua silme",
+    "chart_labels": "Halka|Eğri|Takvim|7 gün|30 gün|1 yıl|Tümü|Günlük hedef|Aktif gün|Liste sıralaması|Liste dağılımı|Dönem grafiği|Diğer|Tüm liste ayrıntıları|Bu dönemde kayıt yok|Günlük hedef (0 ile kapat)|Tercih kaydedilemedi",
+    "menu_tools": "Araçlar",
+    "menu_preferences": "Ayarlar ve hesap",
     "menu_title": "Menü",
     "btn_toggle_top_title": "Üst kısmı gizle/göster",
     "firebase_conn_tooltip": "Firebase bağlantısı — yenilemek için dokun",
@@ -924,7 +935,80 @@
     "voice_next_toast_generic": "🔔 Sıradaki zikre geçildi",
     "voice_next_speak_prefix": "Sıradaki zikir: ",
     "voice_next_speak_generic": "Sıradaki zikir",
-    "audio_add_compact_btn": "Ses Ekle"
+    "audio_add_compact_btn": "Ses Ekle",
+    "terms_of_use_btn": "📜 Kullanım Koşulları",
+    "terms_modal_title": "Kullanım Koşulları",
+    "terms_implied_notice": "Uygulamayı kullanarak Kullanım Koşulları'nı kabul etmiş sayılırsınız.",
+    "terms_meta_updated": "Son Güncelleme: 24 Aralık 2026",
+    "terms_meta_developer": "Geliştirici: GaripZeka",
+    "terms_meta_app": "Uygulama: Zikirmatik (app.garipzeka.zikirmatik)",
+    "terms_meta_contact": "İletişim: garipzeka@gmail.com",
+    "terms_doc": {
+      "intro": "Zikirmatik mobil, web ve Android TV / Google TV uygulamasını indirerek, açarak veya kullanarak işbu Kullanım Koşulları'nı okumuş, anlamış ve kabul etmiş sayılırsınız. Bu koşulları kabul etmiyorsanız uygulamayı kullanmayınız.",
+      "sections": [
+        {
+          "title": "1. Kapsam ve Kabul",
+          "paragraphs": [
+            "Bu Kullanım Koşulları, GaripZeka tarafından sunulan Zikirmatik uygulamasının tüm platformlardaki (Android, Android TV / Google TV ve Web) kullanımını düzenler. Uygulamanın kullanımı aynı zamanda Gizlilik Politikası kapsamında açıklanan veri işleme esaslarının bilindiği anlamına gelir."
+          ]
+        },
+        {
+          "title": "2. Ücretsiz Kullanım ve Hesapsız Erişim",
+          "paragraphs": [
+            "Zikirmatik ücretsiz ve reklamsız olarak sunulur. Uygulamayı misafir olarak herhangi bir hesap oluşturmadan kullanabilirsiniz. Google hesabı ile giriş ve Google Drive yedekleme/eşitleme tamamen isteğe bağlıdır."
+          ]
+        },
+        {
+          "title": "3. Dini İçerikler ve Kıble Pusulası Sorumluluk Reddi",
+          "paragraphs": [
+            "Uygulamada sunulan dua ve zikir metinleri, mealler, tilavet sesleri, namaz sure sıralaması rehberi ve kaza takibi araçları kolaylık ve bilgilendirme amacıyla hazırlanmıştır. Metin, meal veya ses kayıtlarında olabilecek yazım, okuma ya da aktarım hatalarına karşı kullanıcıların gerekli gördükleri durumlarda yetkin kaynaklardan teyit etmeleri önerilir.",
+            "Kıble Pusulası ve Kıble Haritası özellikleri, cihazınızın GPS/konum servisi, manyetometre sensörü ve çevresel manyetik alanlardan etkilenir. Kalibrasyon eksikliği, metal/elektronik parazit veya cihaz sensör kısıtlamaları nedeniyle sapmalar oluşabilir; yön doğruluğu mutlak olarak garanti edilmez."
+          ]
+        },
+        {
+          "title": "4. Geçici Bellek, Cihaz Verileri ve Google Drive",
+          "paragraphs": [
+            "Uygulama mimarisi gereği dua ve Kur'an-ı Kerim metinleri telefonun kalıcı hafızasında saklanmaz; okuma sırasında geçici bellekte (RAM) işlenir ve uygulama arka plana geçtiğinde temizlenir. Cihazda yalnızca sayaç adetleri, liste kimlikleri, hedefler, istatistikler ve ayarlar tutulur.",
+            "Kişisel dualarınız, ses kayıtlarınız ve bulut yedekleriniz yalnızca kendi Google Drive uygulamanıza özel gizli klasörde (appDataFolder) saklanır. Geliştiricinin kişisel Google Drive hesabınıza bağımsız erişimi yoktur. Cihaz sıfırlama, uygulama kaldırma, Drive bağlantısının kesilmesi veya bulut kesintileri nedeniyle oluşabilecek veri kayıplarından geliştirici sorumlu tutulamaz; önemli kayıtlarınızı düzenli yedeklemeniz önerilir."
+          ]
+        },
+        {
+          "title": "5. Sesli Zikir, Mikrofon ve Kişisel Ses Kayıtları",
+          "paragraphs": [
+            "Sesli Zikir ve kişisel ses kaydı özellikleri yalnızca sizin izniniz ve başlatmanızla çalışır. Kelime tanıma modu cihazın konuşma servisine ve ortam gürültüsüne bağlı olarak farklı doğruluk gösterebilir.",
+            "Uygulamaya kendi kaydettiğiniz veya dosyadan eklediğiniz ses içeriklerinin hukuka ve telif haklarına uygunluğundan yalnızca kullanıcı sorumludur."
+          ]
+        },
+        {
+          "title": "6. \"Dua Öner\" ve Kullanıcı Tarafından Gönderilen İçerikler",
+          "paragraphs": [
+            "\"Dua Öner\" özelliğiyle incelemeye gönderdiğiniz içeriklerin başkalarının telif veya kişilik haklarını ihlal etmediğini, hukuka aykırı veya kişisel mahrem bilgi içermediğini kabul edersiniz.",
+            "Öneri göndererek, içeriğin incelenmesi, gerekli görülürse düzenlenmesi ve onaylanması hâlinde Zikirmatik genel dua kütüphanesinde diğer kullanıcılara ücretsiz olarak sunulması için GaripZeka'ya dünya çapında, münhasır olmayan ve telifsiz kullanım izni vermiş olursunuz. Geliştirici gönderilen içerikleri gerekçe göstermeksizin reddetme veya yayından kaldırma hakkını saklı tutar."
+          ]
+        },
+        {
+          "title": "7. Üçüncü Taraf Hizmetler ve Erişilebilirlik",
+          "paragraphs": [
+            "Uygulama; Google Drive, Cloudflare Workers, GitHub, jsDelivr, Codeberg ve harici tilavet ses sağlayıcıları gibi üçüncü taraf hizmetlerden yararlanır. Bu hizmetlerdeki kesintiler, hız düşüşleri, erişim engelleri veya politika değişiklikleri geliştiricinin kontrolü dışındadır; kesintisiz veya hatasız hizmet garantisi verilmez."
+          ]
+        },
+        {
+          "title": "8. Fikri Mülkiyet ve Kabul Edilebilir Kullanım",
+          "paragraphs": [
+            "Kamuya açık dini metinler ve üçüncü taraf açık kaynak bileşenler hariç olmak üzere uygulamanın tasarımı, yazılım kodu, simgeleri ve marka unsurları GaripZeka'ya aittir.",
+            "Uygulamayı tersine mühendislikle kötüye kullanmak, ses veya öneri servislerine otomatik/aşırı istek göndermek, hizmeti aksatmaya yönelik girişimlerde bulunmak yasaktır."
+          ]
+        },
+        {
+          "title": "9. Sorumluluğun Sınırlandırılması, Değişiklikler ve İletişim",
+          "paragraphs": [
+            "Uygulama \"olduğu gibi\" ve \"mevcut olduğu şekliyle\" sunulur. Uygulanabilir hukukun izin verdiği azami ölçüde GaripZeka; uygulamanın kullanımından veya kullanılamamasından doğabilecek doğrudan ya da dolaylı zararlardan, veri kayıplarından veya cihaz uyumsuzluklarından sorumlu tutulamaz.",
+            "Bu Kullanım Koşulları yeni özellikler veya yasal gereklilikler doğrultusunda güncellenebilir. Güncelleme sonrası uygulamayı kullanmaya devam etmeniz güncel koşulları kabul ettiğiniz anlamına gelir.",
+            "Soru, bildirim veya içerik kaldırma talepleriniz için garipzeka@gmail.com adresinden bizimle iletişime geçebilirsiniz."
+          ]
+        }
+      ]
+    }
   }
 };
     const I18N = {
@@ -961,6 +1045,10 @@
                 try { renderListEditorRows(_editingListId); } catch (_) { }
             }
             if (typeof updateDepotSelectionUI === "function") { try { updateDepotSelectionUI(); } catch (_) { } }
+            if (typeof renderTermsModal === "function") {
+                const termsModal = document.getElementById("termsModal");
+                if (termsModal && termsModal.style.display === "flex") { try { renderTermsModal(); } catch (_) { } }
+            }
         },
 
         registerLanguage: function (lang, dict) {
@@ -1054,6 +1142,9 @@
             this.selectedLangSetting = lang || 'system';
             this.currentLang = this.getEffectiveLanguage(this.selectedLangSetting);
             if (typeof window !== "undefined") window.currentLang = this.currentLang;
+            if (this.currentLang !== "tr" && !TRANSLATIONS[this.currentLang]) {
+                this.loadLanguage(this.currentLang);
+            }
             this.applyLanguageToDocument();
             this.applyToDOM();
             this.updateIntroSlides();
@@ -1095,6 +1186,12 @@
             }
             if (typeof updateDepotSelectionUI === 'function') {
                 try { updateDepotSelectionUI(); } catch (_) { }
+            }
+            if (typeof renderTermsModal === 'function') {
+                const termsModal = document.getElementById('termsModal');
+                if (termsModal && termsModal.style.display === 'flex') {
+                    try { renderTermsModal(); } catch (_) { }
+                }
             }
         },
 

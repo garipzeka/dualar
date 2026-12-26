@@ -207,6 +207,17 @@
   "purge_banner_title_suffix": "segundos",
   "purge_banner_sub": "Seu progresso e contador estão salvos. Toque na tela ou no botão para continuar.",
   "purge_cancel_btn": "✋ Continuar",
+  "menu_linked": "Conectado",
+  "menu_unlinked": "Desconectado",
+  "stats_day_start": "Início do dia nas estatísticas",
+    "stats_day_info": "Antes desta hora, as contagens ficam no dia anterior. O histórico não muda.",
+    "tv_listen": "Alcorão|Ver suratas|Contador|Pausar|Tentar de novo|Página anterior|Próxima página|Verifique a conexão",
+    "tv_learn": "Suratas curtas|Todas as suratas|Onde você parou|Continuar|Versículo anterior|Próximo versículo|Repetir versículo|Velocidade|Exibição|Recitador|Tudo|Só árabe|Árabe e leitura|Árabe e significado|Memorizar: texto oculto|Surata em ciclo|Sua vez|Ligado|Desligado|Ajustes|Pausa após cada versículo para você repetir",
+    "tv_effects": "Efeitos",
+    "tv_delete": "Excluir orações",
+    "chart_labels": "Anel|Curva|Calendário|7 dias|30 dias|1 ano|Tudo|Meta diária|Dias ativos|Classificação|Distribuição|Tendência|Outras|Detalhes das listas|Sem registros no período|Meta diária (0 para desativar)|Erro ao salvar",
+    "menu_tools": "Ferramentas",
+  "menu_preferences": "Configurações e conta",
   "menu_title": "Menu",
   "btn_toggle_top_title": "Mostrar/ocultar seção superior",
   "firebase_conn_tooltip": "Conexão Firebase — toque para atualizar",
@@ -911,7 +922,80 @@
   "voice_next_toast_generic": "🔔 Avançou para o próximo dhikr",
   "voice_next_speak_prefix": "Próximo dhikr: ",
   "voice_next_speak_generic": "Próximo dhikr",
-  "audio_add_compact_btn": "Adicionar Áudio"
+  "audio_add_compact_btn": "Adicionar Áudio",
+  "terms_of_use_btn": "📜 Termos de Uso",
+  "terms_modal_title": "Termos de Uso",
+  "terms_implied_notice": "Ao usar este aplicativo, você concorda com os Termos de Uso.",
+  "terms_meta_updated": "Última atualização: 24 de dezembro de 2026",
+  "terms_meta_developer": "Desenvolvedor: GaripZeka",
+  "terms_meta_app": "Aplicativo: Zikirmatik (app.garipzeka.zikirmatik)",
+  "terms_meta_contact": "Contato: garipzeka@gmail.com",
+  "terms_doc": {
+    "intro": "Ao baixar, abrir ou usar o aplicativo Zikirmatik (Android, Android TV / Google TV e Web), você confirma que leu, entendeu e concordou com estes Termos de Uso. Caso não concorde, não utilize o aplicativo.",
+    "sections": [
+      {
+        "title": "1. Escopo e Aceitação",
+        "paragraphs": [
+          "Estes Termos de Uso regem o uso do aplicativo Zikirmatik oferecido pela GaripZeka em todas as plataformas. O uso do aplicativo também indica ciência da nossa Política de Privacidade."
+        ]
+      },
+      {
+        "title": "2. Uso Gratuito e Acesso como Convidado",
+        "paragraphs": [
+          "O Zikirmatik é gratuito e sem anúncios. Você pode utilizá-lo no modo convidado sem criar conta. O login com o Google e o backup/sincronização via Google Drive são totalmente opcionais."
+        ]
+      },
+      {
+        "title": "3. Isenção sobre Conteúdo Religioso e Bússola Qibla",
+        "paragraphs": [
+          "Os textos de súplicas e dhikr, traduções, áudios de recitação, guia de ordem das suratas e controle de orações pendentes são fornecidos para conveniência e informação. Erros de digitação, tradução ou áudio podem ocorrer; recomenda-se confirmar questões religiosas importantes em fontes confiáveis.",
+          "A Bússola e o Mapa Qibla dependem do GPS, do magnetômetro do dispositivo e de campos magnéticos ao redor. Podem ocorrer desvios por falta de calibração, interferência metálica/eletrônica ou limitações do sensor; a precisão absoluta não é garantida."
+        ]
+      },
+      {
+        "title": "4. Memória Temporária, Armazenamento Local e Google Drive",
+        "paragraphs": [
+          "Por arquitetura, textos de súplicas e do Alcorão não são salvos permanentemente no armazenamento do celular; são processados em memória temporária (RAM) durante a leitura e limpos quando o app vai para segundo plano. Apenas contadores, IDs de listas, metas, estatísticas e preferências ficam salvos localmente.",
+          "Suas súplicas pessoais, gravações de voz e backups na nuvem ficam armazenados apenas na pasta privada do app em seu próprio Google Drive (appDataFolder). O desenvolvedor não tem acesso independente ao seu Drive e não se responsabiliza por perda de dados devido a redefinição, desinstalação, desconexão ou falhas na nuvem."
+        ]
+      },
+      {
+        "title": "5. Dhikr por Voz, Microfone e Gravações Pessoais",
+        "paragraphs": [
+          "O Dhikr por voz e a gravação pessoal funcionam somente quando iniciados por você com permissão de microfone. A precisão do reconhecimento depende do serviço de voz do dispositivo e do ruído ambiente.",
+          "Você é o único responsável por garantir que qualquer áudio gravado ou importado respeite as leis e direitos autorais aplicáveis."
+        ]
+      },
+      {
+        "title": "6. \"Sugerir Súplica\" e Conteúdo Enviado por Usuários",
+        "paragraphs": [
+          "Ao enviar conteúdo em \"Sugerir Súplica\", você confirma que ele não viola direitos autorais ou de privacidade de terceiros e não contém informações ilícitas ou pessoais confidenciais.",
+          "Ao enviar, você concede à GaripZeka uma licença mundial, não exclusiva e gratuita para revisar, editar, publicar e disponibilizar o conteúdo na biblioteca pública do Zikirmatik. O desenvolvedor reserva-se o direito de recusar ou remover envios a qualquer momento."
+        ]
+      },
+      {
+        "title": "7. Serviços de Terceiros e Disponibilidade",
+        "paragraphs": [
+          "O aplicativo utiliza serviços de terceiros como Google Drive, Cloudflare Workers, GitHub, jsDelivr, Codeberg e fontes externas de áudio. Interrupções, lentidões ou mudanças de política de terceiros fogem ao controle do desenvolvedor, sem garantia de disponibilidade ininterrupta."
+        ]
+      },
+      {
+        "title": "8. Propriedade Intelectual e Uso Aceitável",
+        "paragraphs": [
+          "Exceto textos religiosos públicos e componentes open-source de terceiros, o código, design, ícones e marca pertencem à GaripZeka.",
+          "É proibido abusar do serviço, enviar requisições automatizadas excessivas aos endpoints de áudio ou sugestões, ou tentar prejudicar o funcionamento do app."
+        ]
+      },
+      {
+        "title": "9. Limitação de Responsabilidade, Alterações e Contato",
+        "paragraphs": [
+          "O aplicativo é fornecido \"no estado em que se encontra\" e \"conforme disponível\", sem garantias de qualquer natureza. Na máxima extensão permitida por lei, a GaripZeka não se responsabiliza por danos diretos ou indiretos, perda de dados ou incompatibilidades.",
+          "Estes Termos podem ser atualizados; o uso contínuo após atualizações significa aceitação dos termos revisados.",
+          "Para dúvidas ou solicitações de remoção, entre em contato pelo e-mail garipzeka@gmail.com."
+        ]
+      }
+    ]
+  }
 });
     }
 })();

@@ -544,12 +544,15 @@
             const desc = document.getElementById('feedbackDesc');
             if (desc) desc.value = '';
             feedbackResimKaldir();
+            const pictures = document.getElementById('feedbackImageSection');
+            if (pictures) pictures.hidden = !window.desktopFeedbackImages;
             modal.style.display = 'flex';
         }
 
         function closeFeedbackModal() {
             const modal = document.getElementById('feedbackModal');
             if (modal) modal.style.display = 'none';
+            feedbackResimKaldir();
         }
 
         function buildFeedbackReport() {
@@ -569,16 +572,12 @@
 
             if (incSys) {
                 const isNative = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
-                const rawIt = Array.isArray(state.items) ? state.items[state.active] : null;
-                const activeDuaName = rawIt ? (getDuaNameValue(rawIt) || rawIt.name || '-') : '-';
-
                 lines.push('\n────────────────');
                 lines.push('*Sistem ve Cihaz Bilgisi:*');
                 lines.push('• Uygulama Sürümü: ' + _mevcutSurumEtiketi());
                 lines.push('• Platform: ' + (isNative ? 'Android (Capacitor)' : 'Web / Tarayıcı'));
                 lines.push('• Dil: ' + (typeof getCurrentLang === 'function' ? getCurrentLang() : 'tr'));
                 lines.push('• Aktif Liste ID: ' + (state.activeListId || '-'));
-                lines.push('• Aktif Dua: ' + activeDuaName);
                 if (typeof window !== 'undefined') {
                     lines.push('• Ekran: ' + window.innerWidth + 'x' + window.innerHeight);
                     if (navigator.userAgent) {
@@ -619,18 +618,8 @@
             const report = buildFeedbackReport();
             const subject = 'Zikirmatik Hata/Sorun Bildirimi: ' + category;
 
-            if (_feedbackImageBase64) {
-                const isNative = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
-                if (isNative) {
-                    const sonuc = await feedbackResmiPaylas(subject, report);
-                    if (sonuc === true) {
-                        closeFeedbackModal();
-                        showToast('Paylaşım penceresi açıldı...');
-                        return;
-                    }
-                    if (sonuc === 'cancel') return;
-                    // Paylaşım desteklenmiyorsa aşağıdaki mailto akışına düş
-                }
+            // Telefonda e-posta ekleri uygulamanın önbelleğine, panoya veya indirilenlere yazılmaz.
+            if (window.desktopFeedbackImages && _feedbackImageBase64) {
                 const kopyalandi = await feedbackResmiPanoyaKopyala();
                 if (!kopyalandi) feedbackResmiIndir();
                 showToast(kopyalandi ? 'Resim panoya kopyalandı; açılan e-postaya yapıştırın' : 'Resim indirildi; e-postaya elle ekleyin');
@@ -648,7 +637,7 @@
         function feedbackResimSecildi(input) {
             const dosya = input && input.files && input.files[0];
             if (input) input.value = '';
-            if (!dosya) return;
+            if (!window.desktopFeedbackImages || !dosya) return;
             if (!dosya.type || dosya.type.indexOf('image/') !== 0) {
                 showToast('Lütfen bir resim dosyası seçin');
                 return;
@@ -660,6 +649,7 @@
         }
 
         function feedbackResimiKucult(dataUrl) {
+            if (!window.desktopFeedbackImages) return;
             // Resim, e-postaya uygun olsun diye en fazla 1280px'e küçültülüp JPEG'e çevrilir.
             const img = new Image();
             img.onload = () => {
@@ -703,18 +693,7 @@
             if (kaldirBtn) kaldirBtn.style.display = 'none';
         }
 
-        // Paylaşım için önbelleğe yazılan ekran görüntüsü, hedef uygulama dosyayı
-        // okuduktan sonra silinir: ekranda dua varsa telefonda kopyası kalmaz.
-        // (Paylaşım yarıda kesilirse dosya kalabilir; bir sonraki açılışta
-        // feedbackResimDosyalariniTemizle onu temizler.)
-        function feedbackResimDosyasiSil(dosyaAdi) {
-            const Filesystem = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) || null;
-            if (!dosyaAdi || !Filesystem || typeof Filesystem.deleteFile !== 'function') return;
-            setTimeout(() => {
-                Filesystem.deleteFile({ path: dosyaAdi, directory: 'CACHE' }).catch(() => {});
-            }, 10000);
-        }
-
+        // Eski sürümlerde oluşturulmuş ekleri temizle.
         async function feedbackResimDosyalariniTemizle() {
             const Filesystem = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) || null;
             if (!Filesystem || typeof Filesystem.readdir !== 'function' || typeof Filesystem.deleteFile !== 'function') return;
@@ -730,34 +709,8 @@
             }
         }
 
-        async function feedbackResmiPaylas(subject, report) {
-            // Telefonda: resim önbelleğe yazılıp paylaş sayfasıyla gönderilir; kullanıcı
-            // Gmail'i seçerse konu + gövde + resim eki birlikte gider.
-            // Dönüş: true (paylaşıldı) / 'cancel' (kullanıcı vazgeçti) / 'unsupported'
-            try {
-                const eklentiler = (window.Capacitor && window.Capacitor.Plugins) || {};
-                const Filesystem = eklentiler.Filesystem;
-                const Share = eklentiler.Share;
-                if (!Filesystem || !Share || typeof Share.share !== 'function' ||
-                    typeof Filesystem.writeFile !== 'function' || typeof Filesystem.getUri !== 'function') {
-                    return 'unsupported';
-                }
-                const dosyaAdi = 'shared/zikirmatik-hata-' + Date.now() + '.jpg';
-                await Filesystem.writeFile({ path: dosyaAdi, data: _feedbackImageBase64, directory: 'CACHE', recursive: true });
-                const uriSonuc = await Filesystem.getUri({ directory: 'CACHE', path: dosyaAdi });
-                const dosyaUrl = uriSonuc && uriSonuc.uri;
-                if (!dosyaUrl || String(dosyaUrl).indexOf('file:') !== 0) { feedbackResimDosyasiSil(dosyaAdi); return 'unsupported'; }
-                await Share.share({ title: subject, text: report, dialogTitle: subject, files: [dosyaUrl] }).finally(() => feedbackResimDosyasiSil(dosyaAdi));
-                return true;
-            } catch (e) {
-                if (e && e.name === 'AbortError') return 'cancel';
-                const mesaj = String((e && e.message) || '');
-                if (mesaj.indexOf('ancel') >= 0) return 'cancel';
-                return 'unsupported';
-            }
-        }
-
         async function feedbackResmiPanoyaKopyala() {
+            if (!window.desktopFeedbackImages) return false;
             // mailto eke izin vermediği için resim panoya kopyalanır; kullanıcı
             // açılan e-postaya yapıştırır. PNG zorunlu (pano JPEG kabul etmiyor).
             try {
@@ -778,6 +731,7 @@
         }
 
         function feedbackResmiIndir() {
+            if (!window.desktopFeedbackImages) return;
             // Panoya kopyalama da olmadıysa son çare: resmi dosya olarak indir.
             try {
                 if (!_feedbackImageDataUrl) return;
@@ -815,8 +769,11 @@
                 fileInput.onchange = () => {
                     const f = fileInput.files && fileInput.files[0];
                     if (!f) return;
+                    const generation = window._prayerMemoryGeneration;
+                    fileInput.value = '';
                     const reader = new FileReader();
                     reader.onload = () => {
+                        if (document.hidden || generation !== window._prayerMemoryGeneration || !fileInput.isConnected) return;
                         const t = document.getElementById('backupImportText');
                         if (t) t.value = String(reader.result || '');
                     };
@@ -826,6 +783,9 @@
         }
 
         async function loadAutoBackupDirectly() {
+            const generation = window._prayerMemoryGeneration;
+            const ta = document.getElementById('backupImportText');
+            if (!ta) return;
             try {
                 const { Filesystem } = window.Capacitor.Plugins;
                 if (!Filesystem) return showToast('Sistem desteklemiyor');
@@ -834,8 +794,8 @@
                     directory: 'DOCUMENTS',
                     encoding: 'utf8'
                 });
-                const ta = document.getElementById('backupImportText');
-                if (ta) ta.value = result.data;
+                if (document.hidden || generation !== window._prayerMemoryGeneration || !ta.isConnected) return;
+                ta.value = result.data;
                 showToast('Otomatik yedek dosyası okundu! Yükle butonuna basabilirsiniz.');
             } catch (e) {
                 showToast('Henüz alınmış bir otomatik yedek bulunamadı.');
@@ -1139,6 +1099,7 @@
             // (sabah/akşam) ancak burada doldurulur, yoksa boş görünür.
             syncInputs();
             closeAll();
+            syncStatsDayStart();
             document.getElementById('settingsSheet')?.classList.add('open');
         }
 
@@ -2359,6 +2320,7 @@
             if (resetBtn) resetBtn.style.display = isSingleList ? 'none' : '';
 
             let orderIndex = 1;
+            const prayerDays = Object.create(null);
             let cardItems = [];
             let tableRows = [];
 
@@ -2395,6 +2357,7 @@
                                 legacyKeys.forEach(lk => { valLegacy += Number(dayObj[lk]) || 0; });
                             }
                             const val = valId + valPrayer + valLegacy;
+                            if (isSingleItem) prayerDays[date] = val;
                             itToplam += val;
                             if (date === today) itBugun = val;
                             if (date.startsWith(monthPrefix)) itAy += val;
@@ -2405,6 +2368,7 @@
                             Object.keys(lst.stats).forEach(d => {
                                 if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
                                 const v = Number(lst.stats[d]) || 0;
+                                prayerDays[d] = Math.max(prayerDays[d] || 0, v);
                                 stAll += v;
                                 if (d === today) stToday = v;
                                 if (d.startsWith(monthPrefix)) stMonth += v;
@@ -2578,7 +2542,17 @@
 
             setStatsViewMode(state.statsViewMode || 'cards');
             document.getElementById('statsSheet')?.classList.add('open');
-            scrollStatsToCurrentPrayer();
+            const chart = document.getElementById('prayerChart');
+            const sheet = document.getElementById('statsSheet');
+            if (chart && sheet) {
+                chart.replaceChildren();
+                delete sheet.dataset.view;
+                if (isSingleItem && cardItems.length && typeof mountDurationChart === 'function') {
+                    mountDurationChart(chart, [{lst:{stats:prayerDays}}], cardItems[0]);
+                    sheet.scrollTop = 0;
+                }
+            }
+            if (!isSingleItem) scrollStatsToCurrentPrayer();
         }
         // İstatistik sayfası açılışında vurgulu güncel dua (kart/satır) görünür
         // alana kaydırılır; uzun listelerde vurgu ekranın dışında kalmasın.
@@ -2613,7 +2587,8 @@
         }
         function showStatsConfirm() { document.getElementById('statsConfirmModal').style.display = 'flex'; }
         function hideStatsConfirm() { document.getElementById('statsConfirmModal').style.display = 'none'; }
-        function executeClearStats() { 
+        function executeClearStats() {
+            if (!protectProgress('reset')) return;
             if (Array.isArray(state.lists)) {
                 state.lists.forEach(l => {
                     l.stats = {};
@@ -2734,8 +2709,13 @@
 
         function handleAndroidBack() {
             try {
+                if (window.__tvGeriTusu && window.__tvGeriTusu()) return;
                 // Bekleyen "dua temizleme" uyarısı varsa iptal et
                 if (purgeScheduled) { cancelPendingPurge(); return; }
+
+                // Kullanım Koşulları modalı açıksa kapat
+                const termsMod = document.getElementById('termsModal');
+                if (termsMod && termsMod.style.display === 'flex') { closeTermsModal(); return; }
 
                 // Meal katmanı açıksa kapat
                 const meaningOv = document.getElementById('meaningOverlay');
@@ -2860,7 +2840,7 @@
                 const backup = buildListBackup ? buildListBackup() : null;
                 if (!backup) return;
                 const { Filesystem } = (window.Capacitor && window.Capacitor.Plugins) || {};
-                if (!Filesystem) return;
+                if (!Filesystem || !PhonePrivacy.documentsAccessible()) return;
                 await Filesystem.writeFile({
                     path: 'zikirmatik_otomatik_yedek.json',
                     data: JSON.stringify(PhonePrivacy.sanitize(backup)),
@@ -2915,6 +2895,7 @@
         }
 
         function renderDriveStatus() {
+            renderProtectionCenter();
             const el = document.getElementById('driveBackupStatus');
             if (!el) return;
             if (driveIsConnected()) {
@@ -2930,11 +2911,61 @@
             if (connectBtn) connectBtn.style.display = driveIsConnected() ? 'none' : '';
         }
 
+        // ── TV'DE GOOGLE GİRİŞİ ──
+        // TV'de tarayıcı bulunmaz, kodla giriş de (google.com/device) drive.appdata iznini
+        // desteklemez. İzin, cihazdaki Google hesabından alınır. Yenileme anahtarı yoktur:
+        // bu işaret saklanır, erişim anahtarı gerektikçe Google Play hizmetlerinden istenir.
+        const DRIVE_TV_ISARET = 'tv-cihaz-hesabi';
+        let _tvGoogleBekleyen = null;
+        function tvGoogleVar() {
+            return !!(window.__ZIKIRMATIK_IS_TV__ && window.AndroidDevice && typeof window.AndroidDevice.tvGoogleAuthorize === 'function');
+        }
+        window.__tvGoogleSonuc = function (sonuc) {
+            const bekleyen = _tvGoogleBekleyen;
+            _tvGoogleBekleyen = null;
+            if (bekleyen) bekleyen.bitir(sonuc || {});
+        };
+        // ekranAc: hesap seçme/onay ekranı açılabilir mi? Arka plandaki yenilemede açılmaz.
+        function tvGoogleAnahtari(ekranAc) {
+            if (_tvGoogleBekleyen && (_tvGoogleBekleyen.ekranAc || !ekranAc)) return _tvGoogleBekleyen.soz;
+            const eski = _tvGoogleBekleyen;
+            const istek = { ekranAc: !!ekranAc };
+            istek.soz = new Promise((resolve, reject) => {
+                const sure = setTimeout(() => { if (_tvGoogleBekleyen === istek) _tvGoogleBekleyen = null; reject(new Error('zaman aşımı')); }, ekranAc ? 300000 : 20000);
+                istek.bitir = s => {
+                    clearTimeout(sure);
+                    if (s.token) return resolve(s.token);
+                    // İzin kalkmışsa oturum kapanır; geçici Google hatasında açık kalır.
+                    reject(Object.assign(new Error(s.hata === 'izin_gerekli' ? 'token yenilenemedi' : 'Google: ' + (s.hata || 'yanıt yok')), { tvKod: s.hata }));
+                };
+            });
+            if (eski) istek.soz.then(token => eski.bitir({ token }), e => eski.bitir({ hata: e.tvKod }));
+            _tvGoogleBekleyen = istek;
+            window.AndroidDevice.tvGoogleAuthorize(!!ekranAc);
+            return istek.soz;
+        }
+        async function driveTvGiris() {
+            try {
+                const token = await tvGoogleAnahtari(true);
+                const res = await _driveFetch('https://openidconnect.googleapis.com/v1/userinfo', { headers: { Authorization: 'Bearer ' + token } });
+                const profil = await res.json();
+                if (!res.ok || !profil.sub) throw new Error('hesap bilgisi alınamadı');
+                await driveGirisTamamla({ access_token: token, refresh_token: DRIVE_TV_ISARET, expires_in: 3000, profil });
+            } catch (e) {
+                if (e && (e.tvKod === 'iptal' || e.tvKod === 'google_16')) return showToast('Google girişi iptal edildi.');
+                driveGirisHatasi(e);
+            }
+        }
+
         async function driveStartConnect() {
             try {
                 const isNative = window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform();
                 if (!isNative) {
                     showToast('Google Drive bağlantısı Android cihazda veya emülatörde çalışır.');
+                    return;
+                }
+                if (tvGoogleVar()) {
+                    await driveTvGiris();
                     return;
                 }
                 if (window.__ZIKIRMATIK_IS_TV__ && window.AndroidDevice && typeof window.AndroidDevice.hasBrowser === 'function' && !window.AndroidDevice.hasBrowser()) {
@@ -2991,6 +3022,93 @@
             window.open(PRIVACY_POLICY_URL, '_blank', 'noopener');
         }
 
+        // Kullanım Koşulları — uygulama içinde, seçili uygulama diline göre (14 dil) çevrimdışı gösterilir.
+        function renderTermsModal() {
+            const body = document.getElementById('termsModalBody');
+            if (!body) return;
+            const trFn = typeof window.t === 'function' ? window.t : (k => k);
+            const docData = trFn('terms_doc');
+            body.textContent = '';
+
+            const meta = document.createElement('div');
+            meta.className = 'terms-meta';
+            ['terms_meta_updated', 'terms_meta_developer', 'terms_meta_app', 'terms_meta_contact'].forEach(function (k) {
+                const val = trFn(k);
+                if (!val || val === k) return;
+                const line = document.createElement('div');
+                if (k === 'terms_meta_contact' && String(val).indexOf('garipzeka@gmail.com') !== -1) {
+                    const parts = String(val).split('garipzeka@gmail.com');
+                    line.appendChild(document.createTextNode(parts[0]));
+                    const a = document.createElement('a');
+                    a.href = 'mailto:garipzeka@gmail.com';
+                    a.textContent = 'garipzeka@gmail.com';
+                    a.className = 'terms-mail-link';
+                    line.appendChild(a);
+                    if (parts[1]) line.appendChild(document.createTextNode(parts[1]));
+                } else {
+                    line.textContent = val;
+                }
+                meta.appendChild(line);
+            });
+            body.appendChild(meta);
+
+            if (docData && typeof docData === 'object') {
+                if (docData.intro) {
+                    const introEl = document.createElement('p');
+                    introEl.className = 'terms-intro';
+                    introEl.textContent = docData.intro;
+                    body.appendChild(introEl);
+                }
+                if (Array.isArray(docData.sections)) {
+                    docData.sections.forEach(function (sec) {
+                        if (!sec || typeof sec !== 'object') return;
+                        const box = document.createElement('section');
+                        box.className = 'terms-section';
+                        if (sec.title) {
+                            const h4 = document.createElement('h4');
+                            h4.textContent = sec.title;
+                            box.appendChild(h4);
+                        }
+                        if (Array.isArray(sec.paragraphs)) {
+                            sec.paragraphs.forEach(function (pText) {
+                                if (!pText) return;
+                                const p = document.createElement('p');
+                                p.textContent = pText;
+                                box.appendChild(p);
+                            });
+                        }
+                        body.appendChild(box);
+                    });
+                }
+            }
+        }
+
+        function openTermsModal() {
+            const modal = document.getElementById('termsModal');
+            if (!modal) return;
+            renderTermsModal();
+            modal.style.display = 'flex';
+            const body = document.getElementById('termsModalBody');
+            if (body) body.scrollTop = 0;
+            if (window.I18N && window.I18N.currentLang && window.I18N.currentLang !== 'tr' && typeof window.I18N.loadLanguage === 'function') {
+                window.I18N.loadLanguage(window.I18N.currentLang).then(function () {
+                    const m = document.getElementById('termsModal');
+                    if (m && m.style.display === 'flex') renderTermsModal();
+                });
+            }
+            if (window.__ZIKIRMATIK_IS_TV__ && window.ZikirmatikTV && typeof window.ZikirmatikTV.focusActiveScope === 'function') {
+                window.ZikirmatikTV.focusActiveScope();
+            }
+        }
+
+        function closeTermsModal() {
+            const modal = document.getElementById('termsModal');
+            if (modal) modal.style.display = 'none';
+            if (window.__ZIKIRMATIK_IS_TV__ && window.ZikirmatikTV && typeof window.ZikirmatikTV.focusActiveScope === 'function') {
+                window.ZikirmatikTV.focusActiveScope();
+            }
+        }
+
         // Google'dan dönen yönlendirmeyi yakala (sıcak başlangıç + soğuk başlangıç)
         async function handleDriveRedirect(url) {
             try {
@@ -3024,10 +3142,25 @@
                     window.__debugWarn && window.__debugWarn('Drive token hatası', data);
                     return showToast('Drive bağlantısı kurulamadı: ' + (data.error || 'bilinmeyen hata'));
                 }
+                await driveGirisTamamla(data);
+            } catch (e) {
+                driveGirisHatasi(e);
+            }
+        }
+        function driveGirisHatasi(e) {
+            window.__debugWarn && window.__debugWarn('Drive redirect hatası', e);
+            const msg = 'Drive bağlantısı tamamlanamadı:\n\n' + (e && e.message ? e.message : 'bilinmeyen hata');
+            try { alert(msg); } catch (_) { showToast(msg, 10000); }
+        }
+        // Google'dan gelen belirteçle oturumu açar (telefonda yönlendirme, TV'de cihazdaki hesap sonrası).
+        async function driveGirisTamamla(data) {
+            try {
                 if (data.scope && !data.scope.includes('drive')) {
                     showToast('⚠️ Google Drive izni onaylanmadı! Lütfen giriş yaparken "Google Drive" kutucuğunu işaretleyin.', 7000);
                     state.driveRefreshToken = '';
                     state.driveAccountEmail = '';
+                    state.driveLastSyncDate = 0;
+                    state.driveLastBackupDate = 0;
                     _driveAccessToken = '';
                     currentUser = 'guest_user';
                     currentEmail = '';
@@ -3042,7 +3175,7 @@
                 let userSub = '';
                 let userEmail = '';
                 try {
-                    const payload = JSON.parse(decodeURIComponent(escape(atob((data.id_token || '').split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))));
+                    const payload = data.profil || JSON.parse(decodeURIComponent(escape(atob((data.id_token || '').split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))));
                     if (payload.email) {
                         state.driveAccountEmail = payload.email;
                         userEmail = payload.email;
@@ -3082,15 +3215,19 @@
                 }
                 try { await checkAndRunAutoBackup(); } catch (_) { if (typeof window !== 'undefined' && window.__debugCatch) window.__debugCatch(_); }
             } catch (e) {
-                window.__debugWarn && window.__debugWarn('Drive redirect hatası', e);
-                const msg = 'Drive bağlantısı tamamlanamadı:\n\n' + (e && e.message ? e.message : 'bilinmeyen hata');
-                try { alert(msg); } catch (_) { showToast(msg, 10000); }
+                driveGirisHatasi(e);
             }
         }
 
         async function getDriveAccessToken() {
             if (_driveAccessToken && Date.now() < _driveTokenExpiresAt - 60000) return _driveAccessToken;
             if (!state.driveRefreshToken) throw new Error('Drive bağlı değil');
+            if (state.driveRefreshToken === DRIVE_TV_ISARET) {
+                if (!tvGoogleVar()) throw new Error('Drive bağlı değil');
+                _driveAccessToken = await tvGoogleAnahtari(false);
+                _driveTokenExpiresAt = Date.now() + 10 * 60000; // Google Play hizmetleri geçerli anahtarı kendisi tutar
+                return _driveAccessToken;
+            }
             const res = await _driveFetch(DRIVE_OAUTH.tokenUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -3278,6 +3415,167 @@
         const DRIVE_BACKUP_PREFIX = 'zikirmatik_yedek';
         const DRIVE_BACKUP_KEEP = 10;
 
+        // Protection center. Store only IDs, numeric progress and dates in local recovery points.
+        function hasBackupProgress(data) {
+            const positive = obj => Object.values(obj || {}).some(n => typeof n === 'object' ? positive(n) : Number(n) > 0);
+            return !!data && Array.isArray(data.lists) && (
+                data.lists.some(l => l && (positive(l.stats) || positive(l.itemStats) ||
+                    (l.items || []).some(i => Number(i.count) > 0 || (i.prayerId && l.id !== 'list_sayac' && l.id !== 'list_default')))) ||
+                positive(data.timeStats) || positive(data.listTimeStats) || positive(data.listCompletionStats) ||
+                positive(data.kazaDebt?.donePlus) || positive(data.kazaDebt?.debt));
+        }
+
+        function recoveryKey() {
+            if (driveIsConnected() && !state.driveAccountEmail) throw Error('Account unavailable');
+            return 'zikir_recovery_v1_' + (driveIsConnected() ? state.driveAccountEmail : 'guest');
+        }
+        function recoveryEntries() {
+            const key = recoveryKey();
+            const stored = JSON.parse(localStorage.getItem(key) || '[]');
+            const entries = stored.filter(entry => Date.now() < entry.expires);
+            if (entries.length !== stored.length) localStorage.setItem(key, JSON.stringify(entries));
+            return entries;
+        }
+        function protectProgress(reason, listId, previous) {
+            try {
+                const entries = recoveryEntries();
+                const now = Date.now(), day = localTodayStr(new Date(now), 'calendar');
+                if (reason === 'daily' && entries.some(e => e.day === day && e.reason === reason)) return true;
+                const raw = previous || buildListBackup(true);
+                const lists = raw.lists.filter(l => !listId || l.id === listId).map(l => ({
+                    id:l.id, active:l.active, items:l.items, stats:l.stats, itemStats:l.itemStats,
+                    templateSourceId:l.templateSourceId, progressGen:l.progressGen || 0
+                }));
+                const data = PhonePrivacy.sanitize({lists, timeStats:listId ? {} : raw.timeStats,
+                    listCompletionStats:listId ? {[listId]:raw.listCompletionStats?.[listId] || {}} : raw.listCompletionStats,
+                    listTimeStats:listId ? {[listId]:raw.listTimeStats?.[listId] || {}} : raw.listTimeStats});
+                if (!hasBackupProgress(data) && reason !== 'list') return true;
+                if (listId && !lists.length) throw Error();
+                const monthly = reason === 'daily' && !entries.some(e => e.monthly && e.day.slice(0,7) === day.slice(0,7));
+                const entry = {at:now,day,reason,monthly,expires:now+(monthly ? 366 : 30)*86400000,data};
+                // Keep room for the live statistics. Never discard an unexpired manual recovery point.
+                const kept = [entry, ...entries];
+                while (JSON.stringify(kept).length > 800000) {
+                    let i = kept.length - 1;
+                    while (i > 0 && (kept[i].reason !== 'daily' || kept[i].monthly)) i--;
+                    if (i <= 0) throw Error();
+                    kept.splice(i,1);
+                }
+                const key = recoveryKey();
+                localStorage.setItem(key,JSON.stringify(kept));
+                if (recoveryEntries()[0]?.at !== now) throw Error();
+                return true;
+            } catch (_) {
+                if (reason === 'reset' || reason === 'list') showToast('Kurtarma kopyası oluşturulamadı. Silme iptal edildi.',5000);
+                else showToast('Otomatik kurtarma kopyası oluşturulamadı.',5000);
+                return false;
+            }
+        }
+
+        function restoreLocalPoint(entry) {
+            if (!confirm('Bu kaydı geri yüklemek istiyor musunuz? Mevcut değerler korunur. Silinen liste yeni bir kimlikle eklenir.')) return;
+            const data = entry.data;
+            if (entry.reason === 'list') {
+                const old = data.lists[0];
+                const id = 'list_restored_' + entry.at;
+                if (state.lists.some(l => l.id === old.id || l.id === id) || (state.deletedListIds || []).includes(id)) {
+                    showToast('Liste zaten mevcut.');
+                    return;
+                }
+                const copy = {...old,id,name:'Liste ' + (state.lists.length + 1), userModified:true};
+                const map = field => ({[id]:data[field]?.[old.id] || {}});
+                applyListBackupData(JSON.stringify({fullSync:true,lists:[copy],listTimeStats:map('listTimeStats'),listCompletionStats:map('listCompletionStats')}));
+            } else {
+                // Merge only history for the same IDs. Do not replace current list membership or settings.
+                const historic = Object.fromEntries(data.lists.map(l => [l.id,l]));
+                statsVaultUygula({...data,lists:historic});
+                state.pendingAbsoluteImport = true;
+                syncActiveListIntoState();
+                save(true);
+                updateUI();
+                closeBackupModal();
+                showToast('İstatistikler geri yüklendi.');
+            }
+        }
+
+        function renderProtectionCenter() {
+            const panel = document.getElementById('protectionCenter');
+            if (!panel) return;
+            const set = (k,v,tone='') => {
+                const node = panel.querySelector('[data-status="'+k+'"]');
+                if (node) {node.textContent = v; node.dataset.tone=tone;}
+            };
+            const linked = driveIsConnected();
+            set('drive', window.t(linked ? 'menu_linked' : 'menu_unlinked'), linked ? 'good' : '');
+            set('sync',linked && state.driveLastSyncDate ? new Date(state.driveLastSyncDate).toLocaleString() : '—');
+            let status = '—';
+            if (linked) {
+                try {
+                    const record = driveLocalRecord();
+                    status = _driveSyncRunning ? 'Eşitleniyor' :
+                        _driveSyncTimer || state.pendingStatsReset || state.pendingAbsoluteImport ||
+                        record.uploaded !== JSON.stringify(record.model) || !state.driveLastSyncDate ? 'Bekliyor' : 'Güncel';
+                } catch (_) {status='Kontrol edilemedi';}
+            }
+            set('queue',status,status === 'Güncel' ? 'good' : '');
+            try {
+                const keys = Object.keys(localStorage).filter(PhonePrivacy.owns);
+                const clean = keys.every(k => {
+                    const s = localStorage.getItem(k);
+                    return JSON.stringify(JSON.parse(s)) === PhonePrivacy.cleanRaw(s);
+                });
+                set('privacy',!keys.length ? '—' : clean ? 'Kontrol edildi' : 'İnceleme gerekli',clean && keys.length ? 'good' : '');
+            } catch (_) {set('privacy','Kontrol edilemedi');}
+            const group = panel.querySelector('#recoveryPoints');
+            group.replaceChildren();
+            try {
+                const key = recoveryKey();
+                const entries = recoveryEntries();
+                for (const entry of entries) {
+                    const button = document.createElement('button');
+                    button.type='button';
+                    button.className='recovery-row';
+                    const label = entry.reason === 'list' ? 'Silinen liste' : entry.reason === 'reset' ? 'Sıfırlama öncesi' : entry.reason === 'update' ? 'Güncelleme öncesi' : entry.monthly ? 'Aylık' : 'Günlük';
+                    button.textContent = label + ' · ' + new Date(entry.at).toLocaleString();
+                    button.addEventListener('click', () => {
+                        if (key === recoveryKey() && entry.expires > Date.now()) restoreLocalPoint(entry);
+                    });
+                    group.appendChild(button);
+                }
+                if (!entries.length) group.textContent='Henüz kurtarma noktası yok.';
+            } catch (_) {group.textContent='Kayıtlar okunamadı.';}
+        }
+
+        async function verifyDriveArchive() {
+            const panel = document.getElementById('protectionCenter');
+            if (!panel) return;
+            const button = panel.querySelector('#checkArchive');
+            const result = panel.querySelector('[data-status="backup"]');
+            if (button.disabled) return;
+            if (!driveIsConnected()) {result.textContent='Önce Drive hesabınızı bağlayın.';return;}
+            const account = state.driveAccountEmail;
+            const valid = () => panel.isConnected && driveIsConnected() && state.driveAccountEmail === account;
+            button.disabled=true;
+            result.dataset.tone='';
+            result.textContent='Kontrol ediliyor…';
+            try {
+                const list = await _driveListBackups();
+                if (!valid()) return;
+                if (!list.length) {result.textContent='Yedek yok';return;}
+                const raw = await driveDownloadFileById(list[0].id);
+                if (!valid()) return;
+                const data = JSON.parse(raw);
+                if (!hasBackupProgress(data)) throw Error();
+                result.textContent = list.length + ' yedek · Son yedek okunabildi';
+                result.dataset.tone='good';
+            } catch (_) {
+                if (valid()) result.textContent='Doğrulanamadı';
+            } finally {
+                button.disabled=false;
+                if (!valid()) result.textContent='—';
+            }
+        }
+
         function _driveBackupStampName() {
             const d = new Date();
             const p = n => String(n).padStart(2, '0');
@@ -3286,7 +3584,7 @@
 
         async function _driveListBackups() {
             const token = await getDriveAccessToken();
-            const q = "name contains '" + DRIVE_BACKUP_PREFIX + "'";
+            const q = "trashed = false and name contains '" + DRIVE_BACKUP_PREFIX + "'";
             const res = await _driveFetch('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&orderBy=' + encodeURIComponent('createdTime desc') + '&pageSize=50&fields=' + encodeURIComponent('files(id,name,createdTime,size)') + '&q=' + encodeURIComponent(q), {
                 headers: { 'Authorization': 'Bearer ' + token }
             });
@@ -3300,13 +3598,17 @@
         }
 
         async function driveUploadNewBackup(jsonStr) {
+            const backup = JSON.parse(jsonStr);
+            if (!hasBackupProgress(backup)) throw Error('Boş yedek gönderilmedi.');
+            const owner = state.driveAccountEmail;
             const token = await getDriveAccessToken();
+            if (!driveIsConnected() || state.driveAccountEmail !== owner) throw Error('Hesap değişti.');
             const name = _driveBackupStampName();
             // 1) Yeni dosyayı gizli klasörde OLUŞTUR (media-only + parents yok → 403 verir)
             const createRes = await _driveFetch('https://www.googleapis.com/drive/v3/files?fields=id', {
                 method: 'POST',
                 headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name: name, parents: ['appDataFolder'] })
+                body: JSON.stringify({ name: 'pending_' + name, parents: ['appDataFolder'] })
             });
             if (!createRes.ok) {
                 let detail = '';
@@ -3315,22 +3617,47 @@
             }
             const created = await createRes.json();
             if (!created || !created.id) throw new Error('Drive dosya kimliği alınamadı');
-            // 2) İçeriği yaz
-            const upRes = await _driveFetch('https://www.googleapis.com/upload/drive/v3/files/' + created.id + '?uploadType=media', {
-                method: 'PATCH',
-                headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
-                body: jsonStr
-            });
-            if (!upRes.ok) {
-                let detail = '';
-                try { const j = await upRes.json(); detail = (j && j.error && j.error.message) || ''; } catch (_) { if (typeof window !== 'undefined' && window.__debugCatch) window.__debugCatch(_); }
-                throw new Error('Drive yükleme hatası (' + upRes.status + ')' + (detail ? ' — ' + detail : ''));
+            try {
+                // 2) İçeriği yaz
+                const upRes = await _driveFetch('https://www.googleapis.com/upload/drive/v3/files/' + created.id + '?uploadType=media', {
+                    method: 'PATCH',
+                    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                    body: jsonStr
+                });
+                if (!upRes.ok) {
+                    let detail = '';
+                    try { const j = await upRes.json(); detail = (j && j.error && j.error.message) || ''; } catch (_) { if (typeof window !== 'undefined' && window.__debugCatch) window.__debugCatch(_); }
+                    throw new Error('Drive yükleme hatası (' + upRes.status + ')' + (detail ? ' — ' + detail : ''));
+                }
+                // Never rotate an archive until the exact content has been read back.
+                if (!driveIsConnected() || state.driveAccountEmail !== owner ||
+                    await driveDownloadFileById(created.id) !== jsonStr) {
+                    throw Error('Yedek doğrulanamadı. Eski yedekler korundu.');
+                }
+                // Pending uploads stay outside the visible backup list until verified.
+                if (state.driveAccountEmail !== owner || !driveIsConnected()) throw Error('Hesap değişti.');
+                const published = await _driveFetch('https://www.googleapis.com/drive/v3/files/' + created.id + '?fields=id,name', {
+                    method: 'PATCH',
+                    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({name})
+                });
+                if (!published.ok) throw Error('Yedek arşive eklenemedi.');
+            } catch (error) {
+                // Only the newly created staging object can be discarded on failure.
+                try {
+                    await _driveFetch('https://www.googleapis.com/drive/v3/files/' + created.id, {
+                        method:'DELETE', headers:{'Authorization':'Bearer ' + token}
+                    });
+                } catch (_) {}
+                throw error;
             }
             // 3) Saklama politikası: en yeni DRIVE_BACKUP_KEEP adet timestamped yedek dışındakiler silinir
             try {
                 const all = await _driveListBackups();
-                const stampeds = all.filter(f => f.name !== 'zikirmatik_yedek.json');
+                if (!all.some(f => f.id === created.id) || state.driveAccountEmail !== owner) return name;
+                const stampeds = all.filter(f => f.name !== 'zikirmatik_yedek.json' && Number(f.size) > 0);
                 for (const f of stampeds.slice(DRIVE_BACKUP_KEEP)) {
+                    if (f.id === created.id || !driveIsConnected() || state.driveAccountEmail !== owner) continue;
                     try {
                         await _driveFetch('https://www.googleapis.com/drive/v3/files/' + f.id, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token } });
                     } catch (_) { if (typeof window !== 'undefined' && window.__debugCatch) window.__debugCatch(_); }
@@ -3458,6 +3785,8 @@
                 const name = await driveUploadNewBackup(JSON.stringify(buildListBackup(true)));
                 state.driveLastBackupDate = Date.now();
                 save();
+                const result = document.querySelector('#protectionCenter [data-status="backup"]');
+                if (result) { result.textContent='Yeni yedek doğrulandı'; result.dataset.tone='good'; }
                 showToast(window.t ? window.t('toast_cloud_backup_done', { n: name }) : ('Bulut yedeği alındı ✔ (' + name + ')'), 5000);
             } catch (e) {
                 window.__debugWarn && window.__debugWarn('Drive yedek hatası', e);
@@ -3518,7 +3847,7 @@
                     await fetch(DRIVE_OAUTH.revokeUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                        body: 'token=' + encodeURIComponent(state.driveRefreshToken)
+                        body: 'token=' + encodeURIComponent(state.driveRefreshToken === DRIVE_TV_ISARET ? await getDriveAccessToken() : state.driveRefreshToken)
                     });
                 }
             } catch (_) { if (typeof window !== 'undefined' && window.__debugCatch) window.__debugCatch(_); }
@@ -3531,6 +3860,7 @@
             clearTimeout(_driveSyncTimer); _driveSyncTimer = null;
             state.driveRefreshToken = '';
             state.driveAccountEmail = '';
+            state.driveLastSyncDate = state.driveLastBackupDate = 0;
             _driveAccessToken = '';
             _driveTokenExpiresAt = 0;
             currentUser = 'guest_user';
@@ -3643,6 +3973,8 @@
         function driveSyncStatus(message) {
             const el = document.getElementById('driveBackupStatus');
             if (el) el.textContent = message;
+            const pending = document.getElementById('protectionCenter')?.querySelector('[data-status="queue"]');
+            if (pending) {pending.textContent='Bekliyor';pending.dataset.tone='';}
         }
         async function startDriveSync() {
             if (!driveIsConnected()) return;
@@ -3797,7 +4129,10 @@
             })().catch(error => {
                 window.__debugWarn && window.__debugWarn('Drive eşitlemesi bekliyor; yerel kayıtlar korundu.', error);
                 driveSyncStatus('Drive eşitlemesi bekliyor: ' + error.message);
-            }).finally(() => { _driveSyncRunning = null; });
+            }).finally(() => {
+                _driveSyncRunning = null;
+                if (typeof renderProtectionCenter === 'function' && document.getElementById('backupModal')?.style.display === 'flex') renderProtectionCenter();
+            });
             return _driveSyncRunning;
         }
         window.addEventListener('online', () => {
@@ -3838,12 +4173,21 @@
             clearLocalStateCache();
             await restoreProgressFromNativeStorage();
             await restoreSettingsFromNativeStorage();
+            // Capture the previous installation's progress before startup rebuilds lists or synchronizes.
+            const previousProgress = loadProgressFromPhone();
+            const installedBuild = document.getElementById('appVersionDisplay')?.textContent.match(/\((\d+)\)/)?.[1];
             if (window.I18N) window.I18N.init(state.language);
             initDragReorder();
+            await feedbackResimDosyalariniTemizle();
             await load();
-            // Önceki oturumdan önbellekte kalmış hata bildirimi ekran görüntülerini sil
-            feedbackResimDosyalariniTemizle();
+            try {
+                const versionKey = 'zikir_protected_build';
+                if (installedBuild && localStorage.getItem(versionKey) !== installedBuild) {
+                    if (!previousProgress || protectProgress('update', null, previousProgress)) localStorage.setItem(versionKey, installedBuild);
+                }
+            } catch (_) { showToast('Sürüm kaydı denetlenemedi.'); }
             await startDriveSync();
+            protectProgress('daily');
             startNativeAutoSaveInterval();
             setTimeout(() => { checkAndRunAutoBackup(); checkAndRunDriveBackup(); }, 2000);
             // Zikir hatırlatıcıları: bugünün durumu yeniden değerlendirilir
@@ -4067,7 +4411,8 @@
         function maybeShowIntroFirstLaunch() {
             let seen = false;
             try { seen = localStorage.getItem(INTRO_SEEN_KEY) === '1'; } catch (_) { if (typeof window !== 'undefined' && window.__debugCatch) window.__debugCatch(_); }
-            if (!seen) setTimeout(showIntroOverlay, 350);
+            // Tanıtım turu telefon özelliklerini anlatır; TV doğrudan sûre öğrenme ekranıyla açılır.
+            if (!seen && !window.__ZIKIRMATIK_IS_TV__) setTimeout(showIntroOverlay, 350);
         }
 
         // Tanıtım açıkken yatay kaydırma (swipe) ve ok tuşları desteği
@@ -4089,6 +4434,10 @@
                 }
             }, { passive: true });
             document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    const termsMod = document.getElementById('termsModal');
+                    if (termsMod && termsMod.style.display === 'flex') { closeTermsModal(); return; }
+                }
                 if (!ov || ov.style.display !== 'flex') return;
                 if (e.key === 'ArrowRight') introNext();
                 else if (e.key === 'ArrowLeft') introPrev();

@@ -207,6 +207,17 @@
   "purge_banner_title_suffix": "detik",
   "purge_banner_sub": "Kemajuan dan hitungan Anda tersimpan. Ketuk untuk melanjutkan.",
   "purge_cancel_btn": "✋ Lanjutkan",
+  "menu_linked": "Terhubung",
+  "menu_unlinked": "Tidak terhubung",
+  "stats_day_start": "Awal hari statistik",
+    "stats_day_info": "Hitungan sebelum waktu ini masuk ke hari sebelumnya. Riwayat tidak berubah.",
+    "tv_listen": "Al-Qur’an|Buka surah|Penghitung|Jeda|Coba lagi|Sebelumnya|Berikutnya|Periksa koneksi",
+    "tv_learn": "Surah pendek|Semua surah|Terakhir dipelajari|Lanjutkan|Ayat sebelumnya|Ayat berikutnya|Ulangi ayat|Kecepatan|Tampilan|Qari|Semua|Arab saja|Arab dan bacaan|Arab dan arti|Hafalan: teks disembunyikan|Ulangi surah terus|Giliran Anda|Aktif|Nonaktif|Pengaturan|Jeda setelah tiap ayat agar Anda mengulanginya",
+    "tv_effects": "Efek",
+    "tv_delete": "Hapus doa",
+    "chart_labels": "Cincin|Kurva|Kalender|7 hari|30 hari|1 tahun|Semua|Target harian|Hari aktif|Peringkat daftar|Distribusi daftar|Tren|Lainnya|Detail semua daftar|Tidak ada data pada periode ini|Target harian (0 untuk menonaktifkan)|Gagal menyimpan",
+    "menu_tools": "Alat",
+  "menu_preferences": "Setelan dan akun",
   "menu_title": "Menu",
   "btn_toggle_top_title": "Tampilkan/sembunyikan bagian atas",
   "firebase_conn_tooltip": "Koneksi Firebase — ketuk untuk menyegarkan",
@@ -911,7 +922,80 @@
   "voice_next_toast_generic": "🔔 Beralih ke zikir berikutnya",
   "voice_next_speak_prefix": "Zikir berikutnya: ",
   "voice_next_speak_generic": "Zikir berikutnya",
-  "audio_add_compact_btn": "Tambah Audio"
+  "audio_add_compact_btn": "Tambah Audio",
+  "terms_of_use_btn": "📜 Ketentuan Penggunaan",
+  "terms_modal_title": "Ketentuan Penggunaan",
+  "terms_implied_notice": "Dengan menggunakan aplikasi ini, Anda menyetujui Ketentuan Penggunaan.",
+  "terms_meta_updated": "Pembaruan Terakhir: 24 Desember 2026",
+  "terms_meta_developer": "Pengembang: GaripZeka",
+  "terms_meta_app": "Aplikasi: Zikirmatik (app.garipzeka.zikirmatik)",
+  "terms_meta_contact": "Kontak: garipzeka@gmail.com",
+  "terms_doc": {
+    "intro": "Dengan mengunduh, membuka, atau menggunakan aplikasi Zikirmatik (Android, Android TV / Google TV, dan Web), Anda menyatakan telah membaca, memahami, dan menyetujui Ketentuan Penggunaan ini. Jika tidak setuju, harap jangan gunakan aplikasi ini.",
+    "sections": [
+      {
+        "title": "1. Ruang Lingkup dan Persetujuan",
+        "paragraphs": [
+          "Ketentuan Penggunaan ini mengatur penggunaan aplikasi Zikirmatik yang disediakan oleh GaripZeka di seluruh platform. Penggunaan aplikasi juga menandakan bahwa Anda telah memahami Kebijakan Privasi kami."
+        ]
+      },
+      {
+        "title": "2. Penggunaan Gratis dan Mode Tamu",
+        "paragraphs": [
+          "Zikirmatik disediakan secara gratis dan bebas iklan. Anda dapat menggunakan aplikasi dalam mode tamu tanpa membuat akun. Masuk dengan akun Google dan mencadangkan/menyelaraskan ke Google Drive sepenuhnya bersifat opsional."
+        ]
+      },
+      {
+        "title": "3. Penafian Konten Keagamaan dan Kompas Kiblat",
+        "paragraphs": [
+          "Teks doa dan zikir, terjemahan, audio tilawah, panduan urutan surah shalat, serta pencatatan qadha disediakan untuk kemudahan dan informasi. Kesalahan ketik, terjemahan, atau audio dapat terjadi; pengguna disarankan memverifikasi hal ibadah penting dengan sumber terpercaya.",
+          "Kompas dan Peta Kiblat bergantung pada layanan lokasi, sensor magnetometer perangkat, dan medan magnet sekitar. Penyimpangan dapat terjadi akibat kalibrasi, gangguan logam/elektronik, atau keterbatasan sensor; akurasi arah mutlak tidak dijamin."
+        ]
+      },
+      {
+        "title": "4. Memori Sementara, Penyimpanan Perangkat, dan Google Drive",
+        "paragraphs": [
+          "Sesuai arsitektur aplikasi, teks doa dan Al-Qur'an tidak disimpan secara permanen di penyimpanan ponsel; teks hanya diproses di memori sementara (RAM) saat dibaca dan dibersihkan saat aplikasi beralih ke latar belakang. Hanya hitungan, ID daftar, target, statistik, dan pengaturan yang disimpan secara lokal.",
+          "Doa pribadi, rekaman suara, dan cadangan awan Anda hanya disimpan di folder aplikasi pribadi pada Google Drive Anda sendiri (appDataFolder). Pengembang tidak memiliki akses mandiri ke Drive Anda dan tidak bertanggung jawab atas kehilangan data akibat reset perangkat, penghapusan aplikasi, pemutusan akun, atau gangguan layanan awan."
+        ]
+      },
+      {
+        "title": "5. Zikir Suara, Mikrofon, dan Rekaman Pribadi",
+        "paragraphs": [
+          "Fitur Zikir Suara dan rekaman suara pribadi hanya aktif atas izin dan perintah Anda. Akurasi pengenalan kata bergantung pada layanan suara perangkat dan kebisingan sekitar.",
+          "Anda bertanggung jawab penuh memastikan setiap berkas audio yang direkam atau diimpor mematuhi hukum dan hak cipta yang berlaku."
+        ]
+      },
+      {
+        "title": "6. \"Usulkan Doa\" dan Konten Kiriman Pengguna",
+        "paragraphs": [
+          "Saat mengirim konten melalui \"Usulkan Doa\", Anda menyatakan bahwa konten tersebut tidak melanggar hak cipta atau privasi pihak lain serta tidak memuat data pribadi rahasia atau konten melanggar hukum.",
+          "Dengan mengirimnya, Anda memberikan lisensi non-eksklusif, bebas royalti, dan berlaku di seluruh dunia kepada GaripZeka untuk meninjau, menyunting, menerbitkan, dan menampilkannya di pustaka umum Zikirmatik. Pengembang berhak menolak atau menghapus kiriman kapan saja tanpa pemberitahuan."
+        ]
+      },
+      {
+        "title": "7. Layanan Pihak Ketiga dan Ketersediaan",
+        "paragraphs": [
+          "Aplikasi ini memanfaatkan layanan pihak ketiga termasuk Google Drive, Cloudflare Workers, GitHub, jsDelivr, Codeberg, dan sumber audio tilawah eksternal. Gangguan, kelambatan, pemblokiran, atau perubahan kebijakan pihak ketiga berada di luar kendali pengembang; ketersediaan tanpa henti tidak dijamin."
+        ]
+      },
+      {
+        "title": "8. Hak Kekayaan Intelektual dan Penggunaan yang Wajar",
+        "paragraphs": [
+          "Selain teks keagamaan publik dan komponen sumber terbuka pihak ketiga, kode, desain, ikon, dan merek aplikasi adalah milik GaripZeka.",
+          "Dilarang menyalahgunakan layanan, mengirim permintaan otomatis berlebihan ke server audio atau usulan, maupun mengganggu pengoperasian aplikasi."
+        ]
+      },
+      {
+        "title": "9. Batasan Tanggung Jawab, Perubahan, dan Kontak",
+        "paragraphs": [
+          "Aplikasi disediakan \"sebagaimana adanya\" dan \"sebagaimana tersedia\" tanpa jaminan apa pun. Sejauh diizinkan hukum, GaripZeka tidak bertanggung jawab atas kerugian langsung maupun tidak langsung, kehilangan data, atau ketidakcocokan perangkat.",
+          "Ketentuan ini dapat diperbarui sewaktu-waktu; penggunaan berkelanjutan setelah pembaruan berarti Anda menyetujui ketentuan terbaru.",
+          "Untuk pertanyaan atau permintaan penghapusan konten, hubungi garipzeka@gmail.com."
+        ]
+      }
+    ]
+  }
 });
     }
 })();

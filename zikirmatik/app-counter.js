@@ -51,10 +51,10 @@
             if (!state[anahtar].time) state[anahtar].time = varsayilan;
             if (typeof state[anahtar].listId !== 'string') state[anahtar].listId = '';
         }
-        function listeBugunTamamlandi(listId) {
+        function listeBugunTamamlandi(listId, when) {
             try {
                 if (!listId || !state || !state.listCompletionStats) return false;
-                const today = localTodayStr();
+                const today = localTodayStr(when);
                 const t = state.listCompletionStats[listId];
                 if (t && Number(t[today]) > 0) return true;
                 if (typeof personalListGroups === 'function' && Array.isArray(state.lists)) {
@@ -120,7 +120,8 @@
                     const bugun = new Date();
                     const bugunGecti = bugun.getHours() > saat || (bugun.getHours() === saat && bugun.getMinutes() >= dakika);
                     // Bugün tamamlandıysa bugünkü bildirim kurulmaz (akıllı kısım)
-                    if (!listeBugunTamamlandi(r.listId) && !bugunGecti) {
+                    bugun.setHours(saat, dakika, 0, 0);
+                    if (!bugunGecti && !listeBugunTamamlandi(r.listId, bugun)) {
                         toSchedule.push({
                             id: ids[0],
                             title: baslik,
@@ -135,8 +136,10 @@
                         });
                     }
                     // Yarın için yedek bildirim (her gün yenilenir)
-                    const yarin = new Date();
+                    const yarin = new Date(bugun);
                     yarin.setDate(yarin.getDate() + 1);
+                    yarin.setHours(saat, dakika, 0, 0);
+                    if (listeBugunTamamlandi(r.listId, yarin)) continue;
                     toSchedule.push({
                         id: ids[1],
                         title: baslik,
@@ -370,6 +373,7 @@
             if (tapCountEl) tapCountEl.textContent = item.count;
             else text('tapBtn', item.count);
             text('modernCountText', item.count);
+            paintCounterRing(item.count, percent);
             text('bgCounterDisplay', left);
             text('modernProgressText', `${item.count} / ${goal} ${window.t ? window.t('completed_text') : 'tamamlandı'}`);
             const badge = document.querySelector('#targetBadge b'); if (badge) badge.textContent = left;
@@ -380,6 +384,13 @@
             const filled = Math.floor(percent / (100 / (dots.length || 1))) || (item.count > 0 ? 1 : 0);
             dots.forEach((el, i) => el.classList.toggle('active', i < filled));
             updateStopwatchUI();
+        }
+
+        function paintCounterRing(count, percent) {
+            const ring = document.getElementById('counterRing');
+            if (!ring?.style?.setProperty) return;
+            ring.style.setProperty('--filled', Math.max(0, Math.min(100, percent)) + '%');
+            ring.style.setProperty('--digits', String(count).length);
         }
 
         function updateQuranMemoryIndicator() {
@@ -652,6 +663,7 @@
                 const modernCountEl = document.getElementById('modernCountText');
                 if (modernCountEl) {
                     modernCountEl.textContent = it.count;
+                    paintCounterRing(it.count, progress);
                     void modernCountEl.offsetWidth; // Force WebKit repaint
                 }
                 
@@ -802,6 +814,7 @@
                 setTimeout(() => {
                     overlay.style.display = 'none';
                     if (card) card.classList.remove('flipped');
+                    if (!overlay.isConnected) return;
                     const activeName = getDuaNameValue(activeItem);
                     if (titleEl) titleEl.textContent = (activeName === 'Dua' || !activeName) ? (window.t ? window.t('default_prayer_name') : 'Dua') : activeName;
                 }, 260);
@@ -923,9 +936,39 @@
         // Yerel (cihaz) tarihi YYYY-MM-DD olarak verir.
         // toISOString UTC kullandığı için Türkiye saatinde (00:00-03:00 arası)
         // "Bugün" istatistiği bir gün önceyi gösteriyordu — bu fonksiyon bunu düzeltir.
-        function localTodayStr() {
-            const d = new Date();
-            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        // Statistics use a local wall-clock boundary. Backups keep their civil date.
+        function statsDayStart() {
+            try {
+                const value = localStorage.getItem('zikir_stats_day_start');
+                if (/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)) return value;
+            } catch (_) {}
+            return '04:00';
+        }
+
+        function localTodayStr(when = new Date(), scope = 'stats') {
+            const time = String(when.getHours()).padStart(2,'0') + ':' + String(when.getMinutes()).padStart(2,'0');
+            const previous = scope !== 'calendar' && time < statsDayStart();
+            // Subtract a calendar day, never a fixed number of elapsed hours across DST.
+            return new Date(Date.UTC(when.getFullYear(), when.getMonth(), when.getDate() - Number(previous))).toISOString().slice(0,10);
+        }
+
+        function syncStatsDayStart() {
+            const input = document.getElementById('statsDayStart');
+            if (!input) return;
+            input.value = statsDayStart();
+            document.querySelectorAll('[data-day-start]').forEach(btn => {
+                btn.setAttribute('aria-pressed', String(btn.dataset.dayStart === input.value));
+            });
+        }
+
+        function setStatsDayStart(value) {
+            if (/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)) {
+                try {
+                    localStorage.setItem('zikir_stats_day_start', value);
+                    hatirlaticilariGuncelle(true);
+                } catch (_) { showToast(window.t('chart_labels').split('|').pop()); }
+            }
+            syncStatsDayStart();
         }
 
         function formatTime(totalSeconds) {
@@ -985,7 +1028,7 @@
         // ─── LİSTE TAMAMLAMA İSTATİSTİĞİ (Genel İstatistik ekranı için) ───
         // state.listCompletionStats = { listeId: { 'YYYY-AA-GG': tamamlamaAdedi } }
         // state.listTimeStats      = { listeId: { 'YYYY-AA-GG': saniye } }
-        function listeTamamlamaEkle(listId) {
+        function listeTamamlamaEkle(listId, today = localTodayStr()) {
             try {
                 if (!listId || listId === 'list_sayac' || listId === 'list_default') return;
                 const lst = (state.lists || []).find(l => l && l.id === listId)
@@ -993,7 +1036,6 @@
                 if (!lst || lst.autoSingleList) return; // geçici tekli listeler sayılmaz
                 if (!state.listCompletionStats || typeof state.listCompletionStats !== 'object') state.listCompletionStats = {};
                 if (!state.listCompletionStats[listId] || typeof state.listCompletionStats[listId] !== 'object') state.listCompletionStats[listId] = {};
-                const today = localTodayStr();
                 state.listCompletionStats[listId][today] = (state.listCompletionStats[listId][today] || 0) + 1;
                 // Liste bugün tamamlandı → bugüne planlı hatırlatıcıyı iptal etmek için
                 // bildirimler hemen yeniden değerlendirilir (uygulama açık, dokunuyor)
@@ -1095,8 +1137,11 @@
                 try { drivePushPrivatePrayers().catch(() => {}); } catch (_) { if (typeof window !== 'undefined' && window.__debugCatch) window.__debugCatch(_); }
             }
             window._prayerMemoryGeneration = (window._prayerMemoryGeneration || 0) + 1;
+            if (typeof resetPrivAudioFormState === 'function') resetPrivAudioFormState(null);
+            if (typeof feedbackResimKaldir === 'function') feedbackResimKaldir();
             window._kuranIstendi = false;
             window._kuranTalepPromise = null;
+            if (window.clearTvListening) window.clearTvListening();
             if (typeof stopUserAudioRecording === 'function') {
                 try { stopUserAudioRecording(true); } catch (_) {}
             }
@@ -1131,21 +1176,35 @@
                         it.text = ''; it.meaning = ''; it.arabic = ''; it.source = '';
                         it.name = ''; it.title = '';
                         delete it.meanings; delete it.names; delete it.texts;
+                        delete it.arapca; delete it.kaynak; delete it.description;
                     }
                 });
             };
             try {
-                (state.lists || []).forEach(l => { strip(l.items); l.name = ''; delete l.copiedFromSharedListName; });
+                (state.lists || []).forEach(l => { strip(l.items); l.name = ''; delete l.names; delete l.copiedFromSharedListName; });
                 strip(state.items);
                 strip(prayerPool);
-                (sharedLists || []).forEach(l => { strip(l.items); l.name = ''; delete l.copiedFromSharedListName; });
+                (sharedLists || []).forEach(l => { strip(l.items); l.name = ''; delete l.names; delete l.copiedFromSharedListName; });
                 strip(state.customDepotPrayers);
                 strip(window.cachedPrivatePrayers);
             } catch (_) { if (typeof window !== 'undefined' && window.__debugCatch) window.__debugCatch(_); }
-            ['listPreviewContent', 'depotRows', 'prayerPickerRows', 'listEditorRows'].forEach(id => {
+            // Görünmeyen liste kartları da adları metin ve HTML özniteliklerinde tutar.
+            ['listPreviewContent', 'listPreviewTitle', 'depotRows', 'prayerPickerRows', 'listEditorRows',
+                'listManagerRows', 'listRows', 'listEditorTitle', 'genelIstatistikRows',
+                'statsCardsContainer', 'statsSheetTitle', 'statsDetailBody', 'goalInputMsg',
+                'tertipKnownGrid', 'tertipStepsContainer', 'tertipMatrixContainer', 'tertipPrayerNote', 'tertipKnownSummary'].forEach(id => {
                 const container = document.getElementById(id);
                 if (container) container.replaceChildren();
             });
+            document.getElementById('statsSheet')?.classList?.remove('open');
+            document.getElementById('drivePreviewApplyBtn')?.closest('.auth-overlay')?.remove();
+            if (document.getElementById('listPreviewModal')?.style?.display === 'flex') closeListPreview();
+            if (document.getElementById('goalInputModal')?.style?.display === 'flex') closeGoalInput();
+            const meaning = document.getElementById('meaningOverlay');
+            if (meaning) {
+                meaning.remove();
+                document.getElementById('flipCard')?.classList.remove('flipped');
+            }
             if (window._privLocalOps instanceof Map) {
                 window._privLocalOps.forEach((op, id) => {
                     if (op.op === 'set') window._privLocalOps.delete(id);
@@ -1158,7 +1217,7 @@
             window._lastPrivateFetchAt = 0;
             if (typeof _drivePrivDirty !== 'undefined') _drivePrivDirty = false;
             if (typeof _driveLocalRecord !== 'undefined') _driveLocalRecord = null;
-            if (state.selectedSharedList) { strip(state.selectedSharedList.items); state.selectedSharedList.name = ''; }
+            if (state.selectedSharedList) { strip(state.selectedSharedList.items); state.selectedSharedList.name = ''; delete state.selectedSharedList.names; }
             ['duaText', 'duaTitleReader'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) { el.textContent = ''; delete el._renderKey; delete el._fitKey; }
@@ -1178,7 +1237,8 @@
             updateQuranMemoryIndicator();
             prayersPurged = true;
             updateUI();
-            showToast(window.t ? window.t('prayer_memory_cleared') : 'Dua metinleri hafızadan temizlendi. İlerlemeniz korundu.', 5000);
+            // TV kaldığı ayete kendiliğinden döner; "temizlendi" uyarısı gösterilmez.
+            if (!window.__ZIKIRMATIK_IS_TV__) showToast(window.t ? window.t('prayer_memory_cleared') : 'Dua metinleri hafızadan temizlendi. İlerlemeniz korundu.', 5000);
         }
 
         async function refreshPrayersFromGitHub() {
@@ -1336,9 +1396,12 @@
             if (typeof clearVoiceHashedTargets === 'function') clearVoiceHashedTargets();
             if (typeof renderDepotByCategory === 'function') renderDepotByCategory();
             if (typeof renderListManager === 'function') renderListManager();
+            if (typeof renderListEditorRows === 'function' && typeof _editingListId !== 'undefined' && _editingListId) renderListEditorRows(_editingListId);
+            if (document.getElementById('genelIstatistikModal')?.style.display === 'flex') openGenelIstatistik();
+            if (document.getElementById('namazTertipModal')?.style.display === 'flex') renderNamazTertipModal();
             applyTheme(); syncInputs(); applyViewSettingsToCSS(); applyReaderMode(); updateUI();
             if (state.autoFitEnabled) setTimeout(fitTextToScreen, 50);
-            showToast('Dualar yeniden yüklendi 🌿');
+            if (!window.__ZIKIRMATIK_IS_TV__) showToast('Dualar yeniden yüklendi 🌿');
             return true;
         }
 
@@ -1558,6 +1621,7 @@
                 }
                 window._kuranYuklendi = true;
                 updateQuranMemoryIndicator();
+                if (window.tvKuranHazir) window.tvKuranHazir();
                 window._loadedKuranVersion = Number(veri.version) || 0;
                 if (typeof renderListManager === 'function') renderListManager();
                 if (typeof _editingListId !== 'undefined' && _editingListId && typeof renderListEditorRows === 'function') {
@@ -1774,11 +1838,7 @@
 
             const today = localTodayStr();
             // Dün: YYYY-AA-GG biçiminde bir önceki gün
-            const dunTarih = (() => {
-                const d = new Date();
-                d.setDate(d.getDate() - 1);
-                return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-            })();
+            const dunTarih = new Date(Date.parse(today + 'T00:00:00Z') - 86400000).toISOString().slice(0,10);
             const ayOnek = today.slice(0, 7);
             const ts = (state.timeStats && typeof state.timeStats === 'object') ? state.timeStats : {};
             const timeToday = ts[today] || 0;
@@ -1880,7 +1940,7 @@
                     playFinishSound();
                     showToast(getCongratsText());
                     // Kullanıcının kendi tek öğeli listesi tamamlandı → Genel İstatistik'e işle
-                    listeTamamlamaEkle(state.activeListId);
+                    listeTamamlamaEkle(state.activeListId, today);
                     // "Tekli Başlat" ile açılan otomatik tekli liste, dua bitince kaldırılır.
                     // Kullanıcının kendisinin oluşturduğu tek dualı listeler kalır.
                     const aktifListeObj = (state.lists || []).find(l => l && l.id === state.activeListId);
@@ -1925,7 +1985,7 @@
                     playFinishSound();
                     showToast(getCongratsText());
                     // Liste tamamlandı → Genel İstatistik'e işle
-                    listeTamamlamaEkle(state.activeListId);
+                    listeTamamlamaEkle(state.activeListId, today);
 
                     // Liste sonu: tüm sayaçlar sıfırlanır ve ana ekrana (Sade Sayaç) dönülür.
                     // Konum da başa alınır ve aynı şablon grubundaki tüm kopyalar nesil artışı
@@ -3313,7 +3373,9 @@
                 if (grid) {
                     grid.innerHTML = NAMAZ_TERTIP_SURELER.map(s => {
                         const active = _tertipState.draftKnown.has(s.no);
-                        return `<button type="button" class="tertip-surah-btn${active ? ' active' : ''}" data-on-click="tertipToggleKnown" data-arg0="${s.no}"><span><span class="tertip-surah-no">${active ? '✓ ' : ''}${s.no}.</span>${escapeHtml(getNamazSureAd(s.no))}</span><span class="tertip-surah-ayet">${s.ayet} ${escapeHtml(ayetUnit)}</span></button>`;
+                        const title = String(getNamazSureAd(s.no));
+                        const prefix = title === String(s.no) || title.startsWith(s.no + '.') || title.startsWith(s.no + ' ') ? '' : s.no + '.';
+                        return `<button type="button" class="tertip-surah-btn${active ? ' active' : ''}" data-on-click="tertipToggleKnown" data-arg0="${s.no}"><span><span class="tertip-surah-no">${active ? '✓ ' : ''}${prefix}</span>${escapeHtml(title)}</span><span class="tertip-surah-ayet">${s.ayet} ${escapeHtml(ayetUnit)}</span></button>`;
                     }).join('');
                 }
                 const btn = document.getElementById('tertipContinueBtn');

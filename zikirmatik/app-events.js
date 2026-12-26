@@ -115,6 +115,8 @@
         "s109": function (el, event) { qiblaToggleMapType() },
         "s110": function (el, event) { closeSettings() },
         "s111": function (el, event) { changeLanguageSetting(el.value) },
+        "statsDayTime": function (el) { setStatsDayStart(el.value) },
+        "statsDayPreset": function (el) { setStatsDayStart(el.dataset.dayStart) },
         "s112": function (el, event) { toggleStopwatch() },
         "s113": function (el, event) { toggleKeepAwake() },
         "s114": function (el, event) { togglePurgeStopsAudio() },
@@ -214,7 +216,11 @@
         "s208": function (el, event) { tertipConfirmKnown() },
         "s209": function (el, event) { tertipOpenSetup() },
         "s210": function (el, event) { tertipSetViewTab('steps') },
-        "s211": function (el, event) { tertipSetViewTab('matrix') }
+        "s211": function (el, event) { tertipSetViewTab('matrix') },
+        "s212": function (el, event) { openTermsModal() },
+        "s213": function (el, event) { closeTermsModal() },
+        "s214": function (el, event) { if(event.target===el)closeTermsModal() },
+        "s215": function (el, event) { closeTopMenu(); openTermsModal() }
     };
 
     var DYNAMIC_ACTIONS = {
@@ -329,6 +335,7 @@
             if (p) p.remove();
             if (typeof executeDeletePrivatePrayer === 'function') executeDeletePrivatePrayer(el.dataset.arg0);
         },
+        verifyDriveArchive: function () { verifyDriveArchive(); },
         driveBackupNow: function () { if (typeof driveBackupNow === 'function') driveBackupNow(); },
         driveManageBackups: function () { if (typeof driveManageBackups === 'function') driveManageBackups(); },
         importListBackup: function () { if (typeof importListBackup === 'function') importListBackup(); },

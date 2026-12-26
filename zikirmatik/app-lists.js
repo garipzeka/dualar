@@ -479,6 +479,7 @@
         window.isDepotCategoryOpen = isDepotCategoryOpen;
 
         function renderDepotByCategory() {
+            if (document.documentElement.hasAttribute('data-tv-home')) return; // TV öğrenme ekranı açıkken gizli liste çizilmez
             syncDepotBrowseUI();
             const box = document.getElementById('depotRows');
             if (!box) return;
@@ -701,8 +702,6 @@
                 const hasTpl = !!(lst && (lst.templateSourceId || lst.copiedFromSharedListId || (typeof findOriginalTemplateForList === 'function' && findOriginalTemplateForList(lst))));
                 resetBtn.style.display = (hasTpl && listId !== 'list_sayac') ? 'flex' : 'none';
             }
-            const titleEl = document.getElementById('listEditorTitle');
-            if (titleEl) titleEl.textContent = getLocalizedListName(lst);
             const managerEl = document.getElementById('listManagerRows');
             const newListRow = document.getElementById('newListRow');
             if (managerEl) managerEl.style.display = 'none';
@@ -743,6 +742,8 @@
             if (!box) return;
             const lst = (state.lists || []).find(l => l.id === listId);
             if (!lst) return;
+            const title = document.getElementById('listEditorTitle');
+            if (title) title.textContent = getLocalizedListName(lst);
             // Aktif listeyi sync et
             if (listId === state.activeListId) syncActiveListIntoState();
             const items = lst.items || [];
@@ -828,6 +829,7 @@
         }
 
         function editorRemoveDua(listId, idx) {
+            if (window.__TV_SILME_KAPALI__) return; // TV'de dua silme varsayılan olarak kapalı
             const lst = (state.lists || []).find(l => l.id === listId);
             if (!lst || !lst.items || !lst.items[idx]) return;
             const it = resolveDuaItem(lst.items[idx]);
@@ -862,6 +864,7 @@
             });
         }
         function deleteActiveEditList() {
+            if (window.__TV_SILME_KAPALI__) return; // TV'de dua silme varsayılan olarak kapalı
             if (!_editingListId) return;
             if ((state.lists || []).length <= 1) return showToast(window.t ? window.t('toast_cannot_delete_last_list') : 'Son liste silinemez');
             const lst = (state.lists || []).find(l => l.id === _editingListId);
@@ -879,10 +882,12 @@
         }
 
         function executeDeleteList() {
+            if (window.__TV_SILME_KAPALI__) return; // TV'de dua silme varsayılan olarak kapalı
             hideDeleteListConfirm();
             if (!_editingListId) return;
             const lst = (state.lists || []).find(l => l.id === _editingListId);
             if (!lst) return;
+            if (!protectProgress('list', lst.id)) return;
             
             if (!Array.isArray(state.deletedListIds)) state.deletedListIds = [];
             if (!state.deletedListIds.includes(_editingListId)) state.deletedListIds.push(_editingListId);
@@ -941,10 +946,13 @@
         }
 
         async function refreshPublicPrayersBackground() {
+            if (document.hidden) return;
+            const memoryGeneration = window._prayerMemoryGeneration || 0;
             window._lastGithubFetch = 0;
             
             try {
                 const { data, fetchedOk } = await fetchPublicPrayersWithDriveCache();
+                if (document.hidden || memoryGeneration !== (window._prayerMemoryGeneration || 0)) return;
                 
                 if (fetchedOk && data) {
                     window._lastGithubFetch = Date.now();
@@ -1187,6 +1195,7 @@
                 // 1) Kaynak: Drive dosyası
                 let prayers = [];
                 const raw = await driveDownloadJson(DRIVE_PRIV_FILE_NAME);
+                if (memoryGeneration !== (window._prayerMemoryGeneration || 0) || document.hidden) return;
                 if (raw) {
                     let data = null;
                     try { data = JSON.parse(raw); } catch (_) { if (typeof window !== 'undefined' && window.__debugCatch) window.__debugCatch(_); }
@@ -1304,6 +1313,7 @@
         let _privAudioDraftName = '';
         let _privAudioHasExisting = false;
         let _privAudioDeleteExisting = false;
+        let _privAudioGeneration = 0;
         let _privAudioRecorder = null;
         let _privAudioRecStream = null;
         let _privAudioRecChunks = [];
@@ -1328,6 +1338,8 @@
         }
         function stopPrivAudioRecording(discard) {
             if (_privAudioRecTimer) { clearInterval(_privAudioRecTimer); _privAudioRecTimer = null; }
+            if (discard && _privAudioRecorder) _privAudioRecorder._discardOnStop = true;
+            if (discard) _privAudioRecChunks = [];
             if (_privAudioRecorder && _privAudioRecorder.state !== 'inactive') {
                 _privAudioRecorder._discardOnStop = !!discard;
                 try { _privAudioRecorder.stop(); } catch (_) {}
@@ -1393,7 +1405,14 @@
             }
         }
         function resetPrivAudioFormState(editPrivId) {
+            _privAudioGeneration++;
             stopPrivAudioRecording(true);
+            _privAudioRecorder = null;
+            if (_privAudioRecStream) {
+                _privAudioRecStream.getTracks().forEach(track => track.stop());
+                _privAudioRecStream = null;
+            }
+            _privAudioStopWaiters.splice(0).forEach(done => done());
             clearPrivAudioPreview();
             _privAudioDraftBlob = null;
             _privAudioDraftMime = '';
@@ -1417,7 +1436,12 @@
                 return;
             }
             try {
+                const generation = _privAudioGeneration;
                 const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                if (generation !== _privAudioGeneration || document.hidden) {
+                    stream.getTracks().forEach(track => track.stop());
+                    return;
+                }
                 _privAudioRecStream = stream;
                 const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
                 const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
@@ -1426,9 +1450,13 @@
                 _privAudioRecSec = 0;
                 rec._discardOnStop = false;
                 rec.ondataavailable = (ev) => {
-                    if (ev && ev.data && ev.data.size > 0) _privAudioRecChunks.push(ev.data);
+                    if (generation === _privAudioGeneration && !rec._discardOnStop && ev?.data?.size) _privAudioRecChunks.push(ev.data);
                 };
                 rec.onstop = () => {
+                    if (generation !== _privAudioGeneration || rec !== _privAudioRecorder) {
+                        stream.getTracks().forEach(track => track.stop());
+                        return;
+                    }
                     if (_privAudioRecTimer) { clearInterval(_privAudioRecTimer); _privAudioRecTimer = null; }
                     if (_privAudioRecStream) {
                         try { _privAudioRecStream.getTracks().forEach(tr => tr.stop()); } catch (_) {}
@@ -1493,11 +1521,12 @@
                 if (btn) btn.textContent = '▶';
                 return;
             }
+            const memoryGeneration = window._prayerMemoryGeneration || 0;
             let blob = _privAudioDraftBlob;
             if (!blob && _privAudioHasExisting && !_privAudioDeleteExisting && window._editingPrivId && typeof loadUserAudioBlob === 'function') {
                 try { blob = await loadUserAudioBlob(window._editingPrivId); } catch (_) { blob = null; }
             }
-            if (!blob) return;
+            if (!blob || document.hidden || memoryGeneration !== (window._prayerMemoryGeneration || 0)) return;
             clearPrivAudioPreview();
             _privAudioPreviewUrl = URL.createObjectURL(blob);
             _privAudioPreviewEl = new Audio(_privAudioPreviewUrl);
@@ -1569,7 +1598,9 @@
             if (Number.isNaN(goal) || goal < 1) goal = 33;
 
             if (isPrivAudioRecording()) {
+                const generation = _privAudioGeneration;
                 await stopPrivAudioRecordingAndCapture();
+                if (generation !== _privAudioGeneration || document.hidden) return;
             }
             const pendingAudioBlob = _privAudioDraftBlob;
             const pendingAudioMime = _privAudioDraftMime;
@@ -1726,6 +1757,7 @@
         
 
         function deletePrivatePrayer(privId) {
+            if (window.__TV_SILME_KAPALI__) return; // TV'de dua silme varsayılan olarak kapalı
             const modal = document.createElement('div');
             modal.className = 'auth-overlay';
             modal.style.display = 'flex';
@@ -1745,6 +1777,7 @@
         }
 
         async function executeDeletePrivatePrayer(privId) {
+            if (window.__TV_SILME_KAPALI__) return; // TV'de dua silme varsayılan olarak kapalı
             // UI'ı HEMEN güncelle (Hem lokalden hem önbellekten sil)
             if (state.customDepotPrayers) {
                 state.customDepotPrayers = state.customDepotPrayers.filter(p => p.id !== privId);
@@ -2118,6 +2151,7 @@
         }
 
         async function deleteDuaAt(i) {
+            if (window.__TV_SILME_KAPALI__) return; // TV'de dua silme varsayılan olarak kapalı
             if (!(await ensureActiveListEditable('dua silme'))) return;
             if (!Array.isArray(state.items) || !state.items[i]) return;
             const it = resolveDuaItem(state.items[i]);
@@ -2466,6 +2500,7 @@
         function closeTopMenu() {
             const menu = document.getElementById('topActionMenu');
             if (menu) {
+                if (menu.open && typeof menu.close === 'function') menu.close();
                 menu.classList.remove('open');
                 menu.style.maxHeight = '';
             }
@@ -2474,12 +2509,22 @@
         function updateTopActionMenuMaxHeight() {
             const menu = document.getElementById('topActionMenu');
             if (!menu || !menu.classList.contains('open')) return;
-            const rect = menu.getBoundingClientRect();
-            const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight || 0;
-            if (vh > 0 && rect.top > 0) {
-                const available = Math.max(120, Math.floor(vh - rect.top - 14));
-                menu.style.maxHeight = `max(120px, calc(${available}px - env(safe-area-inset-bottom, 0px)))`;
-            }
+            const vh = window.visualViewport?.height || window.innerHeight;
+            if (vh > 0) menu.style.maxHeight = Math.floor(vh) + 'px';
+        }
+        const menuPanel = document.getElementById('topActionMenu');
+        if (menuPanel) {
+            menuPanel.querySelector('#menuClose')?.addEventListener('click', closeTopMenu);
+            menuPanel.addEventListener('cancel', event => { event.preventDefault(); closeTopMenu(); });
+            menuPanel.addEventListener('click', event => {
+                if (event.target !== menuPanel) return;
+                const rect = menuPanel.getBoundingClientRect();
+                if (event.clientY < rect.top || event.clientX < rect.left || event.clientX > rect.right) closeTopMenu();
+            });
+            const account = menuPanel.querySelector('#menuAccount');
+            account?.addEventListener('toggle', () => {
+                if (account.open) account.scrollIntoView?.({block:'nearest'});
+            });
         }
         window.addEventListener('resize', updateTopActionMenuMaxHeight);
         if (window.visualViewport) window.visualViewport.addEventListener('resize', updateTopActionMenuMaxHeight);
@@ -2496,21 +2541,19 @@
                 }
             }
             
-            const isOpen = menu?.classList.toggle('open');
-            if (isOpen) {
-                updateTopMenuAccount();
-                if (menu) menu.scrollTop = 0;
-                updateTopActionMenuMaxHeight();
-                if (driveIsConnected()) {
-                    setDriveConnState(fbConnState);
-                    if (Date.now() - fbConnLastCheck > 60000) checkDriveConnection();
-                }
-            } else if (menu) {
-                menu.style.maxHeight = '';
-            }
-            document.querySelectorAll('.top-menu-toggle').forEach(btn => btn.classList.remove('active'));
-            if (isOpen && toggle) {
-                toggle.classList.add('active');
+            if (!menu) return;
+            if (menu.classList.contains('open')) { closeTopMenu(); return; }
+            updateTopMenuAccount();
+            const account = menu.querySelector('#menuAccount');
+            if (account) account.open = false;
+            menu.classList.add('open');
+            updateTopActionMenuMaxHeight();
+            if (typeof menu.showModal === 'function') menu.showModal();
+            menu.scrollTop = 0;
+            toggle?.classList.add('active');
+            if (driveIsConnected()) {
+                setDriveConnState(fbConnState);
+                if (Date.now() - fbConnLastCheck > 60000) checkDriveConnection();
             }
         }
         function topMenuAccountAction() {
@@ -2527,6 +2570,15 @@
         }
         function updateTopMenuAccount() {
             const connected = driveIsConnected();
+            const badge = document.getElementById('menuAccountStatus');
+            if (badge) {
+                const key = connected ? 'menu_linked' : 'menu_unlinked';
+                badge.classList.toggle('linked', connected);
+                badge.dataset.i18n = key;
+                badge.textContent = window.t ? window.t(key) : (connected ? 'Bağlı' : 'Bağlı değil');
+                const title = window.t ? window.t('menu_user_account') : 'Kullanıcı Hesabı';
+                badge.closest('summary')?.setAttribute('aria-label', title + ', ' + badge.textContent);
+            }
             const userInfo = document.getElementById('topMenuUserInfo');
             const fbStatus = document.getElementById('fbCloudStatus');
             const btn = document.getElementById('topMenuAccountBtn');
@@ -2706,19 +2758,32 @@
                 const json = JSON.stringify(PhonePrivacy.sanitize(buildListBackup()), null, 2);
                 window._lastBackupJson = json;
                 const body = document.getElementById('backupModalBody');
-                const backupInfo = (window.t ? window.t('backup_info_html') : '') || 'Listeleriniz yalnızca <b>liste adı + dua idleri</b> olarak yedeklenir (dua metinleri yazılmaz — gizlilik ilkesi). Yedeğinizi <b>Paylaş</b> butonuyla istediğiniz yere gönderebilir veya <b>Geri Yükle</b> ekranından eski yedeklerinizi alabilirsiniz.';
+                const title = document.getElementById('backupModalTitle');
+                if (title) title.textContent = window.t('modal_backup_title');
                 if (body) {
                     body.innerHTML = `
-                        <div style="font-size:0.82rem; opacity:0.8; margin-bottom:10px; line-height:1.5;">${backupInfo}</div>
-                        <div class="setting-group" style="background: rgba(0,0,0,0.15); padding: 14px; border-radius: 14px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.05);">
-                            <div style="font-weight: 700; color: var(--accent); margin-bottom: 6px;">☁️ Bulut ve Cihaz Yedeği</div>
-                            <div id="driveBackupStatus" style="font-size:0.8rem; opacity:0.9; margin-bottom:12px; line-height:1.5;">${window.t ? window.t('backup_drive_not_connected') : 'Bağlı değil'}</div>
-                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                <button class="btn-primary" style="flex:1; min-width:110px; justify-content:center; font-size:0.78rem;" data-on-click="driveBackupNow">☁️ Şimdi Yedek Al</button>
-                                <button class="btn-primary" style="flex:1; min-width:110px; justify-content:center; background: rgba(255,255,255,0.1); color: var(--text); font-size:0.78rem;" data-on-click="driveManageBackups">📋 Bulut Yedekleri</button>
+                        <section id="protectionCenter">
+                            <div class="protection-head"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 3 6v6q1 7 9 10 8-3 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg>Veri Koruma Merkezi</div>
+                            <div class="protection-grid" aria-live="polite">
+                                <div>Google Drive <b data-status="drive">—</b></div>
+                                <div>Son eşitleme <b data-status="sync">—</b></div>
+                                <div>Eşitleme durumu <b data-status="queue">—</b></div>
+                                <div>Yerel kayıt filtresi <b data-status="privacy">—</b></div>
+                                <div>Drive arşivi <b data-status="backup">Kontrol edilmedi</b></div>
                             </div>
-                        </div>
-                        <textarea id="backupExportText" readonly rows="7" style="width:100%; box-sizing:border-box; font-family:monospace; font-size:0.72rem; margin-bottom:10px; background:rgba(128,128,128,0.1); border:1px solid rgba(128,128,128,0.3); border-radius:10px; padding:10px; color:var(--text);"></textarea>
+                            <div class="protection-actions">
+                                <button class="btn-primary" data-on-click="driveBackupNow">Şimdi yedekle</button>
+                                <button id="checkArchive" class="btn-primary" data-on-click="verifyDriveArchive">Son yedeği kontrol et</button>
+                            </div>
+                            <button class="recovery-row" data-on-click="driveManageBackups">Bulut yedekleri</button>
+                            <details><summary>Kurtarma noktaları</summary>
+                                <p>Bu cihazdaki liste silme ve istatistik sıfırlama kopyaları 30 gün saklanır. Yeni sürümün ilk açılışında önceki ilerleme korunur. İstatistikler geri yüklenirken aynı günün yüksek değeri alınır. Uygulama kaldırılırsa yerel kopyalar silinir.</p>
+                                <div id="recoveryPoints"></div>
+                            </details>
+                        </section>
+                        <details class="export-details"><summary>Kimliklerle yerel yedek</summary>
+                        <p>Listeler ve dualar yalnızca kimlikleriyle kaydedilir. Sayaçlar, süreler ve ayarlar korunur.</p>
+                        <textarea id="backupExportText" readonly rows="7" style="width:100%; box-sizing:border-box; font-family:monospace; font-size:0.72rem; margin-bottom:10px; background:rgba(128,128,128,0.1); border:1px solid rgba(128,128,128,0.3); border-radius:10px; padding:10px; color:var(--text);"></textarea></details>
                         <div style="display:flex; gap:8px;">
                             <button class="btn-primary" style="flex:1; justify-content:center; background: rgba(255,255,255,0.1); color: var(--text);" data-on-click="importListBackup">📥 Geri Yükle</button>
                             <button class="btn-primary" style="flex:1; justify-content:center;" data-on-click="shareBackupFile">📤 Paylaş</button>
@@ -2763,7 +2828,7 @@
 
         async function downloadBackupFile() {
             const json = PhonePrivacy.cleanRaw(window._lastBackupJson || (document.getElementById('backupExportText') || {}).value || '{}');
-            const filename = 'zikirmatik_yedek_' + localTodayStr() + '.json';
+            const filename = 'zikirmatik_yedek_' + localTodayStr(new Date(), 'calendar') + '.json';
             const isNative = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
 
             if (isNative) {
@@ -2803,7 +2868,7 @@
 
         async function shareBackupFile() {
             const json = PhonePrivacy.cleanRaw(window._lastBackupJson || (document.getElementById('backupExportText') || {}).value || '{}');
-            const filename = 'zikirmatik_yedek_' + localTodayStr() + '.json';
+            const filename = 'zikirmatik_yedek_' + localTodayStr(new Date(), 'calendar') + '.json';
             const isNative = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
 
             if (isNative) {

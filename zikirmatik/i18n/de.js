@@ -207,6 +207,17 @@
   "purge_banner_title_suffix": "Sekunden",
   "purge_banner_sub": "Ihr Fortschritt und Zähler sind gespeichert. Zum Fortfahren tippen.",
   "purge_cancel_btn": "✋ Weiter",
+  "menu_linked": "Verbunden",
+  "menu_unlinked": "Nicht verbunden",
+  "stats_day_start": "Tagesbeginn für die Statistik",
+    "stats_day_info": "Zählungen vor dieser Uhrzeit zählen zum Vortag. Bisherige Einträge bleiben erhalten.",
+    "tv_listen": "Koran|Suren öffnen|Zähler|Pause|Erneut|Vorige Seite|Nächste Seite|Verbindung prüfen",
+    "tv_learn": "Kurze Suren|Alle Suren|Zuletzt gelernt|Fortsetzen|Voriger Vers|Nächster Vers|Vers wiederholen|Tempo|Ansicht|Rezitator|Alles|Nur Arabisch|Arabisch und Umschrift|Arabisch und Bedeutung|Auswendig: Text aus|Sure endlos|Jetzt Sie|An|Aus|Einstellungen|Nach jedem Vers bleibt Zeit zum Nachsprechen",
+    "tv_effects": "Effekte",
+    "tv_delete": "Gebete löschen",
+    "chart_labels": "Ring|Kurve|Kalender|7 Tage|30 Tage|1 Jahr|Alle|Tagesziel|Aktive Tage|Top-Listen|Listenanteile|Verlauf|Andere|Alle Listendetails|Keine Einträge im Zeitraum|Tagesziel (0 zum Deaktivieren)|Speichern fehlgeschlagen",
+    "menu_tools": "Werkzeuge",
+  "menu_preferences": "Einstellungen und Konto",
   "menu_title": "Menü",
   "btn_toggle_top_title": "Oberen Bereich ein-/ausblenden",
   "firebase_conn_tooltip": "Firebase-Verbindung — zum Aktualisieren tippen",
@@ -911,7 +922,80 @@
   "voice_next_toast_generic": "🔔 Zum nächsten Dhikr gewechselt",
   "voice_next_speak_prefix": "Nächstes Dhikr: ",
   "voice_next_speak_generic": "Nächstes Dhikr",
-  "audio_add_compact_btn": "Audio hinzu"
+  "audio_add_compact_btn": "Audio hinzu",
+  "terms_of_use_btn": "📜 Nutzungsbedingungen",
+  "terms_modal_title": "Nutzungsbedingungen",
+  "terms_implied_notice": "Durch die Nutzung dieser App stimmen Sie den Nutzungsbedingungen zu.",
+  "terms_meta_updated": "Letzte Aktualisierung: 24. Dezember 2026",
+  "terms_meta_developer": "Entwickler: GaripZeka",
+  "terms_meta_app": "App: Zikirmatik (app.garipzeka.zikirmatik)",
+  "terms_meta_contact": "Kontakt: garipzeka@gmail.com",
+  "terms_doc": {
+    "intro": "Durch das Herunterladen, Öffnen oder Nutzen der Zikirmatik-App (Android, Android TV / Google TV und Web) erklären Sie, dass Sie diese Nutzungsbedingungen gelesen, verstanden und akzeptiert haben. Wenn Sie nicht einverstanden sind, nutzen Sie die App bitte nicht.",
+    "sections": [
+      {
+        "title": "1. Geltungsbereich und Zustimmung",
+        "paragraphs": [
+          "Diese Nutzungsbedingungen regeln die Nutzung der von GaripZeka bereitgestellten App Zikirmatik auf allen Plattformen. Mit der Nutzung nehmen Sie zugleich unsere Datenschutzerklärung zur Kenntnis."
+        ]
+      },
+      {
+        "title": "2. Kostenlose Nutzung und Gastmodus",
+        "paragraphs": [
+          "Zikirmatik wird kostenlos und werbefrei bereitgestellt. Sie können die App ohne Konto im Gastmodus nutzen. Die Anmeldung mit Google und die Verbindung mit Google Drive zur Sicherung und Synchronisierung sind vollständig freiwillig."
+        ]
+      },
+      {
+        "title": "3. Haftungsausschluss für religiöse Inhalte und Qibla-Kompass",
+        "paragraphs": [
+          "Gebets- und Dhikr-Texte, Übersetzungen, Rezitationsaudios, die Suren-Reihenfolge-Hilfe und der Nachholgebet-Zähler dienen der Orientierung und Erleichterung. Trotz sorgfältiger Pflege können Schreib-, Übersetzungs- oder Audiofehler auftreten; bitte prüfen Sie wichtige religiöse Fragen im Zweifel anhand verlässlicher Quellen.",
+          "Qibla-Kompass und Qibla-Karte hängen von GPS-/Standortdiensten, dem Magnetometer und lokalen Magnetfeldern ab. Abweichungen durch Kalibrierung, Metall-/Elektronikstörungen oder Sensorbeschränkungen sind möglich; eine absolute Richtungsgenauigkeit wird nicht garantiert."
+        ]
+      },
+      {
+        "title": "4. Arbeitsspeicher, Gerätespeicher und Google Drive",
+        "paragraphs": [
+          "Aufgrund der App-Architektur werden Gebets- und Korantexte nicht dauerhaft im Gerätespeicher abgelegt, sondern beim Lesen im flüchtigen Arbeitsspeicher (RAM) verarbeitet und beim Wechsel in den Hintergrund gelöscht. Lokal gespeichert werden nur Zählerstände, Listen-IDs, Ziele, Statistiken und Einstellungen.",
+          "Eigene Gebete, Sprachaufnahmen und Cloud-Backups werden ausschließlich im geschützten Anwendungsordner (appDataFolder) Ihres eigenen Google-Drive-Kontos gespeichert. Der Entwickler hat keinen unabhängigen Zugriff auf Ihr Drive-Konto und haftet nicht für Datenverlust durch Zurücksetzen, Deinstallation, Trennung oder Cloud-Ausfälle."
+        ]
+      },
+      {
+        "title": "5. Sprach-Dhikr, Mikrofon und eigene Aufnahmen",
+        "paragraphs": [
+          "Sprach-Dhikr und eigene Sprachaufnahmen werden nur auf Ihre Initiative und mit Mikrofonberechtigung aktiviert. Die Erkennungsgenauigkeit hängt vom Sprachdienst des Geräts und von Umgebungsgeräuschen ab.",
+          "Sie sind allein dafür verantwortlich, dass von Ihnen aufgenommene oder importierte Audiodateien geltendem Recht und Urheberrechten entsprechen."
+        ]
+      },
+      {
+        "title": "6. „Gebet vorschlagen“ und nutzerseitig eingereichte Inhalte",
+        "paragraphs": [
+          "Wenn Sie Inhalte über „Gebet vorschlagen“ einsenden, sichern Sie zu, dass diese keine Rechte Dritter verletzen und keine rechtswidrigen oder vertraulichen personenbezogenen Daten enthalten.",
+          "Mit dem Absenden räumen Sie GaripZeka eine weltweite, nicht-exklusive, unentgeltliche Lizenz ein, den Inhalt zu prüfen, anzupassen und nach Freigabe in der öffentlichen Bibliothek der App bereitzustellen. Der Entwickler kann Einsendungen jederzeit ohne Angabe von Gründen ablehnen oder entfernen."
+        ]
+      },
+      {
+        "title": "7. Dienste Dritter und Verfügbarkeit",
+        "paragraphs": [
+          "Die App nutzt externe Dienste wie Google Drive, Cloudflare Workers, GitHub, jsDelivr, Codeberg sowie externe Audioquellen. Ausfälle, Einschränkungen oder Richtlinienänderungen dieser Anbieter liegen außerhalb des Einflussbereichs des Entwicklers; eine unterbrechungsfreie Verfügbarkeit wird nicht garantiert."
+        ]
+      },
+      {
+        "title": "8. Geistiges Eigentum und zulässige Nutzung",
+        "paragraphs": [
+          "Mit Ausnahme gemeinfreier religiöser Texte und Open-Source-Komponenten Dritter liegen alle Rechte an Code, Design, Symbolen und Marke bei GaripZeka.",
+          "Missbrauch, übermäßige automatisierte Anfragen an Audio- oder Vorschlags-Endpunkte sowie Störungen des Betriebs sind untersagt."
+        ]
+      },
+      {
+        "title": "9. Haftungsbeschränkung, Änderungen und Kontakt",
+        "paragraphs": [
+          "Die App wird „wie besehen“ und „wie verfügbar“ ohne jegliche Gewährleistung bereitgestellt. Soweit gesetzlich zulässig, haftet GaripZeka nicht für direkte oder indirekte Schäden, Datenverluste oder Geräteinkompatibilitäten.",
+          "Diese Nutzungsbedingungen können bei neuen Funktionen oder rechtlichen Änderungen aktualisiert werden. Die weitere Nutzung nach einer Änderung gilt als Zustimmung.",
+          "Bei Fragen oder Löschanfragen wenden Sie sich bitte an garipzeka@gmail.com."
+        ]
+      }
+    ]
+  }
 });
     }
 })();

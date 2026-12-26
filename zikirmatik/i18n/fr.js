@@ -207,6 +207,17 @@
   "purge_banner_title_suffix": "secondes",
   "purge_banner_sub": "Votre progression et compteur sont enregistrés. Touchez pour reprendre.",
   "purge_cancel_btn": "✋ Continuer",
+  "menu_linked": "Connecté",
+  "menu_unlinked": "Non connecté",
+  "stats_day_start": "Début de journée des statistiques",
+    "stats_day_info": "Avant cette heure, les comptes sont attribués à la veille. L’historique reste inchangé.",
+    "tv_listen": "Coran|Sourates|Compteur|Pause|Réessayer|Page précédente|Page suivante|Vérifiez la connexion",
+    "tv_learn": "Sourates courtes|Toutes les sourates|Où vous en étiez|Continuer|Verset précédent|Verset suivant|Répéter le verset|Vitesse|Affichage|Récitateur|Tout|Arabe seul|Arabe et lecture|Arabe et sens|Mémoriser : texte masqué|Sourate en boucle|À vous|Oui|Non|Réglages|Pause après chaque verset pour le répéter",
+    "tv_effects": "Effets",
+    "tv_delete": "Supprimer des prières",
+    "chart_labels": "Cercle|Courbe|Calendrier|7 j|30 j|1 an|Tout|Objectif quotidien|Jours actifs|Classement|Répartition|Tendance|Autres|Détails des listes|Aucune donnée sur cette période|Objectif quotidien (0 pour désactiver)|Échec de l’enregistrement",
+    "menu_tools": "Outils",
+  "menu_preferences": "Paramètres et compte",
   "menu_title": "Menu",
   "btn_toggle_top_title": "Afficher/masquer la partie supérieure",
   "firebase_conn_tooltip": "Connexion Firebase — toucher pour actualiser",
@@ -911,7 +922,80 @@
   "voice_next_toast_generic": "🔔 Passage au dhikr suivant",
   "voice_next_speak_prefix": "Dhikr suivant : ",
   "voice_next_speak_generic": "Dhikr suivant",
-  "audio_add_compact_btn": "Ajouter audio"
+  "audio_add_compact_btn": "Ajouter audio",
+  "terms_of_use_btn": "📜 Conditions d'utilisation",
+  "terms_modal_title": "Conditions d'utilisation",
+  "terms_implied_notice": "En utilisant cette application, vous acceptez les Conditions d'utilisation.",
+  "terms_meta_updated": "Dernière mise à jour : 24 décembre 2026",
+  "terms_meta_developer": "Développeur : GaripZeka",
+  "terms_meta_app": "Application : Zikirmatik (app.garipzeka.zikirmatik)",
+  "terms_meta_contact": "Contact : garipzeka@gmail.com",
+  "terms_doc": {
+    "intro": "En téléchargeant, ouvrant ou utilisant l'application Zikirmatik (Android, Android TV / Google TV et Web), vous reconnaissez avoir lu, compris et accepté les présentes Conditions d'utilisation. Si vous ne les acceptez pas, veuillez ne pas utiliser l'application.",
+    "sections": [
+      {
+        "title": "1. Champ d'application et acceptation",
+        "paragraphs": [
+          "Les présentes Conditions régissent l'utilisation de l'application Zikirmatik fournie par GaripZeka sur l'ensemble des plateformes. L'utilisation de l'application implique également la prise de connaissance de notre Politique de confidentialité."
+        ]
+      },
+      {
+        "title": "2. Utilisation gratuite et mode invité",
+        "paragraphs": [
+          "Zikirmatik est fourni gratuitement et sans publicité. Vous pouvez l'utiliser en mode invité sans créer de compte. La connexion avec Google et l'utilisation de Google Drive pour la sauvegarde et la synchronisation sont entièrement facultatives."
+        ]
+      },
+      {
+        "title": "3. Contenus religieux et boussole Qibla",
+        "paragraphs": [
+          "Les textes d'invocations et de dhikr, traductions, récitations audio, le guide d'ordre des sourates et le suivi des prières manquées sont fournis à titre informatif et pratique. Des erreurs de saisie, de traduction ou d'audio peuvent survenir ; il est recommandé de vérifier les points religieux importants auprès de sources fiables.",
+          "La boussole et la carte Qibla dépendent du GPS, du magnétomètre de votre appareil et des champs magnétiques environnants. Des écarts peuvent survenir en raison d'un manque de calibration, d'interférences métalliques/électroniques ou de limites matérielles ; une précision absolue n'est pas garantie."
+        ]
+      },
+      {
+        "title": "4. Mémoire temporaire, stockage local et Google Drive",
+        "paragraphs": [
+          "Par conception, les textes d'invocations et du Coran ne sont pas enregistrés durablement dans le stockage du téléphone ; ils sont traités en mémoire vive (RAM) pendant la lecture et effacés lorsque l'application passe en arrière-plan. Seuls les compteurs, identifiants de listes, objectifs, statistiques et préférences sont conservés localement.",
+          "Vos invocations personnelles, enregistrements vocaux et sauvegardes cloud sont stockés uniquement dans le dossier privé d'application (appDataFolder) de votre propre Google Drive. Le développeur n'a aucun accès indépendant à votre Drive et ne saurait être tenu responsable d'une perte de données liée à une réinitialisation, une désinstallation, une déconnexion ou une panne cloud."
+        ]
+      },
+      {
+        "title": "5. Dhikr vocal, microphone et enregistrements personnels",
+        "paragraphs": [
+          "Le dhikr vocal et l'enregistrement audio personnel fonctionnent uniquement lorsque vous les lancez avec l'autorisation du microphone. La précision de la reconnaissance vocale dépend des services de l'appareil et du bruit ambiant.",
+          "Vous êtes seul responsable de la conformité légale et des droits d'auteur de tout fichier audio que vous enregistrez ou importez."
+        ]
+      },
+      {
+        "title": "6. « Proposer une invocation » et contenus soumis par les utilisateurs",
+        "paragraphs": [
+          "En soumettant un contenu via « Proposer une invocation », vous garantissez qu'il ne porte pas atteinte aux droits d'auteur ou à la vie privée de tiers et ne contient aucune information illicite ou personnelle confidentielle.",
+          "En l'envoyant, vous accordez à GaripZeka une licence mondiale, non exclusive et gratuite pour examiner, modifier, publier et mettre ce contenu à disposition dans la bibliothèque publique de Zikirmatik. Le développeur se réserve le droit de refuser ou de retirer tout contenu sans préavis."
+        ]
+      },
+      {
+        "title": "7. Services tiers et disponibilité",
+        "paragraphs": [
+          "L'application s'appuie sur des services tiers tels que Google Drive, Cloudflare Workers, GitHub, jsDelivr, Codeberg et des sources audio externes. Les pannes, ralentissements, blocages ou changements de politique de ces tiers échappent au contrôle du développeur ; aucune disponibilité ininterrompue n'est garantie."
+        ]
+      },
+      {
+        "title": "8. Propriété intellectuelle et utilisation acceptable",
+        "paragraphs": [
+          "À l'exception des textes religieux publics et des composants open-source tiers, le code, le design, les icônes et la marque appartiennent à GaripZeka.",
+          "Tout usage abusif, envoi automatisé excessif de requêtes vers les serveurs audio ou de soumission, ou tentative de perturbation du service est interdit."
+        ]
+      },
+      {
+        "title": "9. Limitation de responsabilité, modifications et contact",
+        "paragraphs": [
+          "L'application est fournie « en l'état » et « selon disponibilité » sans garantie d'aucune sorte. Dans toute la mesure permise par la loi, GaripZeka décline toute responsabilité pour les dommages directs ou indirects, pertes de données ou incompatibilités matérielles.",
+          "Ces Conditions peuvent être mises à jour ; la poursuite de l'utilisation vaut acceptation des Conditions révisées.",
+          "Pour toute question ou demande de suppression, contactez garipzeka@gmail.com."
+        ]
+      }
+    ]
+  }
 });
     }
 })();

@@ -19,6 +19,7 @@
         location.replace('telefon.html');
         return;
     }
+    window.desktopFeedbackImages = true;
     // Google Cloud'daki "Web application" istemcisinin kimliği (gizli değildir; gizli
     // anahtar "client secret" buraya YAZILMAZ). Boşken web'de Google girişi kapalıdır.
     window.WEB_GOOGLE_CLIENT_ID = '284416304977-5mb36jotmisrhgb0p54iedk14h0rcvh7.apps.googleusercontent.com';

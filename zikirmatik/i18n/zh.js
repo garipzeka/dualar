@@ -207,6 +207,17 @@
   "purge_banner_title_suffix": "秒后进入休眠模式",
   "purge_banner_sub": "您的进度和计数器已保存。点击屏幕或按钮继续。",
   "purge_cancel_btn": "✋ 继续",
+  "menu_linked": "已连接",
+  "menu_unlinked": "未连接",
+  "stats_day_start": "统计日开始时间",
+    "stats_day_info": "此时间之前的计数归入前一天。历史记录不会改变。",
+    "tv_listen": "古兰经|查看章节|计数器|暂停|重试|上一页|下一页|检查连接",
+    "tv_learn": "短章|全部章节|上次学到|继续|上一节|下一节|重复本节|速度|显示|诵读者|全部|仅阿拉伯文|阿拉伯文和读音|阿拉伯文和含义|背诵：隐藏文字|整章循环|轮到您了|开|关|设置|每节之后暂停，方便您跟读",
+    "tv_effects": "动画效果",
+    "tv_delete": "删除祷文",
+    "chart_labels": "圆环|曲线|日历|7天|30天|1年|全部|每日目标|活跃天数|列表排名|列表占比|趋势|其他|所有列表详情|这段时间暂无记录|每日目标（0 为关闭）|保存失败",
+    "menu_tools": "工具",
+  "menu_preferences": "设置与账户",
   "menu_title": "菜单",
   "btn_toggle_top_title": "显示/隐藏顶部区域",
   "firebase_conn_tooltip": "Firebase 连接 — 点击刷新",
@@ -911,7 +922,80 @@
   "voice_next_toast_generic": "🔔 已切换到下一条赞词",
   "voice_next_speak_prefix": "下一条赞词：",
   "voice_next_speak_generic": "下一条赞词",
-  "audio_add_compact_btn": "添加音频"
+  "audio_add_compact_btn": "添加音频",
+  "terms_of_use_btn": "📜 使用条款",
+  "terms_modal_title": "使用条款",
+  "terms_implied_notice": "使用本应用即表示您同意本使用条款。",
+  "terms_meta_updated": "最后更新：2026年12月24日",
+  "terms_meta_developer": "开发者：GaripZeka",
+  "terms_meta_app": "应用：Zikirmatik (app.garipzeka.zikirmatik)",
+  "terms_meta_contact": "联系邮箱：garipzeka@gmail.com",
+  "terms_doc": {
+    "intro": "下载、打开或使用 Zikirmatik 移动版、网页版或 Android TV / Google TV 应用，即表示您已阅读、理解并同意本使用条款。如您不同意，请勿使用本应用。",
+    "sections": [
+      {
+        "title": "1. 适用范围与接受",
+        "paragraphs": [
+          "本使用条款适用于 GaripZeka 在各平台（Android、Android TV / Google TV 及网页版）提供的 Zikirmatik 应用。使用本应用即表示您已了解我们的隐私政策。"
+        ]
+      },
+      {
+        "title": "2. 免费使用与访客模式",
+        "paragraphs": [
+          "Zikirmatik 免费提供且不含广告。您无需注册账号即可在访客模式下使用。登录 Google 账号及使用 Google Drive 备份与同步完全出于自愿。"
+        ]
+      },
+      {
+        "title": "3. 宗教内容与朝向指南针免责声明",
+        "paragraphs": [
+          "应用内提供的祈祷词与念诵文本、译文、诵读音频、礼拜章节顺序指南及补拜记录仅供便利与参考之用。文本、译文或音频可能存在疏漏，重要宗教事宜建议以权威来源为准。",
+          "朝向指南针和地图功能依赖设备的定位服务、磁力传感器及周围磁场环境。校准偏差、金属/电子干扰或硬件限制可能导致方向误差，本应用不保证绝对方向精度。"
+        ]
+      },
+      {
+        "title": "4. 临时内存、本地存储与 Google Drive",
+        "paragraphs": [
+          "依据应用架构，祈祷词与古兰经文本不会永久保存在手机存储中，仅在阅读时于临时内存（RAM）中处理，应用切入后台时会被清除。设备本地仅保存计数、列表 ID、目标、统计及偏好设置。",
+          "您的个人祈祷词、语音录音及云端备份仅保存在您本人 Google Drive 的私有应用文件夹（appDataFolder）中。开发者无法独立访问您的 Drive，不对因恢复出厂设置、卸载、断开连接或云服务中断导致的数据丢失负责。"
+        ]
+      },
+      {
+        "title": "5. 语音计数、麦克风与个人音频",
+        "paragraphs": [
+          "语音计数与个人录音功能仅在您授权麦克风并主动启动时运行。语音识别准确度取决于设备语音服务和环境噪音。",
+          "您对自己录制或导入的任何音频文件的合法性及版权合规性承担全部责任。"
+        ]
+      },
+      {
+        "title": "6. “推荐祈祷词”与用户提交内容",
+        "paragraphs": [
+          "通过“推荐祈祷词”提交内容时，您确认该内容不侵犯第三方版权或隐私权，且不包含违法内容或私密个人信息。",
+          "提交即表示您授予 GaripZeka 一项全球性、非独占、免版税的许可，用于审核、编辑并在批准后在 Zikirmatik 公共库中向其他用户展示。开发者保留随时拒绝或删除任何提交内容的权利，恕不另行通知。"
+        ]
+      },
+      {
+        "title": "7. 第三方服务与可用性",
+        "paragraphs": [
+          "本应用依赖 Google Drive、Cloudflare Workers、GitHub、jsDelivr、Codeberg 及外部诵读音频源等第三方基础设施。第三方的故障、限速、访问受限或政策变更超出开发者控制范围，不保证服务持续无中断。"
+        ]
+      },
+      {
+        "title": "8. 知识产权与合理使用",
+        "paragraphs": [
+          "除公共宗教文本与第三方开源组件外，本应用的代码、界面设计、图标及品牌均归 GaripZeka 所有。",
+          "禁止滥用服务、向音频代理或提交接口发送异常自动化请求，或尝试干扰本应用正常运行。"
+        ]
+      },
+      {
+        "title": "9. 责任限制、条款变更与联系方式",
+        "paragraphs": [
+          "本应用按“现状”和“可用”基础提供，不附带任何明示或暗示的担保。在适用法律允许的最大范围内，GaripZeka 不对使用或无法使用本应用引起的任何直接或间接损失、数据丢失或设备不兼容承担责任。",
+          "随着功能或法规变化，本条款可能会更新；更新后继续使用即视为接受修订后的条款。",
+          "如有疑问或内容移除请求，请联系 garipzeka@gmail.com。"
+        ]
+      }
+    ]
+  }
 });
     }
 })();
